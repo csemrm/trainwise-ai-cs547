@@ -30,7 +30,9 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest -q                                   # all tests
 .venv/bin/python -m pytest tests/test_ingestion.py::test_chunks_respect_max_tokens_and_overlap   # single test
 .venv/bin/python -m ingestion.stats                             # dry-run extract+chunk over corpus/raw (needs corpus/download.sh first)
+.venv/bin/python -m ingestion.load                              # load docs/topics/chunks into Postgres (needs docker compose up -d); idempotent
 ```
+DB tests (`tests/test_load.py`) run in a throwaway schema on the compose Postgres and skip if it is down. Python reads `.env` itself (`ingestion/config.py`). `corpus/catalog.json` holds per-document title/category/topic mapping for `ingestion.load`. `ingestion.load` loads one transaction per document: unchanged `content_hash` is skipped, changed hash replaces the document and returns `stale_vector_ids` for the vector step to delete from ChromaDB.
 Ingestion design: `ingestion/extract.py` (raw text -> cleaned `Page`s: strips repeated headers, footer page number, NFKC ligatures; footer title becomes `section`), `ingestion/chunk.py` (sentence-aware ~450-token chunks, 75 overlap, never crossing pages so each citation has one page; `vector_id` = `<doc_slug>-<index:05d>`). Page numbers are physical PDF pages, not printed labels.
 
 Schema changes need `docker compose down -v` to re-run init scripts (destroys DB data).

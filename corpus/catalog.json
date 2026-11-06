@@ -1,0 +1,22 @@
+{
+  "version": "2026-11-05",
+  "topics": [
+    {"code": "CLF-D1", "title": "Cloud Concepts", "category": "exam_domain"},
+    {"code": "CLF-D2", "title": "Security and Compliance", "category": "exam_domain"},
+    {"code": "CLF-D3", "title": "Cloud Technology and Services", "category": "exam_domain"},
+    {"code": "CLF-D4", "title": "Billing, Pricing, and Support", "category": "exam_domain"}
+  ],
+  "documents": [
+    {"file": "aws-certified-cloud-practitioner-exam-guide.pdf", "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide", "category": "exam_guide", "topics": ["CLF-D1", "CLF-D2", "CLF-D3", "CLF-D4"]},
+    {"file": "overview-of-amazon-web-services.pdf", "title": "Overview of Amazon Web Services", "category": "overview", "topics": ["CLF-D1", "CLF-D3"]},
+    {"file": "how-aws-pricing-works.pdf", "title": "How AWS Pricing Works", "category": "pricing", "topics": ["CLF-D4"]},
+    {"file": "introduction-to-aws-security.pdf", "title": "Introduction to AWS Security", "category": "security", "topics": ["CLF-D2"]},
+    {"file": "aws-cloud-adoption-framework.pdf", "title": "Overview of the AWS Cloud Adoption Framework", "category": "adoption", "topics": ["CLF-D1"]},
+    {"file": "well-architected-operational-excellence-pillar.pdf", "title": "AWS Well-Architected Framework: Operational Excellence Pillar", "category": "well_architected", "topics": ["CLF-D1", "CLF-D3"]},
+    {"file": "well-architected-security-pillar.pdf", "title": "AWS Well-Architected Framework: Security Pillar", "category": "well_architected", "topics": ["CLF-D2"]},
+    {"file": "well-architected-reliability-pillar.pdf", "title": "AWS Well-Architected Framework: Reliability Pillar", "category": "well_architected", "topics": ["CLF-D1", "CLF-D3"]},
+    {"file": "well-architected-performance-efficiency-pillar.pdf", "title": "AWS Well-Architected Framework: Performance Efficiency Pillar", "category": "well_architected", "topics": ["CLF-D1", "CLF-D3"]},
+    {"file": "well-architected-cost-optimization-pillar.pdf", "title": "AWS Well-Architected Framework: Cost Optimization Pillar", "category": "well_architected", "topics": ["CLF-D1", "CLF-D4"]},
+    {"file": "well-architected-sustainability-pillar.pdf", "title": "AWS Well-Architected Framework: Sustainability Pillar", "category": "well_architected", "topics": ["CLF-D1"]}
+  ]
+}
