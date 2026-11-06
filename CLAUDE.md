@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Design stage only. The repo currently holds just `TrainWise_AI_CS547_Project_2_Proposal.docx` (CS 547 Project 2, final due 2026-12-03). No code, build, lint, or test commands exist yet; do not assume any. Once scaffolding lands, add the real setup/run/test commands (including single-test invocation) here.
+Early scaffold (CS 547 Project 2, final due 2026-12-03): Docker Postgres, schema/ER diagram, corpus manifest exist; ingestion, retrieval, MCP, RAG, UI are not built. No lint or test commands exist yet; do not assume any. Once scaffolding lands, add the real setup/run/test commands (including single-test invocation) here.
 
 The proposal is the source of truth for requirements. Read it with:
 
@@ -14,7 +14,17 @@ unzip -p TrainWise_AI_CS547_Project_2_Proposal.docx word/document.xml | sed -e '
 
 ## What it is
 
-TrainWise AI: RAG knowledge assistant for a fictional IT training center ("TrainWise IT Academy"). Corpus is ~15 original synthetic PDF/text documents (overview, catalog, per-course curricula, admissions, tuition, attendance/certification, refund). Answers must be grounded in retrieved passages with verifiable citations.
+TrainWise AI: RAG knowledge assistant (team: Group 2 — Md Al Amin, Md Mostafizur Rahman, Naveena Thalari, Samrah Hiba). Corpus is 11 public AWS documents on AWS Cloud Practitioner (CLF-C02) topics: exam guide, overview, pricing, security intro, Cloud Adoption Framework, six Well-Architected pillars. This **supersedes the proposal's fictional-academy synthetic corpus** (update the proposal/report accordingly). Sources, hashes, and licensing are in `corpus/MANIFEST.md`; `corpus/download.sh` fetches and verifies them into git-ignored `corpus/raw/`. Never use the third-party CLF-C02 exam-dump PDF (copyrighted). Answers must be grounded in retrieved passages with verifiable citations. LLM: OpenAI API (`OPENAI_API_KEY` in `.env`).
+
+Assignment rubric (Project 2): needs ≥2 MCP tools, 5 demo questions (direct, multi-doc, unanswerable, paraphrase, ambiguous), 10-15 question evaluation comparing ≥2 approaches (relevance, correctness, citations, latency). Project 1 topics (concurrency, deadlocks, etc.) are not required.
+
+## Running
+
+```
+cp .env.example .env   # set POSTGRES_PASSWORD, OPENAI_API_KEY
+docker compose up -d   # Postgres 16; schema in database/sql/ loads on first start of an empty volume
+```
+Schema changes need `docker compose down -v` to re-run init scripts (destroys DB data).
 
 ## Planned architecture (not yet built)
 
@@ -26,7 +36,7 @@ TrainWise AI: RAG knowledge assistant for a fictional IT training center ("Train
 
 ## Data model split
 
-Vectors live only in ChromaDB; metadata lives only in PostgreSQL. `document_chunks.vector_id` (unique) is the link. Tables: `documents`, `document_chunks`, `courses`, `document_courses` (M:N, composite PK), `questions`, `retrieval_results`, `evaluation_results`. Every chunk keeps document ID, page/section, and a stable ID so any citation traces back to stored text.
+Vectors live only in ChromaDB; metadata lives only in PostgreSQL. `document_chunks.vector_id` (unique) is the link. Tables: `documents`, `document_chunks`, `topics` (exam domains), `document_topics` (M:N, composite PK), `questions`, `retrieval_results`, `evaluation_results`. Every chunk keeps document ID, page/section, and a stable ID so any citation traces back to stored text.
 
 ## Invariants
 
