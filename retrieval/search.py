@@ -66,10 +66,13 @@ def keyword_search(conn: psycopg.Connection, query: str, top_k: int = 5) -> list
 
 
 def vector_search(
-    conn: psycopg.Connection, collection, embedder: Embedder, query: str, top_k: int = 5
+    conn: psycopg.Connection, collection, embedder: Embedder, query: str, top_k: int = 5,
+    query_embedding: list[float] | None = None,
 ) -> list[Hit]:
+    """`query_embedding` lets a caller that searches several queries embed them in one batched API call."""
     query = validate(query, top_k)
-    result = collection.query(query_embeddings=embedder.embed([query]), n_results=top_k)
+    embedding = query_embedding if query_embedding is not None else embedder.embed([query])[0]
+    result = collection.query(query_embeddings=[embedding], n_results=top_k)
     ids, distances = result["ids"][0], result["distances"][0]
     if not ids:
         return []
@@ -103,23 +106,26 @@ def fuse_hits(result_lists: list[list[Hit]], top_k: int, method: str | None = No
     return [replace(first[cid], rank=i, **extra(cid)) for i, cid in enumerate(order, start=1)]
 
 
-def hybrid_search(conn: psycopg.Connection, collection, embedder: Embedder, query: str, top_k: int = 5) -> list[Hit]:
+def hybrid_search(conn: psycopg.Connection, collection, embedder: Embedder, query: str, top_k: int = 5,
+                  query_embedding: list[float] | None = None) -> list[Hit]:
     """Keyword and vector search fused with reciprocal rank fusion: exact terms (service names, numbers) and
     meaning both contribute."""
     query = validate(query, top_k)
     return fuse_hits(
-        [keyword_search(conn, query, HYBRID_POOL), vector_search(conn, collection, embedder, query, HYBRID_POOL)],
+        [keyword_search(conn, query, HYBRID_POOL),
+         vector_search(conn, collection, embedder, query, HYBRID_POOL, query_embedding)],
         top_k, method="hybrid")
 
 
-def search_by_method(conn: psycopg.Connection, collection, embedder: Embedder, method: str, query: str, top_k: int = 5) -> list[Hit]:
+def search_by_method(conn: psycopg.Connection, collection, embedder: Embedder, method: str, query: str, top_k: int = 5,
+                     query_embedding: list[float] | None = None) -> list[Hit]:
     """Dispatch on method name ('keyword', 'vector' or 'hybrid')."""
     if method == "keyword":
         return keyword_search(conn, query, top_k)
     if method == "vector":
-        return vector_search(conn, collection, embedder, query, top_k)
+        return vector_search(conn, collection, embedder, query, top_k, query_embedding)
     if method == "hybrid":
-        return hybrid_search(conn, collection, embedder, query, top_k)
+        return hybrid_search(conn, collection, embedder, query, top_k, query_embedding)
     raise ValueError("method must be 'vector', 'keyword' or 'hybrid'")
 
 

@@ -558,3 +558,24 @@ def test_hybrid_method_answers_and_is_logged_with_its_own_method(corpus):
     assert methods == {"hybrid"}
     with pytest.raises(ValueError, match="method"):
         ask(corpus, FakeGenerator(good()), method="fuzzy")
+
+
+@pytest.mark.parametrize("method", ["vector", "hybrid"])
+def test_all_queries_of_one_question_are_embedded_in_a_single_call(corpus, method):
+    """Four options + the stem = five queries, but only one embedding API call."""
+    before = corpus.embedder.calls
+    ask(corpus, FakeGenerator(good()), question=MC_Q, method=method, top_k=3)
+    assert corpus.embedder.calls - before == 1
+    assert set(corpus.embedder.embedded[-5:]) >= {"Auto Scaling", "The shared responsibility model", "Reserved Instances", "Spot Instances"}
+
+
+def test_keyword_search_never_calls_the_embedding_api(corpus):
+    before = corpus.embedder.calls
+    ask(corpus, FakeGenerator(good()), question=MC_Q, method="keyword", top_k=3)
+    assert corpus.embedder.calls == before
+
+
+def test_single_queries_still_use_one_embedding_call(corpus):
+    before = corpus.embedder.calls
+    ask(corpus, FakeGenerator(good()), method="vector", top_k=3)
+    assert corpus.embedder.calls - before == 1

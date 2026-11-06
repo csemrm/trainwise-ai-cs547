@@ -12,8 +12,10 @@ class FakeEmbedder:
 
     def __init__(self):
         self.embedded: list[str] = []
+        self.calls = 0  # number of embed() invocations (API calls)
 
     def embed(self, texts):
+        self.calls += 1
         self.embedded.extend(texts)
         out = []
         for text in texts:

@@ -238,7 +238,9 @@ def answer_question(
             pass  # enhancement only: fall back to the question as written
     option_queries = list(options.values()) if options else []
     searches = [stem] + option_queries + search_queries
-    found = [search_by_method(conn, collection, embedder, method, q, k) for q in searches]
+    # several queries (options, rewrites) are embedded in ONE API call instead of one call each
+    embeddings = embedder.embed(searches) if method in ("vector", "hybrid") and len(searches) > 1 else [None] * len(searches)
+    found = [search_by_method(conn, collection, embedder, method, q, k, e) for q, e in zip(searches, embeddings, strict=True)]
     hits = found[0] if len(found) == 1 else _fuse(found, k)
     retrieval_ms = round((time.perf_counter() - start) * 1000)  # includes the rewrite call when used
 

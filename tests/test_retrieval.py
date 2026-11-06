@@ -156,3 +156,46 @@ def test_fuse_hits_relabels_and_uses_the_fused_score_only_when_asked():
     fused = fuse_hits([a, b], 3, method="hybrid")
     assert {h.method for h in fused} == {"hybrid"}
     assert fused[0].score == pytest.approx(1 / 62 + 1 / 61) and fused[0].score > fused[1].score
+
+
+class CountingClient:
+    def __init__(self):
+        self.inputs: list[list[str]] = []
+        outer = self
+
+        class Embeddings:
+            @staticmethod
+            def create(model, input):
+                outer.inputs.append(list(input))
+                data = [type("D", (), {"index": i, "embedding": [float(len(t)), 1.0]})() for i, t in enumerate(input)]
+                return type("R", (), {"data": data})()
+
+        self.embeddings = Embeddings
+
+
+def test_query_embeddings_are_cached_and_only_misses_hit_the_api():
+    client = CountingClient()
+    emb = OpenAIEmbedder(model="m", client=client)
+    assert emb.embed(["alpha", "beta"]) == [[5.0, 1.0], [4.0, 1.0]]
+    assert emb.embed(["alpha"]) == [[5.0, 1.0]] and len(client.inputs) == 1  # fully cached: no new call
+    assert emb.embed(["alpha", "gamma", "beta", "gamma"]) == [[5.0, 1.0], [5.0, 1.0], [4.0, 1.0], [5.0, 1.0]]
+    assert client.inputs[1] == ["gamma"]  # only the unseen text, once, in a single request
+
+
+def test_bulk_indexing_batches_bypass_the_cache():
+    client = CountingClient()
+    emb = OpenAIEmbedder(model="m", client=client)
+    texts = [f"chunk number {i}" for i in range(30)]
+    emb.embed(texts)
+    emb.embed(texts)
+    assert len(client.inputs) == 2 and not emb._cache  # nothing retained, nothing reused
+
+
+def test_cache_evicts_the_oldest_entries():
+    from retrieval import embed as embed_module
+
+    client = CountingClient()
+    emb = OpenAIEmbedder(model="m", client=client)
+    for i in range(embed_module.CACHE_SIZE + 5):
+        emb.embed([f"q{i}"])
+    assert len(emb._cache) == embed_module.CACHE_SIZE and "q0" not in emb._cache and f"q{embed_module.CACHE_SIZE + 4}" in emb._cache
