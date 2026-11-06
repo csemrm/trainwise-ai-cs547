@@ -10,3 +10,5 @@ pgdata/
 # third-party / copyrighted source material must never be committed
 corpus/raw/
 *.original.pdf
+# local git worktrees
+.claude/worktrees/
