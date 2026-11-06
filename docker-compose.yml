@@ -1,3 +1,17 @@
+x-app: &app
+  build: .
+  image: trainwise-app
+  env_file: .env # POSTGRES_*, OPENAI_*, EMBEDDING_MODEL (never baked into the image)
+  environment:
+    POSTGRES_HOST: postgres # service name; overrides the localhost default used outside Docker
+    CHROMA_PATH: /app/chroma_data
+  depends_on:
+    postgres:
+      condition: service_healthy
+  volumes:
+    - chroma:/app/chroma_data # vector index (named volume, separate from a host ./chroma_data)
+    - ./corpus:/app/corpus:ro # catalog.json + raw PDFs (run corpus/download.sh on the host first)
+
 services:
   postgres:
     image: postgres:16
@@ -18,5 +32,20 @@ services:
       timeout: 3s
       retries: 10
 
+  # Streamlit question-answering UI: http://localhost:8501
+  app:
+    <<: *app
+    ports:
+      - "${APP_PORT:-8501}:8501"
+
+  # MCP stdio server, started on demand by an MCP client:
+  #   docker compose run --rm -T mcp
+  mcp:
+    <<: *app
+    profiles: ["tools"]
+    stdin_open: true
+    command: ["python", "-m", "mcp_server"]
+
 volumes:
   pgdata:
+  chroma:
