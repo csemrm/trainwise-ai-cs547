@@ -298,6 +298,51 @@ def _hit(chunk_id, rank):
     return Hit(chunk_id, 1, "Doc", 1, None, f"t{chunk_id}", f"v{chunk_id}", "vector", rank, 0.5)
 
 
+PASSAGE = ("Security and Compliance is a shared responsibility between AWS and the customer’s organization. "
+           "• AWS is responsible for protecting the infrastructure that runs all of the services. "
+           "The customer is responsible for managing the guest operating system, including updates and security patches.")
+
+
+def _verify(quote, text=PASSAGE):
+    from rag.answer import verify_quotes
+
+    hit = Hit(1, 1, "Doc", 3, None, text, "v1", "vector", 1, 0.5)
+    verified, rejected = verify_quotes([{"label": "S1", "quote": quote}], {"S1": hit}, {"S1"})
+    return bool(verified), rejected
+
+
+@pytest.mark.parametrize("quote", [
+    "Security and Compliance is a shared responsibility between AWS and the customer’s organization.",
+    "security and compliance is a shared responsibility between aws and the customer's organization",  # case, apostrophe
+    "Security and Compliance is a shared responsibility between AWS and the customer\x19s organization.",  # glyph noise
+    "\x18 AWS is responsible for protecting the infrastructure that runs all of the services.",  # bullet as control char
+    "The customer is responsible for managing the guest operating system ... updates and security patches.",  # gap
+    "… shared responsibility between AWS and the customer’s organization … guest operating system, including updates",
+])
+def test_genuine_quotes_survive_pdf_noise_and_marked_gaps(quote):
+    assert _verify(quote) == (True, 0)
+
+
+@pytest.mark.parametrize("quote", [
+    "Security and Compliance is a shared responsibility between AWS and the client’s organization.",  # changed word
+    "The customer is responsible for managing the guest operating system, and also patching all databases.",  # added claim
+    "guest operating system managing the responsible for customer is the",  # reordered words
+    "updates and security patches ... The customer is responsible for managing the guest operating system",  # fragments out of order
+    "AWS ... customer ... patches ... services",  # tiny fragments cannot be stitched together
+    "...",
+    "Security and Compliance is a shared responsibility. " * 30,  # over the length limit and not verbatim
+])
+def test_altered_reordered_stitched_or_overlong_quotes_are_rejected(quote):
+    assert _verify(quote) == (False, 1)
+
+
+def test_long_genuine_quotes_up_to_the_limit_are_accepted():
+    long_passage = " ".join(f"Sentence number {i} explains how the shared model works in detail." for i in range(20))
+    quote = long_passage[:900]
+    assert 600 < len(quote) <= 1000 and _verify(quote, long_passage) == (True, 0)
+    assert _verify(long_passage[:1100], long_passage) == (False, 1)  # genuine but over 1000 characters
+
+
 def test_fuse_orders_by_reciprocal_rank_dedupes_and_renumbers():
     from rag.answer import _fuse
 

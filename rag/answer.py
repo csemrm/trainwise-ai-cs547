@@ -106,6 +106,34 @@ def _match_form(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
+def _skeleton(text: str) -> str:
+    """Letters and digits only, lowercase (NFKC first). Comparing skeletons checks that the same words appear in the
+    same order while ignoring punctuation, bullets, spacing and PDF glyph noise (a curly apostrophe that the model
+    reproduces as a control character, for instance). It cannot make up or reorder words."""
+    return re.sub(r"[^a-z0-9]+", "", unicodedata.normalize("NFKC", text).lower())
+
+
+_ELLIPSIS = re.compile(r"\.{3,}|…|\[\s*\.\.\.\s*\]")
+_MIN_FRAGMENT = 10  # alphanumeric characters; tiny fragments such as "AWS" cannot stitch a quote together
+
+
+def _occurs_verbatim(quote: str, passage: str) -> bool:
+    """Every ellipsis-separated fragment of the quote must occur in the passage, in order."""
+    haystack, position = _skeleton(passage), 0
+    fragments = [_skeleton(f) for f in _ELLIPSIS.split(quote)]
+    fragments = [f for f in fragments if f]
+    if not fragments:
+        return False
+    for fragment in fragments:
+        if len(fragment) < _MIN_FRAGMENT:
+            return False
+        found = haystack.find(fragment, position)
+        if found < 0:
+            return False
+        position = found + len(fragment)
+    return True
+
+
 def verify_quotes(raw_evidence, by_label: dict[str, Hit], cited: set[str]) -> tuple[list[Quote], int]:
     """Keep only quotes attributed to a cited passage that occur verbatim in that passage's text.
     Returns (verified quotes, number rejected). The model cannot fabricate 'exact text'."""
@@ -121,9 +149,9 @@ def verify_quotes(raw_evidence, by_label: dict[str, Hit], cited: set[str]) -> tu
             rejected += 1
             continue
         text = text.strip(_QUOTE_EDGES)  # shown to the user as given, punctuation included
-        form = _match_form(text).strip(" .,;:")  # matching ignores edge punctuation differences
+        form = _skeleton(text)
         ok = (lab in cited and lab in by_label and MIN_QUOTE_CHARS <= len(text) <= MAX_QUOTE_CHARS
-              and not _LINK_LIST.search(text) and form in _match_form(by_label[lab].text))
+              and not _LINK_LIST.search(text) and _occurs_verbatim(text, by_label[lab].text))
         if not ok:
             rejected += 1
         elif (lab, form) not in seen:
