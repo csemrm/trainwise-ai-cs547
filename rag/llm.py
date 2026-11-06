@@ -1,4 +1,5 @@
-"""LLM client. Anything with `generate(system, user) -> dict` and a `model` attribute can be swapped in."""
+"""LLM client. Anything with `generate(system, user) -> dict`, `verify(system, user) -> dict` and a
+`model` attribute can be swapped in (tests use a fake)."""
 import json
 import os
 from typing import Protocol
@@ -18,8 +19,53 @@ ANSWER_SCHEMA = {
                 "sufficient_evidence": {"type": "boolean"},
                 "answer": {"type": "string"},
                 "used_sources": {"type": "array", "items": {"type": "string"}},
+                "evidence": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {"label": {"type": "string"}, "quote": {"type": "string"}},
+                        "required": ["label", "quote"],
+                        "additionalProperties": False,
+                    },
+                },
             },
-            "required": ["sufficient_evidence", "answer", "used_sources"],
+            "required": ["sufficient_evidence", "answer", "used_sources", "evidence"],
+            "additionalProperties": False,
+        },
+    },
+}
+
+VERDICTS = ("supported", "partially_supported", "unsupported")
+
+VERIFY_SCHEMA = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "support_check",
+        "strict": True,
+        "schema": {
+            "type": "object",
+            # order matters: the model writes its reasoning first, then commits to a verdict
+            "properties": {
+                "reason": {"type": "string"},
+                "unsupported_claims": {"type": "array", "items": {"type": "string"}},
+                "verdict": {"type": "string", "enum": list(VERDICTS)},
+            },
+            "required": ["reason", "unsupported_claims", "verdict"],
+            "additionalProperties": False,
+        },
+    },
+}
+
+
+REWRITE_SCHEMA = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "search_queries",
+        "strict": True,
+        "schema": {
+            "type": "object",
+            "properties": {"search_queries": {"type": "array", "items": {"type": "string"}}},
+            "required": ["search_queries"],
             "additionalProperties": False,
         },
     },
@@ -35,6 +81,10 @@ class Generator(Protocol):
 
     def generate(self, system: str, user: str) -> dict: ...
 
+    def verify(self, system: str, user: str) -> dict: ...
+
+    def rewrite(self, system: str, user: str) -> dict: ...
+
 
 class OpenAIChat:
     def __init__(self, model: str | None = None, client=None):
@@ -48,13 +98,13 @@ class OpenAIChat:
             client = OpenAI()
         self.client = client
 
-    def generate(self, system: str, user: str) -> dict:
+    def _complete(self, system: str, user: str, schema: dict) -> dict:
         try:
             response = self.client.chat.completions.create(
                 model=self.model,
                 temperature=0,
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-                response_format=ANSWER_SCHEMA,
+                response_format=schema,
             )
             message = response.choices[0].message
         except Exception as exc:  # network, auth, rate limit, invalid model...
@@ -68,3 +118,12 @@ class OpenAIChat:
         if not isinstance(data, dict):
             raise GenerationError("language model returned an unexpected structure")
         return data
+
+    def generate(self, system: str, user: str) -> dict:
+        return self._complete(system, user, ANSWER_SCHEMA)
+
+    def verify(self, system: str, user: str) -> dict:
+        return self._complete(system, user, VERIFY_SCHEMA)
+
+    def rewrite(self, system: str, user: str) -> dict:
+        return self._complete(system, user, REWRITE_SCHEMA)

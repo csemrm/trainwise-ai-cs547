@@ -9,8 +9,9 @@ from evaluation.metrics import (element_coverage, grade_citations, grade_correct
 from evaluation.report import summarize
 from evaluation.run import evaluate, top_k_sweep, write_outputs
 from ingestion.config import connect
-from tests.fakes import FakeGenerator
+from tests.fakes import QUOTE_S1, FakeGenerator
 
+EVIDENCE = [{"label": "S1", "quote": QUOTE_S1}]
 ROOT = Path(__file__).resolve().parent.parent
 QS = json.loads((ROOT / "evaluation" / "questions.json").read_text())
 CATALOG = json.loads((ROOT / "corpus" / "catalog.json").read_text())
@@ -140,7 +141,8 @@ def test_evaluate_end_to_end_with_fakes_and_db_recording(corpus):
         {"id": "T2", "type": "unanswerable", "grading": "auto", "question": "guaranteed employment payroll",
          "expected": "refuse", "elements": [], "relevant": {}},
     ]}
-    gen = FakeGenerator({"sufficient_evidence": True, "answer": "Security is shared with the customer [S1].", "used_sources": ["S1"]})
+    gen = FakeGenerator({"sufficient_evidence": True, "answer": "Security is shared with the customer [S1].",
+                         "used_sources": ["S1"], "evidence": EVIDENCE})
     title_stem = {"Security Doc": "sec", "Pricing Doc": "price"}
     results = evaluate(corpus.db, corpus.collection, corpus.embedder, gen, qs, 3, True, title_stem)
     assert [(r["qid"], r["method"]) for r in results] == [("T1", "keyword"), ("T1", "vector"), ("T2", "keyword"), ("T2", "vector")]
@@ -148,7 +150,9 @@ def test_evaluate_end_to_end_with_fakes_and_db_recording(corpus):
     assert t1["correctness"] == "correct" and t1["citation_grade"] == 2 and t1["retrieval"]["hit"] == 1.0
     assert t1["citations"][0]["relevant"] is True and t1["retrieved"][0]["relevant"] is True
     t2 = next(r for r in results if r["qid"] == "T2" and r["method"] == "vector")
-    assert t2["correctness"] == "incorrect" and t2["citation_grade"] == 0  # the fake model answered an unanswerable question
+    # the fake model "answers" but its quote is not in the retrieved passage, so quote verification
+    # turns the answer into a refusal, which is the correct behavior for an unanswerable question
+    assert t2["correctness"] == "correct" and t2["sufficient"] is False and t2["refusal_reason"] == "no_verified_quote"
     rows = corpus.db.execute("SELECT method, correctness_grade, citation_grade FROM evaluation_results ORDER BY evaluation_id").fetchall()
     assert len(rows) == 4 and ("vector", "correct", 2) in rows
     assert corpus.db.execute("SELECT count(*) FROM questions").fetchone()[0] == 4
@@ -171,7 +175,7 @@ def test_sweep_report_and_output_files(corpus, tmp_path):
         {"id": "T2", "type": "ambiguous", "grading": "manual", "question": "security", "expected": "broad",
          "elements": [], "relevant": {}}]}
     title_stem = {"Security Doc": "sec", "Pricing Doc": "price"}
-    gen = FakeGenerator({"sufficient_evidence": True, "answer": "Shared [S1].", "used_sources": ["S1"]})
+    gen = FakeGenerator({"sufficient_evidence": True, "answer": "Shared [S1].", "used_sources": ["S1"], "evidence": EVIDENCE})
     results = evaluate(corpus.db, corpus.collection, corpus.embedder, gen, qs, 3, False, title_stem)
     import evaluation.run as run_module
     run_module_title = run_module.stems_by_title

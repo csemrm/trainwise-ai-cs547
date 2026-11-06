@@ -1,19 +1,25 @@
-"""Retrieval-augmented answering with validated citations.
+"""Retrieval-augmented answering with verified evidence.
 
-Flow: retrieve top-k passages -> LLM answers only from them (structured JSON) -> every citation
-label is checked against the labels actually supplied -> answer is kept only if it still has at
-least one valid citation; otherwise a safe "insufficient evidence" reply is returned.
+Flow: retrieve top-k passages -> LLM answers only from them (structured JSON with exact quotes) ->
+  1. every citation label is checked against the labels actually supplied;
+  2. every quote must appear verbatim in the passage it is attributed to (checked in code);
+  3. a second, independent model call judges whether the cited passages really support the answer
+     (a name in a link list does not);
+-> the answer is kept only if all three hold; otherwise a safe "insufficient evidence" reply is returned.
 
-Usage: python -m rag.ask "question" [--method vector|keyword] [--top-k 5] [--no-log]
+Usage: python -m rag.ask "question" [--method vector|keyword] [--top-k 5] [--no-log] [--no-verify]
 """
 import re
 import time
-from dataclasses import dataclass, field
+import unicodedata
+from dataclasses import dataclass, field, replace
 
 import psycopg
 
-from rag.llm import Generator, GenerationError  # noqa: F401  (re-exported for callers)
-from rag.prompt import MAX_QUESTION_CHARS, NO_EVIDENCE, SYSTEM_PROMPT, build_user_prompt, label
+from rag.llm import VERDICTS, Generator, GenerationError  # noqa: F401  (re-exported for callers)
+from rag.prompt import (MAX_QUESTION_CHARS, MAX_QUOTE_CHARS, MAX_REWRITE_QUERIES, MIN_QUOTE_CHARS, NO_EVIDENCE,
+                        REWRITE_MIN_WORDS, REWRITE_SYSTEM_PROMPT, SYSTEM_PROMPT, VERIFY_SYSTEM_PROMPT, build_user_prompt,
+                        build_verify_prompt, label)
 from retrieval.embed import Embedder
 from retrieval.search import Hit, keyword_search, vector_search
 
@@ -22,6 +28,11 @@ _LABEL = re.compile(r"S\d+")
 _IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 _LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 _URL = re.compile(r"<?(?:https?|ftp)://[^\s>)]*>?|www\.[^\s>)]+", re.IGNORECASE)
+_QUOTE_EDGES = " \t\r\n\"'“”‘’…"  # wrapping quote marks / ellipses, not sentence punctuation
+_MAX_CLAIMS, _MAX_NOTE_CHARS = 5, 300
+# AWS papers end every best practice with "Resources / Related documents: • Service A • Service B" link lists.
+# A name there says nothing about what the service does, so such text is never accepted as evidence.
+_LINK_LIST = re.compile(r"\b(related (documents|videos|examples|best practices|tools|blogs)|further reading|see also)\b", re.IGNORECASE)
 
 
 def sanitize_answer(text: str) -> str:
@@ -39,11 +50,18 @@ class Citation:
     hit: Hit
 
 
+@dataclass(frozen=True)
+class Quote:
+    label: str
+    text: str  # exact words, verified to occur in the cited passage
+    hit: Hit
+
+
 @dataclass
 class Answer:
     question: str
     text: str
-    sufficient: bool  # True only if the answer is supported by at least one valid citation
+    sufficient: bool  # True only if the answer is supported by valid citations, verified quotes and the verifier
     citations: list[Citation]
     retrieved: list[Hit]
     method: str
@@ -53,6 +71,11 @@ class Answer:
     retrieval_ms: int = 0
     total_ms: int = 0
     question_id: int | None = None  # set when logged
+    quotes: list[Quote] = field(default_factory=list)  # verbatim evidence, each checked against its passage
+    rejected_quotes: int = 0  # quotes the model gave that do not occur in the passage (discarded)
+    verification: dict | None = None  # {verdict, unsupported_claims, reason} from the verifier call
+    refusal_reason: str | None = None  # why the safe reply was used (None when answered)
+    search_queries: list[str] = field(default_factory=list)  # rewritten queries searched in addition to the question
 
 
 def check_citations(raw: dict, labels: set[str]) -> tuple[str, list[str], list[str]]:
@@ -75,6 +98,72 @@ def check_citations(raw: dict, labels: set[str]) -> tuple[str, list[str], list[s
     return re.sub(r"\s{2,}", " ", answer).strip(), valid, invalid
 
 
+def _match_form(text: str) -> str:
+    """Comparison form: NFKC (fixes ligatures), unified quotes/dashes, lowercase, single spaces."""
+    text = unicodedata.normalize("NFKC", text)
+    for src, dst in (("‘", "'"), ("’", "'"), ("“", '"'), ("”", '"'), ("–", "-"), ("—", "-")):
+        text = text.replace(src, dst)
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def verify_quotes(raw_evidence, by_label: dict[str, Hit], cited: set[str]) -> tuple[list[Quote], int]:
+    """Keep only quotes attributed to a cited passage that occur verbatim in that passage's text.
+    Returns (verified quotes, number rejected). The model cannot fabricate 'exact text'."""
+    if not isinstance(raw_evidence, list):
+        return [], 0
+    verified: list[Quote] = []
+    rejected = 0
+    seen: set[tuple[str, str]] = set()
+    for item in raw_evidence:
+        lab = item.get("label") if isinstance(item, dict) else None
+        text = item.get("quote") if isinstance(item, dict) else None
+        if not (isinstance(lab, str) and isinstance(text, str)):
+            rejected += 1
+            continue
+        text = text.strip(_QUOTE_EDGES)  # shown to the user as given, punctuation included
+        form = _match_form(text).strip(" .,;:")  # matching ignores edge punctuation differences
+        ok = (lab in cited and lab in by_label and MIN_QUOTE_CHARS <= len(text) <= MAX_QUOTE_CHARS
+              and not _LINK_LIST.search(text) and form in _match_form(by_label[lab].text))
+        if not ok:
+            rejected += 1
+        elif (lab, form) not in seen:
+            seen.add((lab, form))
+            verified.append(Quote(lab, text, by_label[lab]))
+    return verified, rejected
+
+
+def _clean_verification(raw: dict) -> dict:
+    """Normalize verifier output; anything unexpected counts as 'unsupported' (fail closed)."""
+    verdict = raw.get("verdict") if isinstance(raw, dict) else None
+    claims = raw.get("unsupported_claims") if isinstance(raw, dict) else None
+    reason = raw.get("reason") if isinstance(raw, dict) else None
+    return {
+        "verdict": verdict if verdict in VERDICTS else "unsupported",
+        "unsupported_claims": [sanitize_answer(c)[:_MAX_NOTE_CHARS] for c in claims if isinstance(c, str)][:_MAX_CLAIMS]
+        if isinstance(claims, list) else [],
+        "reason": sanitize_answer(reason)[:_MAX_NOTE_CHARS] if isinstance(reason, str) else "",
+    }
+
+
+def _search(conn, collection, embedder, method: str, query: str, top_k: int) -> list[Hit]:
+    if method == "keyword":
+        return keyword_search(conn, query, top_k)
+    return vector_search(conn, collection, embedder, query, top_k)
+
+
+def _fuse(result_lists: list[list[Hit]], top_k: int) -> list[Hit]:
+    """Reciprocal rank fusion of several result lists (k=60): passages found by more than one query,
+    or ranked high by one, come first. A hit keeps the score from the query that found it first."""
+    scores: dict[int, float] = {}
+    first: dict[int, Hit] = {}
+    for hits in result_lists:
+        for h in hits:
+            scores[h.chunk_id] = scores.get(h.chunk_id, 0.0) + 1.0 / (60 + h.rank)
+            first.setdefault(h.chunk_id, h)
+    order = sorted(scores, key=lambda cid: (-scores[cid], first[cid].rank))[:top_k]
+    return [replace(first[cid], rank=i) for i, cid in enumerate(order, start=1)]
+
+
 def answer_question(
     conn: psycopg.Connection,
     collection,
@@ -83,8 +172,12 @@ def answer_question(
     question: str,
     top_k: int = 5,
     method: str = "vector",
+    verify: bool = True,
+    rewrite: bool = False,
 ) -> Answer:
-    """Raises ValueError for bad input and GenerationError / backend errors for outages."""
+    """Raises ValueError for bad input and GenerationError / backend errors for outages. Verification
+    errors also raise (fail closed): an answer is never returned without its verification. Query
+    rewriting (long questions only) is an enhancement and fails open to the question as written."""
     question = question.strip()
     if not question:
         raise ValueError("question must not be empty")
@@ -94,27 +187,51 @@ def answer_question(
         raise ValueError("method must be 'vector' or 'keyword'")
 
     start = time.perf_counter()
-    hits = (
-        keyword_search(conn, question, top_k)
-        if method == "keyword"
-        else vector_search(conn, collection, embedder, question, top_k)
-    )
-    retrieval_ms = round((time.perf_counter() - start) * 1000)
+    search_queries: list[str] = []
+    if rewrite and len(question.split()) >= REWRITE_MIN_WORDS:
+        try:
+            proposed = generator.rewrite(REWRITE_SYSTEM_PROMPT, f"Question: {question}")
+            proposed = proposed.get("search_queries") if isinstance(proposed, dict) else None
+            for q in proposed if isinstance(proposed, list) else []:
+                q = sanitize_answer(q).strip()[:300] if isinstance(q, str) else ""
+                if q and q.lower() != question.lower() and q not in search_queries:
+                    search_queries.append(q)
+            search_queries = search_queries[:MAX_REWRITE_QUERIES]
+        except GenerationError:
+            pass  # enhancement only: fall back to the question as written
+    searches = [question] + search_queries
+    found = [_search(conn, collection, embedder, method, q, top_k) for q in searches]
+    hits = found[0] if len(found) == 1 else _fuse(found, top_k)
+    retrieval_ms = round((time.perf_counter() - start) * 1000)  # includes the rewrite call when used
 
-    def result(text, sufficient, citations, invalid=()):
+    def result(text, sufficient, citations, reason=None, invalid=(), quotes=(), rejected=0, verification=None):
         return Answer(question, text, sufficient, citations, hits, method, top_k, generator.model,
-                      list(invalid), retrieval_ms, round((time.perf_counter() - start) * 1000))
+                      list(invalid), retrieval_ms, round((time.perf_counter() - start) * 1000),
+                      quotes=list(quotes), rejected_quotes=rejected, verification=verification, refusal_reason=reason,
+                      search_queries=search_queries)
 
     if not hits:  # nothing to ground an answer on: do not call the model at all
-        return result(NO_EVIDENCE, False, [])
+        return result(NO_EVIDENCE, False, [], "no_passages")
 
     raw = generator.generate(SYSTEM_PROMPT, build_user_prompt(question, hits))
     by_label = {label(i): hit for i, hit in enumerate(hits, start=1)}
     text, valid, invalid = check_citations(raw, set(by_label))
 
-    if raw.get("sufficient_evidence") is not True or not text or not valid:
-        return result(NO_EVIDENCE, False, [], invalid)
-    return result(text, True, [Citation(lab, by_label[lab]) for lab in valid], invalid)
+    if raw.get("sufficient_evidence") is not True or not text:
+        return result(NO_EVIDENCE, False, [], "model_insufficient", invalid)
+    if not valid:
+        return result(NO_EVIDENCE, False, [], "no_valid_citation", invalid)
+    quotes, rejected = verify_quotes(raw.get("evidence"), by_label, set(valid))
+    if not quotes:
+        return result(NO_EVIDENCE, False, [], "no_verified_quote", invalid, rejected=rejected)
+
+    verification = None
+    if verify:
+        cited = [(lab, by_label[lab]) for lab in valid]
+        verification = _clean_verification(generator.verify(VERIFY_SYSTEM_PROMPT, build_verify_prompt(question, text, cited)))
+        if verification["verdict"] == "unsupported":
+            return result(NO_EVIDENCE, False, [], "verification_failed", invalid, rejected=rejected, verification=verification)
+    return result(text, True, [Citation(lab, by_label[lab]) for lab in valid], None, invalid, quotes, rejected, verification)
 
 
 def log_answer(conn: psycopg.Connection, answer: Answer) -> int:

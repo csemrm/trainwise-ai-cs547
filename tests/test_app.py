@@ -9,11 +9,11 @@ from streamlit.testing.v1 import AppTest
 import app.services as services_module
 from app.services import AppServices
 from rag.llm import GenerationError
-from tests.fakes import FakeGenerator
+from tests.fakes import QUOTE_S1, FakeGenerator
 
 SCRIPT = str(Path(__file__).resolve().parent.parent / "app" / "streamlit_app.py")
 GOOD = {"sufficient_evidence": True, "answer": "Security is shared between AWS and the customer [S1].",
-        "used_sources": ["S1"]}
+        "used_sources": ["S1"], "evidence": [{"label": "S1", "quote": QUOTE_S1}]}
 
 
 @pytest.fixture
@@ -68,6 +68,53 @@ def test_model_output_is_never_rendered_as_markdown(make_app):
     assert not any("evil.example" in w.value for w in at.warning)
 
 
+def test_exact_quotes_and_verification_are_shown(make_app):
+    at = ask(make_app(FakeGenerator(GOOD)), "shared responsibility model security AWS")
+    assert any(s.value == "Exact text from the documents" for s in at.subheader)
+    assert any(QUOTE_S1 in t.value for t in at.text)
+    assert any("Security Doc" in c.value and "page 1" in c.value for c in at.caption)
+    assert any("cited passages support this answer" in c.value for c in at.caption)
+
+
+def test_partial_support_warns_and_lists_unsupported_claims_as_plain_text(make_app):
+    verdict = {"verdict": "partially_supported", "unsupported_claims": ["claim **bold** [x](https://evil.example)"], "reason": ""}
+    at = ask(make_app(FakeGenerator(GOOD, verification=verdict)), "shared responsibility model security AWS")
+    assert any("partly supported" in w.value for w in at.warning)
+    assert any("Not supported:" in t.value and "evil" not in t.value for t in at.text)
+    assert not any("evil" in m.value for m in at.markdown)
+
+
+def test_withheld_answer_shows_the_reason(make_app):
+    verdict = {"verdict": "unsupported", "unsupported_claims": [], "reason": "only a link list"}
+    at = ask(make_app(FakeGenerator(GOOD, verification=verdict)), "shared responsibility model security AWS")
+    assert any("could not find enough information" in i.value for i in at.info)
+    assert any("second check found" in c.value for c in at.caption)
+    assert not any(s.value == "Exact text from the documents" for s in at.subheader)
+
+
+def test_verification_can_be_turned_off_in_the_ui(make_app):
+    gen = FakeGenerator(GOOD, verification={"verdict": "unsupported", "unsupported_claims": [], "reason": ""})
+    at = make_app(gen)
+    next(c for c in at.sidebar.checkbox if c.label.startswith("Verify answers")).uncheck()
+    ask(at, "shared responsibility model security AWS")
+    assert gen.verify_calls == [] and any("Verification was turned off" in c.value for c in at.caption)
+
+
+def test_long_questions_show_the_rewritten_queries_and_can_opt_out(make_app):
+    long_q = "shared responsibility model security AWS " + " ".join(["please"] * 30)
+    gen = FakeGenerator(GOOD, rewritten=["responsibility split security"])
+    at = ask(make_app(gen), long_q)
+    assert len(gen.rewrite_calls) == 1
+    assert any(e.label.startswith("Also searched for") for e in at.expander)
+    assert any("responsibility split security" in t.value for t in at.text)
+
+    gen2 = FakeGenerator(GOOD, rewritten=["responsibility split security"])
+    at2 = make_app(gen2)
+    next(c for c in at2.sidebar.checkbox if c.label.startswith("Rewrite long")).uncheck()
+    ask(at2, long_q)
+    assert gen2.rewrite_calls == []
+
+
 def test_question_is_logged_by_default(make_app, corpus):
     ask(make_app(FakeGenerator(GOOD)), "shared responsibility model security AWS")
     assert corpus.db.execute("SELECT count(*) FROM questions").fetchone()[0] == 1
@@ -75,7 +122,7 @@ def test_question_is_logged_by_default(make_app, corpus):
 
 def test_logging_can_be_disabled(make_app, corpus):
     at = make_app(FakeGenerator(GOOD))
-    at.sidebar.checkbox[0].uncheck()
+    next(c for c in at.sidebar.checkbox if c.label.startswith("Save this question")).uncheck()
     ask(at, "shared responsibility model security AWS")
     assert corpus.db.execute("SELECT count(*) FROM questions").fetchone()[0] == 0
 

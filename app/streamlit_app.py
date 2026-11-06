@@ -22,6 +22,14 @@ EXAMPLES = [
     "Does AWS guarantee that I will get a job after passing the exam?",
 ]
 
+REFUSAL_REASONS = {  # fixed strings only (never model output)
+    "no_passages": "No passages were found for this question.",
+    "model_insufficient": "The retrieved passages do not contain the answer.",
+    "no_valid_citation": "The model's answer had no valid citation, so it was withheld.",
+    "no_verified_quote": "The model could not quote the documents word for word, so its answer was withheld.",
+    "verification_failed": "A second check found that the cited passages do not support the answer, so it was withheld.",
+}
+
 st.set_page_config(page_title="TrainWise AI", page_icon=":mortar_board:", layout="wide")
 st.title("TrainWise AI")
 st.caption(
@@ -34,6 +42,12 @@ with st.sidebar:
     method = st.radio("Retrieval method", ["vector", "keyword"], format_func=lambda m: {
         "vector": "Vector (semantic)", "keyword": "Keyword (PostgreSQL full-text)"}[m])
     top_k = st.slider("Passages retrieved", 1, 10, 5)
+    verify_answers = st.checkbox("Verify answers (recommended)", value=True,
+                                 help="A second check confirms the cited passages really support the answer. "
+                                      "Turning it off is faster but allows weakly supported answers.")
+    rewrite_long = st.checkbox("Rewrite long questions for search", value=True,
+                               help="Questions of 30+ words (exam-style scenarios) are also searched with three "
+                                    "shorter rewrites. The answer is still quoted word for word from the documents.")
     log_question = st.checkbox("Save this question to the evaluation log", value=True,
                                help="Stores the question text, answer and retrieved passages. No personal data.")
     st.markdown("**Examples**")
@@ -55,7 +69,8 @@ if submitted:
         with st.spinner("Searching documents and writing the answer..."):
             with services.connect_fn() as conn:
                 answer = answer_question(conn, services.collection, services.embedder, services.generator,
-                                         question, top_k, method)
+                                         question, top_k, method, verify=verify_answers,
+                                         rewrite=rewrite_long)
                 if log_question:
                     try:
                         log_answer(conn, answer)
@@ -81,8 +96,33 @@ if submitted:
         # renderer could auto-load an attacker-chosen image URL. Regex sanitizing alone is bypassable
         # (reference-style images, protocol-relative URLs), so no markdown parser sees this string.
         st.text(answer.text)
+        if answer.verification:
+            if answer.verification["verdict"] == "supported":
+                st.caption("Checked: the cited passages support this answer.")
+            else:  # partially_supported: model-written notes, shown as plain text only
+                st.warning("Only partly supported by the cited passages. Treat the unsupported parts with caution.")
+                for claim in answer.verification["unsupported_claims"]:
+                    st.text(f"Not supported: {claim}")
+        elif not verify_answers:
+            st.caption("Verification was turned off for this answer.")
     else:
         st.info(answer.text)  # fixed constant message, not model output
+        if answer.refusal_reason in REFUSAL_REASONS:
+            st.caption(REFUSAL_REASONS[answer.refusal_reason])
+
+    if answer.quotes:
+        st.subheader("Exact text from the documents")
+        st.caption("Word-for-word excerpts, each checked to appear on the cited page.")
+        for q in answer.quotes:
+            h = q.hit
+            st.text(f"“{q.text}”")  # plain text: document content is untrusted
+            st.caption(f"[{q.label}] {h.document_title} · page {h.page_number}"
+                       + (f" · {h.section_label}" if h.section_label else ""))
+
+    if answer.search_queries:
+        with st.expander("Also searched for (rewritten from your long question)"):
+            for q in answer.search_queries:
+                st.text(q)  # model-written: plain text only
 
     c1, c2, c3 = st.columns(3)
     c1.metric("Retrieval", f"{answer.retrieval_ms} ms")

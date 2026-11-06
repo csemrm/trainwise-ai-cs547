@@ -8,7 +8,7 @@ from rag.answer import answer_question, check_citations, log_answer
 from rag.llm import GenerationError, OpenAIChat
 from rag.prompt import NO_EVIDENCE, SYSTEM_PROMPT, build_user_prompt
 from retrieval.search import Hit, keyword_search
-from tests.fakes import FakeGenerator
+from tests.fakes import QUOTE_S1, FakeGenerator
 
 QUESTION = "shared responsibility model security AWS"
 
@@ -19,7 +19,7 @@ def ask(corpus, generator, question=QUESTION, **kwargs):
 
 def good(**overrides):
     base = {"sufficient_evidence": True, "answer": "Security is shared between AWS and the customer [S1].",
-            "used_sources": ["S1"]}
+            "used_sources": ["S1"], "evidence": [{"label": "S1", "quote": QUOTE_S1}]}
     return {**base, **overrides}
 
 
@@ -166,6 +166,185 @@ def test_refusal_is_logged_with_no_cited_passages(corpus):
     log_answer(corpus.db, ans)
     assert corpus.db.execute("SELECT count(*) FROM retrieval_results WHERE cited").fetchone()[0] == 0
     assert corpus.db.execute("SELECT answer_text FROM questions").fetchone()[0] == NO_EVIDENCE
+
+
+QUOTE_S2 = "AWS Identity and Access Management controls who can access which resources."
+
+
+def test_verified_quotes_are_returned_and_verifier_sees_only_cited_passages(corpus):
+    gen = FakeGenerator(good())
+    ans = ask(corpus, gen, top_k=3)
+    assert ans.sufficient and ans.refusal_reason is None and ans.rejected_quotes == 0
+    assert [(q.label, q.text, q.hit.vector_id) for q in ans.quotes] == [("S1", QUOTE_S1, "sec-00000")]
+    assert ans.verification["verdict"] == "supported"
+    assert len(gen.verify_calls) == 1
+    system, user = gen.verify_calls[0]
+    assert "fact-checker" in system and QUOTE_S1 in user and 'id="S1"' in user
+    assert 'id="S2"' not in user and 'id="S3"' not in user  # only cited passages are shown to the verifier
+    assert "Proposed answer: Security is shared" in user and "Question: " + QUESTION in user
+
+
+def test_fabricated_quote_is_rejected_and_answer_refused(corpus):
+    gen = FakeGenerator(good(evidence=[{"label": "S1", "quote": "AWS guarantees every certified student a job."}]))
+    ans = ask(corpus, gen, top_k=3)
+    assert not ans.sufficient and ans.text == NO_EVIDENCE and ans.refusal_reason == "no_verified_quote"
+    assert ans.rejected_quotes == 1 and ans.quotes == [] and gen.verify_calls == []  # verifier never reached
+
+
+@pytest.mark.parametrize("evidence", [
+    [{"label": "S2", "quote": QUOTE_S1}],  # real text, attributed to the wrong passage
+    [{"label": "S2", "quote": QUOTE_S2}],  # real text, but S2 is not cited by the answer
+    [{"label": "S1", "quote": "too short"}],  # below the minimum length
+    [{"label": "S9", "quote": QUOTE_S1}],  # label that was never supplied
+    [{"label": "S1"}, {"quote": QUOTE_S1}, "text", None, {"label": 1, "quote": 2}],  # malformed items
+    "not a list", None,
+])
+def test_unusable_evidence_is_rejected(corpus, evidence):
+    ans = ask(corpus, FakeGenerator(good(evidence=evidence)), top_k=3)
+    assert not ans.sufficient and ans.refusal_reason == "no_verified_quote"
+
+
+def test_quote_matching_tolerates_case_spacing_quotes_ligatures_and_ellipsis(corpus):
+    messy = "“…the  SHARED responsibility model divides security duties between AWS and the customer…”"
+    ans = ask(corpus, FakeGenerator(good(evidence=[{"label": "S1", "quote": messy}])), top_k=3)
+    assert ans.sufficient and ans.quotes[0].text.startswith("the  SHARED")
+
+
+def test_duplicate_quotes_are_returned_once_and_bad_ones_are_counted(corpus):
+    ev = [{"label": "S1", "quote": QUOTE_S1}, {"label": "S1", "quote": QUOTE_S1.upper()},
+          {"label": "S1", "quote": "this sentence is not in the passage at all"}]
+    ans = ask(corpus, FakeGenerator(good(evidence=ev)), top_k=3)
+    assert len(ans.quotes) == 1 and ans.rejected_quotes == 1
+
+
+def test_verifier_rejection_refuses_even_with_valid_citation_and_quote(corpus):
+    """The link-list case: the label and the quote are real, but the passage does not answer the question."""
+    verdict = {"verdict": "unsupported", "unsupported_claims": ["TCO Calculator compares on-premises with AWS"],
+               "reason": "The passage only lists the tool under related documents."}
+    ans = ask(corpus, FakeGenerator(good(), verification=verdict), top_k=3)
+    assert not ans.sufficient and ans.text == NO_EVIDENCE and ans.refusal_reason == "verification_failed"
+    assert ans.verification["verdict"] == "unsupported" and ans.citations == [] and ans.quotes == []
+
+
+def test_partially_supported_answer_is_kept_with_the_unsupported_claims(corpus):
+    verdict = {"verdict": "partially_supported", "unsupported_claims": ["claim two"], "reason": "inferred"}
+    ans = ask(corpus, FakeGenerator(good(), verification=verdict), top_k=3)
+    assert ans.sufficient and ans.verification["verdict"] == "partially_supported"
+    assert ans.verification["unsupported_claims"] == ["claim two"]
+
+
+@pytest.mark.parametrize("junk", [{}, {"verdict": "maybe"}, {"verdict": None}, [], "supported", None])
+def test_malformed_verifier_output_fails_closed(corpus, junk):
+    ans = ask(corpus, FakeGenerator(good(), verification=junk), top_k=3)
+    assert not ans.sufficient and ans.refusal_reason == "verification_failed"
+
+
+def test_verifier_text_is_sanitized_and_capped(corpus):
+    verdict = {"verdict": "partially_supported", "reason": "see ![x](https://evil.example/a?d=1) " + "x" * 900,
+               "unsupported_claims": ["visit https://evil.example now"] + ["c"] * 9}
+    ans = ask(corpus, FakeGenerator(good(), verification=verdict), top_k=3)
+    v = ans.verification
+    assert "evil" not in v["reason"] and len(v["reason"]) <= 300
+    assert "evil" not in v["unsupported_claims"][0] and len(v["unsupported_claims"]) == 5
+
+
+def test_verifier_failure_raises_instead_of_returning_an_unverified_answer(corpus):
+    gen = FakeGenerator(good(), verify_error=GenerationError("language model request failed (APIError)"))
+    with pytest.raises(GenerationError):
+        ask(corpus, gen, top_k=3)
+
+
+def test_verification_can_be_disabled(corpus):
+    gen = FakeGenerator(good(), verification={"verdict": "unsupported", "unsupported_claims": [], "reason": ""})
+    ans = ask(corpus, gen, top_k=3, verify=False)
+    assert ans.sufficient and ans.verification is None and gen.verify_calls == []
+    assert ans.quotes  # quote checking still applies
+
+
+def test_refusal_reasons_are_distinguishable(corpus):
+    insufficient = {"sufficient_evidence": False, "answer": "", "used_sources": [], "evidence": []}
+    assert ask(corpus, FakeGenerator(insufficient)).refusal_reason == "model_insufficient"
+    assert ask(corpus, FakeGenerator(good(answer="No cite.", used_sources=[]))).refusal_reason == "no_valid_citation"
+    gen = FakeGenerator(good())
+    assert ask(corpus, gen, question="the of and", method="keyword").refusal_reason == "no_passages"
+
+
+def test_openai_chat_verify_uses_the_support_schema():
+    verdict = {"verdict": "supported", "unsupported_claims": [], "reason": "ok"}
+    client = FakeClient(content=json.dumps(verdict))
+    out = OpenAIChat(model="m", client=client).verify("sys", "usr")
+    assert out == verdict
+    assert client.calls[0]["response_format"]["json_schema"]["name"] == "support_check"
+    assert client.calls[0]["response_format"]["json_schema"]["schema"]["properties"]["verdict"]["enum"] == [
+        "supported", "partially_supported", "unsupported"]
+
+
+LONG = QUESTION + " " + " ".join(["please"] * 30)  # 35 words: long enough to trigger rewriting
+QUOTE_S3 = "Encryption at rest and in transit protects customer data."
+
+
+def _hit(chunk_id, rank):
+    return Hit(chunk_id, 1, "Doc", 1, None, f"t{chunk_id}", f"v{chunk_id}", "vector", rank, 0.5)
+
+
+def test_fuse_orders_by_reciprocal_rank_dedupes_and_renumbers():
+    from rag.answer import _fuse
+
+    a = [_hit(1, 1), _hit(2, 2), _hit(3, 3)]
+    b = [_hit(3, 1), _hit(4, 2)]
+    fused = _fuse([a, b], 3)
+    assert [h.chunk_id for h in fused] == [3, 1, 2]  # 3 is found by both queries
+    assert [h.rank for h in fused] == [1, 2, 3]
+    assert _fuse([a], 2) == [_hit(1, 1), _hit(2, 2)]
+
+
+def test_short_questions_are_never_rewritten(corpus):
+    gen = FakeGenerator(good(), rewritten=["unused query"])
+    ans = ask(corpus, gen, question=QUESTION, top_k=3, rewrite=True)
+    assert gen.rewrite_calls == [] and ans.search_queries == []
+
+
+def test_long_question_is_rewritten_and_the_rewritten_queries_are_searched(corpus):
+    """The long question alone finds nothing useful; the rewritten query reaches the encryption passage."""
+    stop_only = "the of and " * 11  # 33 words, all stop words: keyword search returns nothing for it
+    raw = good(answer="Data is protected by encryption [S1].",
+               evidence=[{"label": "S1", "quote": QUOTE_S3}])
+    gen = FakeGenerator(raw, rewritten=["encryption customer data"])
+    ans = ask(corpus, gen, question=stop_only, method="keyword", top_k=3, rewrite=True)
+    assert len(gen.rewrite_calls) == 1 and "untrusted" in gen.rewrite_calls[0][0]
+    assert ans.search_queries == ["encryption customer data"]
+    assert ans.sufficient and ans.quotes[0].text == QUOTE_S3 and ans.retrieved[0].vector_id == "sec-00002"
+
+
+def test_rewrite_is_off_by_default(corpus):
+    gen = FakeGenerator(good(), rewritten=["x"])
+    assert ask(corpus, gen, question=LONG, top_k=3).search_queries == [] and gen.rewrite_calls == []
+
+
+def test_rewrite_failure_falls_back_to_the_question_as_written(corpus):
+    gen = FakeGenerator(good(), rewrite_error=GenerationError("language model request failed (APIError)"))
+    ans = ask(corpus, gen, question=LONG, method="keyword", top_k=3, rewrite=True)
+    assert ans.search_queries == [] and ans.sufficient  # answered from the original search
+
+
+def test_rewritten_queries_are_cleaned_deduped_and_capped(corpus):
+    junk = ["first query", "first query", "see https://evil.example/x?d=1", None, 5, "", "third query", "fourth query"]
+    gen = FakeGenerator(good(), rewritten=junk)
+    ans = ask(corpus, gen, question=LONG, method="keyword", top_k=3, rewrite=True)
+    assert ans.search_queries == ["first query", "see [link removed]", "third query"]
+
+
+@pytest.mark.parametrize("bad", ["a string", None, {"x": 1}, 7])
+def test_malformed_rewrite_output_is_ignored(corpus, bad):
+    gen = FakeGenerator(good(), rewritten=bad)
+    ans = ask(corpus, gen, question=LONG, method="keyword", top_k=3, rewrite=True)
+    assert ans.search_queries == [] and ans.sufficient
+
+
+def test_openai_chat_rewrite_uses_the_query_schema():
+    client = FakeClient(content=json.dumps({"search_queries": ["a", "b", "c"]}))
+    assert OpenAIChat(model="m", client=client).rewrite("s", "u") == {"search_queries": ["a", "b", "c"]}
+    assert client.calls[0]["response_format"]["json_schema"]["name"] == "search_queries"
 
 
 class FakeClient:

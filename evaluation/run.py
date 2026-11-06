@@ -42,7 +42,8 @@ def evaluate(conn, collection, embedder, generator, qs: dict, top_k: int, log_to
                    "method": method, "top_k": top_k, "answer": "", "sufficient": False, "error": None,
                    "citations": [], "retrieved": [], "retrieval": None, "relevance_grade": None, "correctness": None,
                    "correctness_note": "", "citation_grade": None, "retrieval_ms": 0, "total_ms": 0,
-                   "invalid_citations": []}
+                   "invalid_citations": [], "refusal_reason": None, "verification": None, "quotes": [],
+                   "rejected_quotes": 0}
             try:
                 ans = answer_question(conn, collection, embedder, generator, q["question"], top_k, method)
             except Exception as exc:  # recorded, not fatal: one failed call must not lose the whole run
@@ -53,6 +54,9 @@ def evaluate(conn, collection, embedder, generator, qs: dict, top_k: int, log_to
             pages = [page_of(h) for h in ans.retrieved]
             rec.update(
                 answer=ans.text, sufficient=ans.sufficient, invalid_citations=ans.invalid_citations,
+                refusal_reason=ans.refusal_reason, verification=ans.verification, rejected_quotes=ans.rejected_quotes,
+                quotes=[{"label": q.label, "page": q.hit.page_number, "title": q.hit.document_title, "text": q.text}
+                        for q in ans.quotes],
                 retrieval_ms=ans.retrieval_ms, total_ms=ans.total_ms,
                 retrieved=[{"rank": h.rank, "title": h.document_title, "page": h.page_number, "score": round(h.score, 4),
                             "relevant": page_of(h) in relevant} for h in ans.retrieved],

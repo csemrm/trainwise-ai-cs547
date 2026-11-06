@@ -62,6 +62,15 @@ def summarize(results: list[dict], sweep: dict, meta: dict) -> str:
             table(["method", "correct/partial/incorrect", "false refusals", "unanswerable refused", "citation grade (0-2)",
                    "median retrieval ms", "median end-to-end ms"], rows), ""]
 
+    # 3b. why answers were refused (verification layers)
+    reasons = sorted({r["refusal_reason"] for r in results if r.get("refusal_reason")})
+    if reasons:
+        rows = [[why] + [sum(1 for r in by(m) if r.get("refusal_reason") == why) for m in METHODS] for why in reasons]
+        verdicts = {m: Counter((r.get("verification") or {}).get("verdict") for r in by(m) if r.get("verification")) for m in METHODS}
+        out += ["## Why answers were refused (counts)\n", table(["reason", "keyword", "vector"], rows),
+                "", "Verifier verdicts on answers that reached verification: "
+                + "; ".join(f"{m}: " + ", ".join(f"{k} {v}" for k, v in sorted(verdicts[m].items())) for m in METHODS), ""]
+
     # 4. by type
     types = sorted({r["type"] for r in results})
     rows = []

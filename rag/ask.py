@@ -15,13 +15,16 @@ def main() -> int:
     parser.add_argument("--method", choices=["vector", "keyword"], default="vector")
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--no-log", action="store_true", help="do not store the question in PostgreSQL")
+    parser.add_argument("--no-verify", action="store_true", help="skip the second support check (faster, weaker)")
+    parser.add_argument("--no-rewrite", action="store_true", help="never rewrite long questions into a search query")
     args = parser.parse_args()
 
     embedder = OpenAIEmbedder()
     try:
         with connect() as conn:
             ans = answer_question(conn, get_collection(embedder.model), embedder, OpenAIChat(),
-                                  args.question, args.top_k, args.method)
+                                  args.question, args.top_k, args.method, verify=not args.no_verify,
+                                  rewrite=not args.no_rewrite)
             if not args.no_log:
                 log_answer(conn, ans)
     except (ValueError, GenerationError) as exc:
@@ -31,6 +34,16 @@ def main() -> int:
     for c in ans.citations:
         h = c.hit
         print(f"[{c.label}] {h.document_title}, p.{h.page_number}" + (f" ({h.section_label})" if h.section_label else ""))
+    for q in ans.search_queries:
+        print(f"\nsearched also for: {q}")
+    if ans.quotes:
+        print("\nExact text from the documents:")
+        for q in ans.quotes:
+            print(f'  [{q.label}] "{q.text}" ({q.hit.document_title}, p.{q.hit.page_number})')
+    if ans.verification:
+        print(f"\nverification: {ans.verification['verdict']}" + (f" ({ans.verification['reason']})" if ans.verification["reason"] else ""))
+    if ans.refusal_reason:
+        print(f"\nwithheld: {ans.refusal_reason}" + (f" ({ans.verification['reason']})" if ans.verification and ans.verification["reason"] else ""))
     print(f"\nsufficient={ans.sufficient} invalid_citations={ans.invalid_citations} retrieval={ans.retrieval_ms}ms "
           f"total={ans.total_ms}ms model={ans.model} logged_id={ans.question_id}")
     return 0
