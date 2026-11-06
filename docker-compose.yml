@@ -5,6 +5,7 @@ x-app: &app
   environment:
     POSTGRES_HOST: postgres # service name; overrides the localhost default used outside Docker
     CHROMA_PATH: /app/chroma_data
+    ADMIN_ENABLED: ${ADMIN_ENABLED:-false} # the admin page has no login: opt in per machine
   depends_on:
     postgres:
       condition: service_healthy
