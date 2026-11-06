@@ -31,7 +31,11 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest tests/test_ingestion.py::test_chunks_respect_max_tokens_and_overlap   # single test
 .venv/bin/python -m ingestion.stats                             # dry-run extract+chunk over corpus/raw (needs corpus/download.sh first)
 .venv/bin/python -m ingestion.load                              # load docs/topics/chunks into Postgres (needs docker compose up -d); idempotent
+.venv/bin/python -m ingestion.index                             # embed chunks (OpenAI text-embedding-3-small) into ChromaDB at CHROMA_PATH; idempotent (re-embeds only new/changed text, deletes stale)
+.venv/bin/python -m retrieval.search "question" --method vector|keyword --top-k 5   # try both retrievers
 ```
+`.env` values override exported shell variables (a stale shell `OPENAI_API_KEY` once caused 401s). Chroma uses one collection per embedding model (`chunks_<model>`), cosine space, persisted locally in git-ignored `chroma_data/`. `retrieval/search.py` is the shared service: `keyword_search` (Postgres FTS, OR-ed terms, `ts_rank_cd`) and `vector_search` (Chroma ids joined to Postgres metadata) both return `Hit` objects; `top_k` must be 1-20. Tests use a fake offline embedder, so they cost nothing.
+
 DB tests (`tests/test_load.py`) run in a throwaway schema on the compose Postgres and skip if it is down. Python reads `.env` itself (`ingestion/config.py`). `corpus/catalog.json` holds per-document title/category/topic mapping for `ingestion.load`. `ingestion.load` loads one transaction per document: unchanged `content_hash` is skipped, changed hash replaces the document and returns `stale_vector_ids` for the vector step to delete from ChromaDB.
 Ingestion design: `ingestion/extract.py` (raw text -> cleaned `Page`s: strips repeated headers, footer page number, NFKC ligatures; footer title becomes `section`), `ingestion/chunk.py` (sentence-aware ~450-token chunks, 75 overlap, never crossing pages so each citation has one page; `vector_id` = `<doc_slug>-<index:05d>`). Page numbers are physical PDF pages, not printed labels.
 

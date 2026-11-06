@@ -1,4 +1,4 @@
-"""Environment config. Reads a git-ignored .env (without overriding real env vars)."""
+"""Environment config. Reads the git-ignored .env; its values override shell variables."""
 import os
 from pathlib import Path
 
@@ -13,7 +13,9 @@ def load_env(path: str | Path = ".env") -> None:
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             key, _, value = line.partition("=")
-            os.environ.setdefault(key.strip(), value.strip())
+            # .env wins over exported shell variables: a stale OPENAI_API_KEY in the
+            # shell profile otherwise silently shadows the project's key (401 errors)
+            os.environ[key.strip()] = value.strip()
 
 
 def connect(**overrides) -> psycopg.Connection:
