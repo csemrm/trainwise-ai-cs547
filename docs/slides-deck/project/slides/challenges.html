@@ -8,7 +8,7 @@
 <p style="font-size:28px;line-height:1.4;color:#D5DEE8">An exam-style question was first answered from a link list. The quote check and verifier now reject it.</p>
 </div>
 <div style="background:#1F2E40;border:1px solid #3A4A5E;border-radius:16px;padding:28px 32px">
-<p style="font-size:28px;line-height:1.4;color:#D5DEE8">Vague questions still get example prices: “How much does it cost?” returns a sample setup’s figures.</p>
+<p style="font-size:28px;line-height:1.4;color:#D5DEE8">Vague questions needed a rule: “How much does it cost?” is now asked back, but stronger models alone did not fix it.</p>
 </div>
 <div style="background:#1F2E40;border:1px solid #3A4A5E;border-radius:16px;padding:28px 32px">
 <p style="font-size:28px;line-height:1.4;color:#D5DEE8">Six Cloud Adoption Framework perspectives: right document, wrong page, so the system safely refused.</p>
@@ -20,9 +20,9 @@
 <p style="font-size:28px;line-height:1.4;color:#D5DEE8">Security reviews found markdown-image and prompt-injection risks. Both are fixed and tested.</p>
 </div>
 <div style="background:#1F2E40;border:1px solid #3A4A5E;border-radius:16px;padding:28px 32px">
-<p style="font-size:28px;line-height:1.4;color:#D5DEE8">Verification roughly doubles response time: 1.5 s to 3.4 s median.</p>
+<p style="font-size:28px;line-height:1.4;color:#D5DEE8">Results vary by one to three questions per run, so we report three-run means. Verification roughly doubles latency.</p>
 </div>
 </div>
 <p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#9FB0C3">TrainWise AI · CS 547 · Group 2 · 13 of 16</p>
-<aside>[Presenter: Samrah Hiba] The rubric asks for challenges, limitations and a discussion of hallucinations, so be specific. One: an exam-style question was first answered with "TCO Calculator", supported only by a list of related links on one page; that is a hallucination that looks cited. Two: vague questions with no subject can still be answered with the worked-example prices from the pricing paper, and our small verifier model accepts them because the figures really are in the text. Three: for the six Cloud Adoption Framework perspectives, both retrievers found the right document but not the one page that lists them, so the system correctly refused; that is a retrieval limit, not a safety failure. Four: our own evaluation mistakes. Five: two automated security reviews flagged real risks and we fixed them. Six: the latency cost of verification. Other limits: only text is extracted, so tables and figures are flattened, and the evaluation is small.</aside>
+<aside>[Presenter: Samrah Hiba] The rubric asks for challenges, limitations and a discussion of hallucinations, so be specific. One: an exam-style question was first answered with "TCO Calculator", supported only by a list of related links on one page; that is a hallucination that looks cited. Two: vague questions with no subject were answered with the worked-example prices from the pricing paper, and even a stronger verifier accepted them because the figures really are in the text; we fixed it with a clarifying question driven by a simple rule, which only catches pronoun-only questions. Three: for the six Cloud Adoption Framework perspectives, both retrievers found the right document but not the one page that lists them, so the system correctly refused; that is a retrieval limit, not a safety failure. Four: our own evaluation mistakes. Five: two automated security reviews flagged real risks and we fixed them. Six: run-to-run variation, which made a lucky first result look better than it was (we corrected it), and the latency cost of verification. Other limits: only text is extracted, so tables and figures are flattened, and the evaluation is small.</aside>
 </section>

@@ -6,21 +6,21 @@
 <div style="display:flex;flex-direction:column;gap:22px">
 <div style="display:flex;align-items:center;gap:32px;background:#FFFDF9;border:1px solid #DDD8CD;border-radius:16px;padding:26px 36px">
 <p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:56px;font-weight:700;line-height:1.0;color:#0B6B5D">1</p>
-<p style="font-size:32px;line-height:1.35;color:#1B2430">A stronger verifier model and a clarification step for vague questions</p>
+<p style="font-size:32px;line-height:1.35;color:#1B2430">A reranker, so the right page is found more often</p>
 </div>
 <div style="display:flex;align-items:center;gap:32px;background:#FFFDF9;border:1px solid #DDD8CD;border-radius:16px;padding:26px 36px">
 <p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:56px;font-weight:700;line-height:1.0;color:#0B6B5D">2</p>
-<p style="font-size:32px;line-height:1.35;color:#1B2430">Hybrid retrieval and reranking, so the right page is found more often</p>
+<p style="font-size:32px;line-height:1.35;color:#1B2430">More hard held-out questions, so the methods can be told apart</p>
 </div>
 <div style="display:flex;align-items:center;gap:32px;background:#FFFDF9;border:1px solid #DDD8CD;border-radius:16px;padding:26px 36px">
 <p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:56px;font-weight:700;line-height:1.0;color:#0B6B5D">3</p>
-<p style="font-size:32px;line-height:1.35;color:#1B2430">A chunk-size experiment, including chunks that span pages</p>
+<p style="font-size:32px;line-height:1.35;color:#1B2430">Answer quality per chunk size, not only retrieval</p>
 </div>
 <div style="display:flex;align-items:center;gap:32px;background:#FFFDF9;border:1px solid #DDD8CD;border-radius:16px;padding:26px 36px">
 <p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:56px;font-weight:700;line-height:1.0;color:#0B6B5D">4</p>
-<p style="font-size:32px;line-height:1.35;color:#1B2430">A held-out question set, so improvements are measured without tuning on the test</p>
+<p style="font-size:32px;line-height:1.35;color:#1B2430">Less run-to-run variation, for example agreement across several samples</p>
 </div>
 </div>
 <p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5D6773">TrainWise AI · CS 547 · Group 2 · 14 of 16</p>
-<aside>[Presenter: Samrah Hiba] Four concrete next steps, each tied to a failure you just saw. A stronger verifier or a clarification step addresses vague questions. Hybrid retrieval and reranking addresses the right-document-wrong-page misses. A chunk-size experiment is the second comparison our proposal planned but we did not complete: our chunks average about 250 tokens because they never cross a page. A held-out question set matters because we tuned prompts after seeing results, so we cannot claim the gains generalize without new questions. Optional extras: support for select-two multiple-choice questions and an admin view for re-indexing.</aside>
+<aside>[Presenter: Samrah Hiba] Four concrete next steps, each tied to a limit you just saw. We already built hybrid retrieval, a clarification step, a held-out set and a chunk-size experiment; what remains is a reranker for the right-document-wrong-page misses, harder held-out questions (our held-out set is easy, so it cannot separate the methods), measuring answer quality for each chunk size rather than retrieval only, and reducing run-to-run variation. Human grading of the ambiguous answers is still pending. Optional extras: select-two multiple-choice questions.</aside>
 </section>

@@ -1,18 +1,20 @@
-<section id="evalresults" data-transition="fade" style="background:#F6F4EF;color:#1B2430;font-family:'Inter', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<section id="evalresults" data-transition="fade" style="background:#F6F4EF;color:#1B2430;font-family:'Inter', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
 <div style="display:flex;flex-direction:column;gap:12px">
 <p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#0B6B5D">Evaluation results</p>
-<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:68px;font-weight:600;line-height:1.1;color:#16212E">Verification made answers safer and more accurate</h2>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:600;line-height:1.1;color:#16212E">Vector and hybrid beat keyword, and it holds on new questions</h2>
 </div>
 <table style="font-size:28px;color:#1B2430">
-<tr><th style="width:32%;text-align:left">Metric</th><th style="width:17%;text-align:left">Keyword before</th><th style="width:17%;text-align:left">Keyword after</th><th style="width:17%;text-align:left">Vector before</th><th style="width:17%;text-align:left">Vector after</th></tr>
-<tr><td>Correct / partial / incorrect (13)</td><td>6 / 4 / 3</td><td>6 / 1 / 6</td><td>8 / 3 / 2</td><td><b>10 / 1 / 2</b></td></tr>
-<tr><td>Unanswerable refused (of 3)</td><td>3</td><td>3</td><td>2</td><td><b>3</b></td></tr>
-<tr><td>Citation grade (0 to 2)</td><td>0.57</td><td>0.40</td><td>0.90</td><td><b>1.00</b></td></tr>
-<tr><td>Median end to end</td><td>0.9 s</td><td>1.1 s</td><td>1.5 s</td><td><b>3.4 s</b></td></tr>
+<tr><th style="width:46%;text-align:left">Mean of three runs</th><th style="width:18%;text-align:left">Keyword</th><th style="width:18%;text-align:left">Vector</th><th style="width:18%;text-align:left">Hybrid</th></tr>
+<tr><td>Correct answers (of 13)</td><td>5.3</td><td>7.7</td><td><b>8.0</b></td></tr>
+<tr><td>Right page in top 5 (Hit@5)</td><td>0.30</td><td><b>0.60</b></td><td>0.50</td></tr>
+<tr><td>False refusals (of 10)</td><td>4.7</td><td>2.7</td><td><b>1.0</b></td></tr>
+<tr><td>Unanswerable refused (of 3)</td><td>3.0</td><td>2.7</td><td>2.7</td></tr>
+<tr><td>Median end to end</td><td><b>1.5 s</b></td><td>3.0 s</td><td>3.6 s</td></tr>
+<tr><td>Held-out set: correct (of 9)</td><td>7.7</td><td><b>8.0</b></td><td><b>8.0</b></td></tr>
 </table>
-<div style="background:#16212E;border-radius:16px;padding:32px 40px">
-<p style="font-size:28px;line-height:1.45;color:#F6F4EF">Before is run 2, after is run 3. Fifteen questions and one run: indicative, not statistically significant. Run 3 is not a blind test, because prompts were tuned after seeing earlier results.</p>
+<div style="background:#16212E;border-radius:16px;padding:28px 40px">
+<p style="font-size:28px;line-height:1.45;color:#F6F4EF">Single runs vary by one to three questions, so every number is a three-run mean. The held-out questions are simpler and were written before the improvements were evaluated. Grades are automatic; human review is pending.</p>
 </div>
-<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#9FB0C3">TrainWise AI · CS 547 · Group 2 · 12 of 16</p>
-<aside>[Presenter: Samrah Hiba] Read the table in two steps. Before verification, vector search was already better than keyword: 8 correct against 6, and citations on the right page far more often. But vector search answered the job-guarantee question instead of refusing. After adding the quote check and the second-model verification, vector search got 10 of 13 correct, refused all three unanswerable questions, and every cited passage was on a relevant page. Keyword search got more conservative rather than better: it refuses 5 of 10 answerable questions, because its weak retrieval rarely produces a quotable passage. The cost is latency: verification roughly doubles the response time. State the caveats on the slide: 15 questions, one run, and run 3 is not blind. Full tables are in docs/evaluation.md and evaluation/results.</aside>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5D6773">TrainWise AI · CS 547 · Group 2 · 12 of 16</p>
+<aside>[Presenter: Samrah Hiba] Be upfront about one correction: our first evaluation showed vector search at 10 of 13, but when we repeated it three times the pipeline averaged 7.7; language models are not fully deterministic, so a single run can be lucky. Everything on this slide is therefore a three-run mean. Read the table: keyword search is fastest but weakest, refusing nearly half of the answerable questions. Vector search finds the right page for six in ten labeled questions. Hybrid search, which fuses keyword and vector rankings, answers the most questions correctly and refuses the fewest, but its page-level retrieval score is slightly below vector, and the difference from vector is inside the noise, so we do not claim it is better. All methods are slower with verification: roughly 3 to 3.6 seconds. The held-out row uses ten new, simpler questions written and committed before these improvements were evaluated: vector and hybrid scored 8 of 9 with no wrong answers, so the system is not just tuned to our development questions. Caveats: automatic grades, small sets. Details are in docs/evaluation.md.</aside>
 </section>
