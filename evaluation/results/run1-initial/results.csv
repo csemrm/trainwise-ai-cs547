@@ -1,0 +1,31 @@
+qid,type,method,sufficient,correctness,citation_grade,relevance_grade,precision,hit,mrr,recall,retrieval_ms,total_ms,note
+Q01,direct,keyword,True,correct,1,2,0.2,1.0,1.0,1.0,43,1292,all key elements present
+Q01,direct,vector,True,correct,2,2,0.2,1.0,1.0,1.0,216,1143,all key elements present
+Q02,direct,keyword,False,incorrect,,0,0.0,0.0,0.0,0.0,31,767,false refusal: documents contain the answer
+Q02,direct,vector,False,incorrect,,0,0.0,0.0,0.0,0.0,457,1164,false refusal: documents contain the answer
+Q03,direct,keyword,True,correct,0,0,0.0,0.0,0.0,0.0,23,949,all key elements present
+Q03,direct,vector,True,partially_correct,0,0,0.0,0.0,0.0,0.0,345,1681,missing: customer
+Q04,direct,keyword,False,incorrect,,0,0.0,0.0,0.0,0.0,30,911,false refusal: documents contain the answer
+Q04,direct,vector,True,partially_correct,1,1,0.2,1.0,0.3333333333333333,1.0,227,1750,"missing: pay as you go, pay for what you use"
+Q05,direct,keyword,True,correct,1,2,0.2,1.0,1.0,0.2,24,903,all key elements present
+Q05,direct,vector,True,correct,2,1,0.4,1.0,0.3333333333333333,0.4,206,994,all key elements present
+Q06,multi_document,keyword,True,incorrect,0,0,0.0,0.0,0.0,0.0,24,1591,"missing: cost explorer, budgets"
+Q06,multi_document,vector,True,correct,1,2,0.6,1.0,1.0,0.6,183,1607,all key elements present
+Q07,multi_document,keyword,True,correct,1,2,0.2,1.0,1.0,0.3333333333333333,27,1791,all key elements present
+Q07,multi_document,vector,True,correct,1,2,0.4,1.0,1.0,0.6666666666666666,435,2078,all key elements present
+Q08,multi_document,keyword,True,partially_correct,0,0,0.0,0.0,0.0,0.0,31,1080,"missing: compute, data transfer"
+Q08,multi_document,vector,True,correct,2,2,0.4,1.0,1.0,0.6666666666666666,163,1353,all key elements present
+Q09,paraphrase,keyword,True,partially_correct,0,0,0.0,0.0,0.0,0.0,17,1675,missing: guessing capacity
+Q09,paraphrase,vector,True,partially_correct,0,0,0.0,0.0,0.0,0.0,209,1715,missing: guessing capacity
+Q10,paraphrase,keyword,False,incorrect,,0,0.0,0.0,0.0,0.0,69,866,false refusal: documents contain the answer
+Q10,paraphrase,vector,True,partially_correct,0,0,0.0,0.0,0.0,0.0,211,1824,missing: reserved instances
+Q11,ambiguous,keyword,True,,,,,,,,8,1559,manual review required
+Q11,ambiguous,vector,True,,,,,,,,193,1934,manual review required
+Q12,ambiguous,keyword,False,,,,,,,,8,666,manual review required
+Q12,ambiguous,vector,True,,,,,,,,214,1729,manual review required
+Q13,unanswerable,keyword,False,correct,,,,,,,54,697,refused as unsupported
+Q13,unanswerable,vector,True,incorrect,0,,,,,,152,1243,answered an unanswerable question
+Q14,unanswerable,keyword,False,correct,,,,,,,47,1059,refused as unsupported
+Q14,unanswerable,vector,False,correct,,,,,,,239,867,refused as unsupported
+Q15,unanswerable,keyword,True,incorrect,0,,,,,,29,857,answered an unanswerable question
+Q15,unanswerable,vector,True,incorrect,0,,,,,,240,1067,answered an unanswerable question

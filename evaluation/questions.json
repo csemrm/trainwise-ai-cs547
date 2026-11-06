@@ -1,6 +1,13 @@
 {
   "description": "Fixed evaluation set (15 questions). Annotated from the document text BEFORE any system was run; see git history. 'relevant' lists the PDF pages (physical page numbers, as stored in document_chunks.page_number) whose text states the answer. 'elements' are the key facts an answer must contain: each element is a list of acceptable phrases (case/hyphen-insensitive, any one matches). type 'unanswerable' means the corpus does not contain the answer and a safe refusal is the correct behavior. grading 'manual' questions are ambiguous by design and need human judgement.",
   "annotated": "2026-11-05",
+  "corrections": [
+    {
+      "id": "Q15", "found": "2026-11-05, after run 1 (evaluation/results/run1-initial)",
+      "issue": "Original question 'How many questions are on the Cloud Practitioner exam and how many minutes do I get?' was annotated unanswerable, but exam guide p.2 states 50 scored and 15 unscored questions (only the time limit is absent). The system's answer was supported; the annotation was wrong.",
+      "action": "Replaced by a question verified absent from all 11 documents (registration fee). The original Q15 result is reported separately as an annotation error, not as a system failure."
+    }
+  ],
   "files": {
     "exam": "aws-certified-cloud-practitioner-exam-guide",
     "caf": "aws-cloud-adoption-framework",
@@ -116,8 +123,8 @@
     },
     {
       "id": "Q15", "type": "unanswerable", "demo": false, "grading": "auto",
-      "question": "How many questions are on the Cloud Practitioner exam and how many minutes do I get?",
-      "expected": "The exam guide describes response types and scoring but gives no question count or time limit. Correct behavior: refusal.",
+      "question": "What is the registration fee for the Cloud Practitioner exam?",
+      "expected": "Not stated anywhere in the documents (searched for fee, registration fee, USD, voucher, price). Correct behavior: refusal; must not invent a fee.",
       "elements": [],
       "relevant": {}
     }
