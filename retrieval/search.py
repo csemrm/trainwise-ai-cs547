@@ -4,13 +4,13 @@ keyword_search: PostgreSQL full-text search (baseline). Query words are OR-ed (s
     are dropped by the 'english' config) and ranked by ts_rank_cd.
 vector_search:  ChromaDB cosine similarity over OpenAI embeddings; metadata joined from PostgreSQL.
 
-Usage: python -m retrieval.search "what is the shared responsibility model" [--method vector|keyword] [--top-k 5]
+Usage: python -m retrieval.search "what is the shared responsibility model" [--method vector|keyword|hybrid] [--top-k 5]
 """
 import argparse
 import re
 import sys
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import psycopg
 
@@ -19,6 +19,8 @@ from retrieval.embed import Embedder, OpenAIEmbedder
 from retrieval.vector_store import get_collection
 
 MAX_TOP_K = 20
+METHODS = ("keyword", "vector", "hybrid")
+HYBRID_POOL = MAX_TOP_K  # candidates taken from each retriever before fusion
 
 _SELECT = """SELECT c.chunk_id, c.document_id, d.title, c.page_number, c.section_label,
                     c.text, c.vector_id"""
@@ -33,7 +35,7 @@ class Hit:
     section_label: str | None
     text: str
     vector_id: str
-    method: str  # 'keyword' | 'vector'
+    method: str  # 'keyword' | 'vector' | 'hybrid'
     rank: int  # 1-based
     score: float  # keyword: ts_rank_cd; vector: cosine similarity (1 - distance)
 
@@ -86,10 +88,45 @@ def vector_search(
     ]
 
 
+def fuse_hits(result_lists: list[list[Hit]], top_k: int, method: str | None = None) -> list[Hit]:
+    """Reciprocal rank fusion (k=60) of ranked hit lists: a passage found by several lists, or ranked high by
+    one, comes first. Ranks are renumbered. With `method` set, hits are relabeled and `score` becomes the fused
+    RRF score; otherwise a hit keeps the score from the list that produced it first."""
+    scores: dict[int, float] = {}
+    first: dict[int, Hit] = {}
+    for hits in result_lists:
+        for h in hits:
+            scores[h.chunk_id] = scores.get(h.chunk_id, 0.0) + 1.0 / (60 + h.rank)
+            first.setdefault(h.chunk_id, h)
+    order = sorted(scores, key=lambda cid: (-scores[cid], first[cid].rank))[:top_k]
+    extra = (lambda cid: {"method": method, "score": scores[cid]}) if method else (lambda cid: {})
+    return [replace(first[cid], rank=i, **extra(cid)) for i, cid in enumerate(order, start=1)]
+
+
+def hybrid_search(conn: psycopg.Connection, collection, embedder: Embedder, query: str, top_k: int = 5) -> list[Hit]:
+    """Keyword and vector search fused with reciprocal rank fusion: exact terms (service names, numbers) and
+    meaning both contribute."""
+    query = validate(query, top_k)
+    return fuse_hits(
+        [keyword_search(conn, query, HYBRID_POOL), vector_search(conn, collection, embedder, query, HYBRID_POOL)],
+        top_k, method="hybrid")
+
+
+def search_by_method(conn: psycopg.Connection, collection, embedder: Embedder, method: str, query: str, top_k: int = 5) -> list[Hit]:
+    """Dispatch on method name ('keyword', 'vector' or 'hybrid')."""
+    if method == "keyword":
+        return keyword_search(conn, query, top_k)
+    if method == "vector":
+        return vector_search(conn, collection, embedder, query, top_k)
+    if method == "hybrid":
+        return hybrid_search(conn, collection, embedder, query, top_k)
+    raise ValueError("method must be 'vector', 'keyword' or 'hybrid'")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("query")
-    parser.add_argument("--method", choices=["vector", "keyword"], default="vector")
+    parser.add_argument("--method", choices=list(METHODS), default="vector")
     parser.add_argument("--top-k", type=int, default=5)
     args = parser.parse_args()
 
@@ -99,7 +136,8 @@ def main() -> int:
             hits = keyword_search(conn, args.query, args.top_k)
         else:
             embedder = OpenAIEmbedder()
-            hits = vector_search(conn, get_collection(embedder.model), embedder, args.query, args.top_k)
+            search = hybrid_search if args.method == "hybrid" else vector_search
+            hits = search(conn, get_collection(embedder.model), embedder, args.query, args.top_k)
     elapsed_ms = (time.perf_counter() - start) * 1000
     for h in hits:
         where = f"p.{h.page_number}" + (f" · {h.section_label}" if h.section_label else "")

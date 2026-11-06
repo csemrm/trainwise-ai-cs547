@@ -12,7 +12,7 @@ Usage: python -m rag.ask "question" [--method vector|keyword] [--top-k 5] [--no-
 import re
 import time
 import unicodedata
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field
 
 import psycopg
 
@@ -35,7 +35,8 @@ from rag.prompt import (
     label,
 )
 from retrieval.embed import Embedder
-from retrieval.search import Hit, keyword_search, vector_search
+from retrieval.search import METHODS, Hit, search_by_method
+from retrieval.search import fuse_hits as _fuse
 
 _CITATION = re.compile(r"\[(S\d+)\]")
 _LABEL = re.compile(r"S\d+")
@@ -44,7 +45,6 @@ _LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 _URL = re.compile(r"<?(?:https?|ftp)://[^\s>)]*>?|www\.[^\s>)]+", re.IGNORECASE)
 _QUOTE_EDGES = " \t\r\n\"'“”‘’…"  # wrapping quote marks / ellipses, not sentence punctuation
 _MAX_CLAIMS, _MAX_NOTE_CHARS = 5, 300
-_MAX_CLARIFICATION_CHARS = 200
 MULTIPLE_CHOICE_MIN_PASSAGES = 8  # a multiple-choice question searches the stem and each option; read more passages
 # AWS papers end every best practice with "Resources / Related documents: • Service A • Service B" link lists.
 # A name there says nothing about what the service does, so such text is never accepted as evidence.
@@ -192,25 +192,6 @@ def _clean_verification(raw: dict) -> dict:
     }
 
 
-def _search(conn, collection, embedder, method: str, query: str, top_k: int) -> list[Hit]:
-    if method == "keyword":
-        return keyword_search(conn, query, top_k)
-    return vector_search(conn, collection, embedder, query, top_k)
-
-
-def _fuse(result_lists: list[list[Hit]], top_k: int) -> list[Hit]:
-    """Reciprocal rank fusion of several result lists (k=60): passages found by more than one query,
-    or ranked high by one, come first. A hit keeps the score from the query that found it first."""
-    scores: dict[int, float] = {}
-    first: dict[int, Hit] = {}
-    for hits in result_lists:
-        for h in hits:
-            scores[h.chunk_id] = scores.get(h.chunk_id, 0.0) + 1.0 / (60 + h.rank)
-            first.setdefault(h.chunk_id, h)
-    order = sorted(scores, key=lambda cid: (-scores[cid], first[cid].rank))[:top_k]
-    return [replace(first[cid], rank=i) for i, cid in enumerate(order, start=1)]
-
-
 def answer_question(
     conn: psycopg.Connection,
     collection,
@@ -231,8 +212,8 @@ def answer_question(
         raise ValueError("question must not be empty")
     if len(question) > MAX_QUESTION_CHARS:
         raise ValueError(f"question must be at most {MAX_QUESTION_CHARS} characters")
-    if method not in ("vector", "keyword"):
-        raise ValueError("method must be 'vector' or 'keyword'")
+    if method not in METHODS:
+        raise ValueError("method must be 'vector', 'keyword' or 'hybrid'")
 
     start = time.perf_counter()
     parsed = parse_choices(question)
@@ -257,7 +238,7 @@ def answer_question(
             pass  # enhancement only: fall back to the question as written
     option_queries = list(options.values()) if options else []
     searches = [stem] + option_queries + search_queries
-    found = [_search(conn, collection, embedder, method, q, k) for q in searches]
+    found = [search_by_method(conn, collection, embedder, method, q, k) for q in searches]
     hits = found[0] if len(found) == 1 else _fuse(found, k)
     retrieval_ms = round((time.perf_counter() - start) * 1000)  # includes the rewrite call when used
 
@@ -277,10 +258,11 @@ def answer_question(
     text, valid, invalid = check_citations(raw, set(by_label))
 
     if raw.get("sufficient_evidence") is not True or not text:
-        clarify = raw.get("clarification")
-        clarify = sanitize_answer(clarify).strip()[:_MAX_CLARIFICATION_CHARS] if isinstance(clarify, str) else ""
-        if clarify and raw.get("sufficient_evidence") is not True:  # asking back beats guessing on a vague question
-            return result(NO_EVIDENCE, False, [], "needs_clarification", invalid, clarification=clarify)
+        signal = raw.get("clarification")
+        if isinstance(signal, str) and signal.strip() and raw.get("sufficient_evidence") is not True:
+            # the model may only SIGNAL that the question is too vague; the user sees our fixed wording, never
+            # free-form model text on a refusal (a phishing / injection channel)
+            return result(NO_EVIDENCE, False, [], "needs_clarification", invalid, clarification=CLARIFICATION)
         return result(NO_EVIDENCE, False, [], "model_insufficient", invalid)
     choice = None
     if options:

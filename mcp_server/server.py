@@ -18,7 +18,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 from ingestion.config import connect
 from retrieval import documents
 from retrieval.embed import Embedder, OpenAIEmbedder
-from retrieval.search import MAX_TOP_K, keyword_search, vector_search
+from retrieval.search import MAX_TOP_K, hybrid_search, keyword_search, vector_search
 from retrieval.vector_store import get_collection
 
 INSTRUCTIONS = (
@@ -87,14 +87,14 @@ def create_server(services: Services | None = None) -> MCPServer:
     @server.tool()
     @anticipated_errors
     def search_documents(
-        query: str, top_k: int = 5, method: Literal["vector", "keyword"] = "vector"
+        query: str, top_k: int = 5, method: Literal["vector", "keyword", "hybrid"] = "vector"
     ) -> dict[str, Any]:
         """Find the passages most relevant to a question.
 
         Args:
             query: Natural-language question or keywords (required, non-empty).
             top_k: Number of passages to return, 1-20 (default 5).
-            method: "vector" (semantic, default) or "keyword" (PostgreSQL full-text).
+            method: "vector" (semantic, default), "keyword" (PostgreSQL full-text) or "hybrid" (both, fused).
 
         Returns ranked passages with score, document id/title, chunk id, page and section.
         """
@@ -104,8 +104,10 @@ def create_server(services: Services | None = None) -> MCPServer:
                 hits = keyword_search(conn, query, top_k)
             elif method == "vector":
                 hits = vector_search(conn, svc.collection, svc.embedder, query, top_k)
+            elif method == "hybrid":
+                hits = hybrid_search(conn, svc.collection, svc.embedder, query, top_k)
             else:
-                raise ValueError("method must be 'vector' or 'keyword'")
+                raise ValueError("method must be 'vector', 'keyword' or 'hybrid'")
         results = [{**asdict(h), "score": round(h.score, 4)} for h in hits]
         return {
             "query": query.strip(),

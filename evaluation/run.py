@@ -17,7 +17,7 @@ from ingestion.config import connect
 from rag.answer import answer_question, log_answer
 from rag.llm import OpenAIChat
 from retrieval.embed import OpenAIEmbedder
-from retrieval.search import keyword_search, vector_search
+from retrieval.search import search_by_method
 from retrieval.vector_store import get_collection
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,7 +30,7 @@ def stems_by_title() -> dict[str, str]:
 
 
 def evaluate(conn, collection, embedder, generator, qs: dict, top_k: int, log_to_db: bool,
-             title_stem: dict[str, str] | None = None) -> list[dict]:
+             title_stem: dict[str, str] | None = None, methods: tuple[str, ...] = METHODS) -> list[dict]:
     files, title_stem = qs["files"], title_stem or stems_by_title()
     def page_of(hit):
         return (title_stem[hit.document_title], hit.page_number)
@@ -38,7 +38,7 @@ def evaluate(conn, collection, embedder, generator, qs: dict, top_k: int, log_to
     results = []
     for q in qs["questions"]:
         relevant = relevant_pages(q, files)
-        for method in METHODS:
+        for method in methods:
             rec = {"qid": q["id"], "type": q["type"], "question": q["question"], "expected": q["expected"],
                    "method": method, "top_k": top_k, "answer": "", "sufficient": False, "error": None,
                    "citations": [], "retrieved": [], "retrieval": None, "relevance_grade": None, "correctness": None,
@@ -81,17 +81,16 @@ def evaluate(conn, collection, embedder, generator, qs: dict, top_k: int, log_to
     return results
 
 
-def top_k_sweep(conn, collection, embedder, qs: dict) -> dict:
+def top_k_sweep(conn, collection, embedder, qs: dict, methods: tuple[str, ...] = METHODS) -> dict:
     """Retrieval-only: fetch top 10 once per method/question, score at k = 3, 5, 10."""
     files, title_stem = qs["files"], stems_by_title()
-    sweep = {m: {str(k): [] for k in SWEEP_KS} for m in METHODS}
+    sweep = {m: {str(k): [] for k in SWEEP_KS} for m in methods}
     for q in qs["questions"]:
         relevant = relevant_pages(q, files)
         if not relevant:
             continue
-        for method in METHODS:
-            hits = (keyword_search(conn, q["question"], 10) if method == "keyword"
-                    else vector_search(conn, collection, embedder, q["question"], 10))
+        for method in methods:
+            hits = search_by_method(conn, collection, embedder, method, q["question"], 10)
             pages = [(title_stem[h.document_title], h.page_number) for h in hits]
             for k in SWEEP_KS:
                 sweep[method][str(k)].append(retrieval_metrics(pages, relevant, k))
@@ -119,21 +118,25 @@ def main() -> int:
     parser.add_argument("--out")
     parser.add_argument("--questions", default=str(ROOT / "evaluation" / "questions.json"),
                         help="question set (default: the 15-question development set; see also heldout_questions.json)")
+    parser.add_argument("--methods", default=",".join(METHODS), help="comma-separated: keyword,vector,hybrid")
     parser.add_argument("--no-db", action="store_true", help="do not record answers/grades in PostgreSQL")
     args = parser.parse_args()
 
     qs = json.loads(Path(args.questions).read_text())
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     out_dir = Path(args.out or ROOT / "evaluation" / "results" / stamp)
+    methods = tuple(m.strip() for m in args.methods.split(",") if m.strip())
+    if not methods or any(m not in ("keyword", "vector", "hybrid") for m in methods):
+        parser.error("--methods must list keyword, vector and/or hybrid")
     embedder, generator = OpenAIEmbedder(), OpenAIChat()
     collection = get_collection(embedder.model)
     with connect() as conn:
-        for method in METHODS:  # warm-up (model/index load) so it does not skew latency; not recorded
+        for method in methods:  # warm-up (model/index load) so it does not skew latency; not recorded
             answer_question(conn, collection, embedder, generator, "What is Amazon S3?", args.top_k, method)
-        results = evaluate(conn, collection, embedder, generator, qs, args.top_k, not args.no_db)
-        sweep = top_k_sweep(conn, collection, embedder, qs)
+        results = evaluate(conn, collection, embedder, generator, qs, args.top_k, not args.no_db, methods=methods)
+        sweep = top_k_sweep(conn, collection, embedder, qs, methods)
     meta = {"timestamp": stamp, "model": generator.model, "embedding_model": embedder.model, "top_k": args.top_k,
-            "n_questions": len(qs["questions"])}
+            "n_questions": len(qs["questions"]), "methods": list(methods)}
     write_outputs(out_dir, results, sweep, meta)
     errors = [r for r in results if r["error"]]
     print(f"wrote {out_dir}  ({len(results)} runs, {len(errors)} errors)")

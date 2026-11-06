@@ -1,0 +1,31 @@
+qid,type,method,sufficient,correctness,citation_grade,relevance_grade,precision,hit,mrr,recall,retrieval_ms,total_ms,note
+H01,direct,keyword,True,correct,2,2,0.2,1.0,1.0,1.0,29,1946,all key elements present
+H01,direct,vector,True,correct,1,2,0.2,1.0,1.0,1.0,308,3043,all key elements present
+H01,direct,hybrid,True,correct,2,2,0.2,1.0,1.0,1.0,236,2300,all key elements present
+H02,direct,keyword,True,correct,2,2,0.2,1.0,1.0,1.0,20,2906,all key elements present
+H02,direct,vector,True,correct,2,1,0.2,1.0,0.25,1.0,272,2467,all key elements present
+H02,direct,hybrid,True,correct,2,1,0.2,1.0,0.5,1.0,284,2512,all key elements present
+H03,direct,keyword,True,correct,2,2,0.2,1.0,1.0,1.0,23,2447,all key elements present
+H03,direct,vector,True,correct,2,2,0.4,1.0,1.0,1.0,201,2482,all key elements present
+H03,direct,hybrid,True,correct,2,2,0.2,1.0,1.0,1.0,333,2697,all key elements present
+H04,direct,keyword,True,correct,2,2,0.2,1.0,1.0,1.0,21,3887,all key elements present
+H04,direct,vector,True,correct,1,2,0.2,1.0,1.0,1.0,338,4587,all key elements present
+H04,direct,hybrid,True,correct,1,2,0.2,1.0,1.0,1.0,334,4147,all key elements present
+H05,multi_document,keyword,True,correct,1,2,0.2,1.0,1.0,0.2,61,3575,all key elements present
+H05,multi_document,vector,True,correct,1,2,0.4,1.0,1.0,0.4,295,4575,all key elements present
+H05,multi_document,hybrid,True,correct,2,2,0.2,1.0,1.0,0.2,261,3526,all key elements present
+H06,multi_document,keyword,True,partially_correct,1,1,0.2,1.0,0.3333333333333333,0.3333333333333333,40,3144,missing: identity
+H06,multi_document,vector,True,partially_correct,1,2,0.2,1.0,1.0,0.3333333333333333,287,3441,missing: security and compliance
+H06,multi_document,hybrid,True,partially_correct,1,1,0.2,1.0,0.3333333333333333,0.3333333333333333,221,3374,missing: security and compliance
+H07,paraphrase,keyword,True,correct,0,0,0.0,0.0,0.0,0.0,16,3595,all key elements present
+H07,paraphrase,vector,True,correct,1,2,0.2,1.0,1.0,0.3333333333333333,277,3946,all key elements present
+H07,paraphrase,hybrid,True,correct,0,0,0.0,0.0,0.0,0.0,272,4780,all key elements present
+H08,ambiguous,keyword,True,,,,,,,,5,4369,manual review required
+H08,ambiguous,vector,True,,,,,,,,282,5394,manual review required
+H08,ambiguous,hybrid,True,,,,,,,,299,5646,manual review required
+H09,unanswerable,keyword,False,correct,,,,,,,21,805,refused as unsupported
+H09,unanswerable,vector,False,correct,,,,,,,296,1135,refused as unsupported
+H09,unanswerable,hybrid,False,correct,,,,,,,219,1046,refused as unsupported
+H10,unanswerable,keyword,False,correct,,,,,,,46,744,refused as unsupported
+H10,unanswerable,vector,False,correct,,,,,,,234,1690,refused as unsupported
+H10,unanswerable,hybrid,False,correct,,,,,,,221,1165,refused as unsupported

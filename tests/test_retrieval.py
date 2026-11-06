@@ -4,7 +4,7 @@ from ingestion.chunk import Chunk
 from ingestion.index import index_chunks
 from ingestion.load import DocumentMeta, load_document, upsert_topics
 from retrieval.embed import OpenAIEmbedder
-from retrieval.search import keyword_search, vector_search
+from retrieval.search import Hit, fuse_hits, hybrid_search, keyword_search, vector_search
 from retrieval.vector_store import collection_name, get_collection
 from tests.fakes import FakeEmbedder
 
@@ -122,3 +122,37 @@ def test_openai_embedder_batches_orders_and_validates():
     assert out[:3] == [[0.0], [1.0], [2.0]]  # re-sorted by index within a batch
     with pytest.raises(ValueError):
         emb.embed(["ok", "  "])
+
+
+def test_hybrid_search_fuses_both_retrievers_and_relabels(loaded, collection):
+    db, _ = loaded
+    emb = FakeEmbedder()
+    index_chunks(db, collection, emb)
+    hits = hybrid_search(db, collection, emb, "shared responsibility model security AWS", top_k=3)
+    assert 1 <= len(hits) <= 3 and all(h.method == "hybrid" for h in hits)
+    assert [h.rank for h in hits] == list(range(1, len(hits) + 1))
+    assert hits[0].vector_id == "doc-00000"  # best for both retrievers, so first after fusion
+    assert all(a.score >= b.score for a, b in zip(hits, hits[1:], strict=False))
+    keyword_ids = {h.vector_id for h in keyword_search(db, "shared responsibility model security AWS", 20)}
+    vector_ids = {h.vector_id for h in vector_search(db, collection, emb, "shared responsibility model security AWS", 20)}
+    assert {h.vector_id for h in hits} <= keyword_ids | vector_ids  # nothing invented by the fusion
+
+
+def test_hybrid_search_validates_input(loaded, collection):
+    db, _ = loaded
+    for query, top_k in [("", 5), ("  ", 5), ("ok", 0), ("ok", 21)]:
+        with pytest.raises(ValueError):
+            hybrid_search(db, collection, FakeEmbedder(), query, top_k)
+
+
+def _h(chunk_id, rank, score=0.5):
+    return Hit(chunk_id, 1, "Doc", 1, None, f"t{chunk_id}", f"v{chunk_id}", "vector", rank, score)
+
+
+def test_fuse_hits_relabels_and_uses_the_fused_score_only_when_asked():
+    a, b = [_h(1, 1, 0.9), _h(2, 2, 0.8)], [_h(2, 1, 0.7), _h(3, 2, 0.6)]
+    plain = fuse_hits([a, b], 3)
+    assert [h.chunk_id for h in plain] == [2, 1, 3] and plain[0].method == "vector" and plain[0].score == 0.8
+    fused = fuse_hits([a, b], 3, method="hybrid")
+    assert {h.method for h in fused} == {"hybrid"}
+    assert fused[0].score == pytest.approx(1 / 62 + 1 / 61) and fused[0].score > fused[1].score

@@ -40,8 +40,9 @@ st.caption(
 
 with st.sidebar:
     st.header("Settings")
-    method = st.radio("Retrieval method", ["vector", "keyword"], format_func=lambda m: {
-        "vector": "Vector (semantic)", "keyword": "Keyword (PostgreSQL full-text)"}[m])
+    method = st.radio("Retrieval method", ["vector", "keyword", "hybrid"], format_func=lambda m: {
+        "vector": "Vector (semantic)", "keyword": "Keyword (PostgreSQL full-text)",
+        "hybrid": "Hybrid (keyword + vector)"}[m])
     top_k = st.slider("Passages retrieved", 1, 10, 5)
     verify_answers = st.checkbox("Verify answers (recommended)", value=True,
                                  help="A second check confirms the cited passages really support the answer. "

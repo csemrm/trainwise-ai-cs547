@@ -1,0 +1,3045 @@
+{
+  "meta": {
+    "timestamp": "20261105-225317",
+    "model": "gpt-4.1-mini",
+    "embedding_model": "text-embedding-3-small",
+    "top_k": 5,
+    "n_questions": 10,
+    "methods": [
+      "keyword",
+      "vector",
+      "hybrid"
+    ]
+  },
+  "results": [
+    {
+      "qid": "H01",
+      "type": "direct",
+      "question": "What are the four pillars of the Cloud Financial Management Framework?",
+      "expected": "See, save, plan, and run.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "The four pillars of the Cloud Financial Management Framework in the AWS Cloud are: see, save, plan, and run.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 10,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 10,
+          "score": 3.0,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 14,
+          "score": 2.3,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "Overview of the AWS Cloud Adoption Framework",
+          "page": 23,
+          "score": 2.1,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "Overview of the AWS Cloud Adoption Framework",
+          "page": 16,
+          "score": 1.9,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "Overview of Amazon Web Services",
+          "page": 139,
+          "score": 1.7,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 29,
+      "total_ms": 1946,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks for the four pillars of the Cloud Financial Management Framework. Passage S1 explicitly states: \"These are the four pillars of the Cloud Financial Management Framework in the AWS Cloud: see, save, plan, and run.\" This directly matches the proposed answer."
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 10,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "These are the four pillars of the Cloud Financial Management Framework in the AWS Cloud: see, save, plan, and run."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H01",
+      "type": "direct",
+      "question": "What are the four pillars of the Cloud Financial Management Framework?",
+      "expected": "See, save, plan, and run.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "The four pillars of the Cloud Financial Management Framework in the AWS Cloud are: see, save, plan, and run.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 10,
+          "relevant": true
+        },
+        {
+          "label": "S2",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 11,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 10,
+          "score": 0.6678,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 11,
+          "score": 0.6361,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 26,
+          "score": 0.5986,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 20,
+          "score": 0.5797,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 18,
+          "score": 0.5628,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 1,
+      "retrieval_ms": 308,
+      "total_ms": 3043,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks for the four pillars of the Cloud Financial Management Framework. Passage S1 explicitly states: \"These are the four pillars of the Cloud Financial Management Framework in the AWS Cloud: see, save, plan, and run.\" Passage S2 also discusses these four pillars, starting with 'See' and"
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 10,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "These are the four pillars of the Cloud Financial Management Framework in the AWS Cloud: see, save, plan, and run."
+        },
+        {
+          "label": "S2",
+          "page": 11,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "The four pillars of Cloud Financial Management. \u2022 See: How are you currently measuring, monitoring and creating accountability for your cloud spend?... \u2022 Save: What cost optimization levers are you currently using to optimize your spend?"
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H01",
+      "type": "direct",
+      "question": "What are the four pillars of the Cloud Financial Management Framework?",
+      "expected": "See, save, plan, and run.",
+      "method": "hybrid",
+      "top_k": 5,
+      "answer": "The four pillars of the Cloud Financial Management Framework in the AWS Cloud are: see, save, plan, and run.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 10,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 10,
+          "score": 0.0328,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "Overview of the AWS Cloud Adoption Framework",
+          "page": 23,
+          "score": 0.03,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 26,
+          "score": 0.0296,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 13,
+          "score": 0.0269,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "Overview of Amazon Web Services",
+          "page": 14,
+          "score": 0.0161,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 236,
+      "total_ms": 2300,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks for the four pillars of the Cloud Financial Management Framework. Passage S1 explicitly states: \"These are the four pillars of the Cloud Financial Management Framework in the AWS Cloud: see, save, plan, and run.\" This directly matches the proposed answer."
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 10,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "These are the four pillars of the Cloud Financial Management Framework in the AWS Cloud: see, save, plan, and run."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H02",
+      "type": "direct",
+      "question": "What are the two types of questions on the Cloud Practitioner exam?",
+      "expected": "Multiple choice (one correct response out of four) and multiple response (two or more correct responses).",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "The two types of questions on the Cloud Practitioner exam are multiple choice, which has one correct response and three incorrect responses (distractors), and multiple response, which has two or more correct responses out of five or more response options.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 2,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 2,
+          "score": 2.1,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 14,
+          "score": 2.1,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 3,
+          "score": 2.0,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 1,
+          "score": 1.6,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 21,
+          "score": 1.5,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 20,
+      "total_ms": 2906,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The passage explicitly states: 'There are two types of questions on the exam: \u2022 Multiple choice: Has one correct response and three incorrect responses (distractors) \u2022 Multiple response: Has two or more correct responses out of five or more response options.' This matches exactly the proposed answer"
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 2,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "text": "There are two types of questions on the exam: \u2022 Multiple choice: Has one correct response and three incorrect responses (distractors) \u2022 Multiple response: Has two or more correct responses out of five or more response options"
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H02",
+      "type": "direct",
+      "question": "What are the two types of questions on the Cloud Practitioner exam?",
+      "expected": "Multiple choice (one correct response out of four) and multiple response (two or more correct responses).",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "The two types of questions on the AWS Certified Cloud Practitioner exam are multiple choice, which has one correct response and three incorrect responses (distractors), and multiple response, which has two or more correct responses out of five or more response options.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S4",
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 2,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 3,
+          "score": 0.6051,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 1,
+          "score": 0.5834,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 21,
+          "score": 0.5683,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 2,
+          "score": 0.5309,
+          "relevant": true
+        },
+        {
+          "rank": 5,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 14,
+          "score": 0.53,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 0.25,
+        "recall": 1.0
+      },
+      "relevance_grade": 1,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 272,
+      "total_ms": 2467,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The passage explicitly states: 'There are two types of questions on the exam: \u2022 Multiple choice: Has one correct response and three incorrect responses (distractors) \u2022 Multiple response: Has two or more correct responses out of five or more response options.' This matches exactly the proposed answer"
+      },
+      "quotes": [
+        {
+          "label": "S4",
+          "page": 2,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "text": "There are two types of questions on the exam: \u2022 Multiple choice: Has one correct response and three incorrect responses (distractors) \u2022 Multiple response: Has two or more correct responses out of five or more response options"
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H02",
+      "type": "direct",
+      "question": "What are the two types of questions on the Cloud Practitioner exam?",
+      "expected": "Multiple choice (one correct response out of four) and multiple response (two or more correct responses).",
+      "method": "hybrid",
+      "top_k": 5,
+      "answer": "The two types of questions on the AWS Certified Cloud Practitioner exam are multiple choice, which has one correct response and three incorrect responses (distractors), and multiple response, which has two or more correct responses out of five or more response options.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S2",
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 2,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 3,
+          "score": 0.0323,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 2,
+          "score": 0.032,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 1,
+          "score": 0.0318,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 21,
+          "score": 0.0313,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "Overview of Amazon Web Services",
+          "page": 14,
+          "score": 0.0302,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 0.5,
+        "recall": 1.0
+      },
+      "relevance_grade": 1,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 284,
+      "total_ms": 2512,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The passage explicitly states: 'There are two types of questions on the exam: \u2022 Multiple choice: Has one correct response and three incorrect responses (distractors) \u2022 Multiple response: Has two or more correct responses out of five or more response options.' This matches exactly the proposed answer"
+      },
+      "quotes": [
+        {
+          "label": "S2",
+          "page": 2,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "text": "There are two types of questions on the exam: \u2022 Multiple choice: Has one correct response and three incorrect responses (distractors) \u2022 Multiple response: Has two or more correct responses out of five or more response options"
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H03",
+      "type": "direct",
+      "question": "How long is the default waiting period before an AWS KMS key is deleted?",
+      "expected": "30 days by default (minimum 7 days).",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "The default waiting period before an AWS KMS key is deleted is 30 days, with a minimum waiting period of 7 days.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 156,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 156,
+          "score": 6.2,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 157,
+          "score": 5.0,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "Overview of Amazon Web Services",
+          "page": 51,
+          "score": 3.0,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 159,
+          "score": 2.9,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 13,
+          "score": 2.7,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 23,
+      "total_ms": 2447,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks for the default waiting period before an AWS KMS key is deleted. Passage S1 explicitly states: \"Attempts to delete keys in AWS KMS are subject to a waiting period, which defaults to 30 days and a minimum of 7 days.\" This matches exactly the proposed answer that the default waiting "
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 156,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "text": "Attempts to delete keys in AWS KMS are subject to a waiting period, which defaults to 30 days and a minimum of 7 days, providing administrators time to review these actions and roll back the request if necessary."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H03",
+      "type": "direct",
+      "question": "How long is the default waiting period before an AWS KMS key is deleted?",
+      "expected": "30 days by default (minimum 7 days).",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "The default waiting period before an AWS KMS key is deleted is 30 days, with a minimum waiting period of 7 days.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 156,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 156,
+          "score": 0.5905,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 157,
+          "score": 0.538,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 159,
+          "score": 0.5195,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 158,
+          "score": 0.5029,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 156,
+          "score": 0.4814,
+          "relevant": true
+        }
+      ],
+      "retrieval": {
+        "precision": 0.4,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 201,
+      "total_ms": 2482,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The passage explicitly states: \"Attempts to delete keys in AWS KMS are subject to a waiting period, which defaults to 30 days and a minimum of 7 days.\" This directly answers the question about the default waiting period before an AWS KMS key is deleted and matches the proposed answer exactly."
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 156,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "text": "Attempts to delete keys in AWS KMS are subject to a waiting period, which defaults to 30 days and a minimum of 7 days, providing administrators time to review these actions and roll back the request if necessary."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H03",
+      "type": "direct",
+      "question": "How long is the default waiting period before an AWS KMS key is deleted?",
+      "expected": "30 days by default (minimum 7 days).",
+      "method": "hybrid",
+      "top_k": 5,
+      "answer": "The default waiting period before an AWS KMS key is deleted is 30 days, with a minimum waiting period of 7 days.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 156,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 156,
+          "score": 0.0328,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 157,
+          "score": 0.0323,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 159,
+          "score": 0.0315,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "Overview of Amazon Web Services",
+          "page": 140,
+          "score": 0.0303,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 155,
+          "score": 0.029,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 333,
+      "total_ms": 2697,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The passage explicitly states: \"Attempts to delete keys in AWS KMS are subject to a waiting period, which defaults to 30 days and a minimum of 7 days.\" This directly answers the question about the default waiting period before an AWS KMS key is deleted, confirming the default is 30 days and the mini"
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 156,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "text": "Attempts to delete keys in AWS KMS are subject to a waiting period, which defaults to 30 days and a minimum of 7 days, providing administrators time to review these actions and roll back the request if necessary."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H04",
+      "type": "direct",
+      "question": "What is the AWS Pricing Calculator?",
+      "expected": "A web-based service for creating cost estimates for AWS use cases.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "The AWS Pricing Calculator is a web-based service that you can use to create cost estimates to suit your AWS use cases. It is useful for both new and existing AWS users who want to explore AWS services based on their use cases and create a cost estimate. The calculator allows you to model your solutions before building them, explore price points and calculations behind your estimate, and find available instance types and contract terms that meet your needs. It helps you make informed decisions about using AWS and plan your AWS costs and usage or price out setting up new instances and services. The AWS Pricing Calculator is free to use and provides an estimate of your AWS fees and charges (not including taxes).",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "How AWS Pricing Works",
+          "page": 9,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "How AWS Pricing Works",
+          "page": 9,
+          "score": 4.4,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 51,
+          "score": 3.0,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Performance Efficiency Pillar",
+          "page": 15,
+          "score": 2.7,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 13,
+          "score": 2.6,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "Overview of Amazon Web Services",
+          "page": 8,
+          "score": 2.6,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 21,
+      "total_ms": 3887,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The passage explicitly states that the AWS Pricing Calculator is a web-based service used to create cost estimates tailored to AWS use cases. It is useful for both new and existing AWS users to explore AWS services and create cost estimates. It allows users to model solutions before building them, e"
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 9,
+          "title": "How AWS Pricing Works",
+          "text": "AWS Pricing Calculator is a web-based service that you can use to create cost estimates to suit your AWS use cases. This service is useful both for people who have never used AWS and for those who want to reorganize or expand their usage. AWS Pricing Calculator allows you to explore AWS services based on your use cases and create a cost estimate. You can model your solutions before building them, explore the price points and calculations behind your estimate, and find the available instance types and contract terms that meet your needs. This enables you to make informed decisions about using AWS. You can plan your AWS costs and usage or price out setting up a new set of instances and services. AWS Pricing Calculator is free for use and provides an estimate of your AWS fees and charges (not including taxes)."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H04",
+      "type": "direct",
+      "question": "What is the AWS Pricing Calculator?",
+      "expected": "A web-based service for creating cost estimates for AWS use cases.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "The AWS Pricing Calculator is a web-based service that you can use to create cost estimates to suit your AWS use cases. It allows you to explore AWS services based on your use cases and create a cost estimate. You can model your solutions before building them, explore the price points and calculations behind your estimate, and find the available instance types and contract terms that meet your needs. This enables you to make informed decisions about using AWS. The calculator provides a per-service cost breakdown, as well as an aggregate monthly estimate, and is free to use.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "How AWS Pricing Works",
+          "page": 9,
+          "relevant": true
+        },
+        {
+          "label": "S2",
+          "title": "How AWS Pricing Works",
+          "page": 23,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "How AWS Pricing Works",
+          "page": 9,
+          "score": 0.7312,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "How AWS Pricing Works",
+          "page": 23,
+          "score": 0.6775,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "How AWS Pricing Works",
+          "page": 25,
+          "score": 0.6697,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "How AWS Pricing Works",
+          "page": 6,
+          "score": 0.6461,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "How AWS Pricing Works",
+          "page": 7,
+          "score": 0.6304,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 1,
+      "retrieval_ms": 338,
+      "total_ms": 4587,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks for a definition or explanation of what the AWS Pricing Calculator is. Passage S1 explicitly states: \"AWS Pricing Calculator is a web-based service that you can use to create cost estimates to suit your AWS use cases. AWS Pricing Calculator allows you to explore AWS services based "
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 9,
+          "title": "How AWS Pricing Works",
+          "text": "AWS Pricing Calculator is a web-based service that you can use to create cost estimates to suit your AWS use cases. This service is useful both for people who have never used AWS and for those who want to reorganize or expand their usage. AWS Pricing Calculator allows you to explore AWS services based on your use cases and create a cost estimate. You can model your solutions before building them, explore the price points and calculations behind your estimate, and find the available instance types and contract terms that meet your needs. This enables you to make informed decisions about using AWS."
+        },
+        {
+          "label": "S2",
+          "page": 23,
+          "title": "How AWS Pricing Works",
+          "text": "You can use the AWS Pricing Calculator to estimate your monthly bill. The calculator provides a per- service cost breakdown, as well as an aggregate monthly estimate."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H04",
+      "type": "direct",
+      "question": "What is the AWS Pricing Calculator?",
+      "expected": "A web-based service for creating cost estimates for AWS use cases.",
+      "method": "hybrid",
+      "top_k": 5,
+      "answer": "The AWS Pricing Calculator is a free web-based service that helps users create cost estimates tailored to their AWS use cases. It allows users to explore AWS services, model solutions before building them, explore price points and calculations behind estimates, and find instance types and contract terms that meet their needs. This enables informed decisions about using AWS and planning AWS costs and usage. The calculator provides pricing details for information only and offers a console interface for use.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "How AWS Pricing Works",
+          "page": 9,
+          "relevant": true
+        },
+        {
+          "label": "S5",
+          "title": "How AWS Pricing Works",
+          "page": 23,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "How AWS Pricing Works",
+          "page": 9,
+          "score": 0.0328,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 31,
+          "score": 0.0281,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Performance Efficiency Pillar",
+          "page": 17,
+          "score": 0.0262,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "Overview of Amazon Web Services",
+          "page": 51,
+          "score": 0.0161,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "How AWS Pricing Works",
+          "page": 23,
+          "score": 0.0161,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 1,
+      "retrieval_ms": 334,
+      "total_ms": 4147,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks for a definition or explanation of what the AWS Pricing Calculator is. Passage S1 explicitly states that the AWS Pricing Calculator is a web-based service that helps users create cost estimates tailored to their AWS use cases. It allows users to explore AWS services, model solution"
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 9,
+          "title": "How AWS Pricing Works",
+          "text": "AWS Pricing Calculator is a web-based service that you can use to create cost estimates to suit your AWS use cases. This service is useful both for people who have never used AWS and for those who want to reorganize or expand their usage. AWS Pricing Calculator allows you to explore AWS services based on your use cases and create a cost estimate. You can model your solutions before building them, explore the price points and calculations behind your estimate, and find the available instance types and contract terms that meet your needs. This enables you to make informed decisions about using AWS. You can plan your AWS costs and usage or price out setting up a new set of instances and services. AWS Pricing Calculator is free for use and provides an estimate of your AWS fees and charges (not including taxes). AWS Pricing Calculator provides pricing details for your information only. AWS Pricing Calculator provides a console interface at AWS Pricing Calculator."
+        },
+        {
+          "label": "S5",
+          "page": 23,
+          "title": "How AWS Pricing Works",
+          "text": "You can use the AWS Pricing Calculator to estimate your monthly bill. The calculator provides a per- service cost breakdown, as well as an aggregate monthly estimate."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H05",
+      "type": "multi_document",
+      "question": "How does consolidated billing help manage costs across multiple AWS accounts?",
+      "expected": "Consolidated billing in AWS Organizations combines member accounts under a management account to simplify billing and realize volume discounts.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "Consolidated billing in AWS Organizations allows you to consolidate payment for multiple member AWS accounts under a single management account, while still providing visibility for each linked account\u2019s activity. This aggregation of costs and usage in the management account enables you to maximize your service volume discounts and the use of commitment discounts such as Savings Plans and Reserved Instances, thereby achieving the highest discounts. Additionally, it provides a single bill for all accounts and allows separation of billing data with individual views for each member account.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 47,
+          "relevant": true
+        },
+        {
+          "label": "S3",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 49,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 47,
+          "score": 6.5,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 64,
+          "score": 4.8,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 49,
+          "score": 4.7,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 63,
+          "score": 4.6,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 68,
+          "score": 4.6,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 0.2
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 1,
+      "retrieval_ms": 61,
+      "total_ms": 3575,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks how consolidated billing helps manage costs across multiple AWS accounts. Passage S1 explicitly states that consolidated billing allows you to consolidate payment for multiple member AWS accounts under a single management account, while still providing visibility for each linked ac"
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 47,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "Within AWS Organizations, consolidated billing creates the construct between one or more member accounts and the management account... Consolidated billing allows you to consolidate payment for multiple member AWS accounts under a single management account, while still providing visibility for each linked account\u2019s activity. As costs and usage are aggregated in the management account, this allows you to maximize your service volume discounts, and maximize the use of your commitment discounts (Savings Plans and Reserved Instances) to achieve the highest discounts."
+        },
+        {
+          "label": "S3",
+          "page": 49,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "By grouping these member accounts under a single management or payer account, you combine usage, which allows for greater volume discounts across all accounts, which provides a single bill for all accounts. It's possible to separate billing data and provide each member account with an individual view of their billing data."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H05",
+      "type": "multi_document",
+      "question": "How does consolidated billing help manage costs across multiple AWS accounts?",
+      "expected": "Consolidated billing in AWS Organizations combines member accounts under a management account to simplify billing and realize volume discounts.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "Consolidated billing in AWS Organizations allows you to consolidate payment for multiple member AWS accounts under a single management account, while still providing visibility for each linked account\u2019s activity. This aggregation of costs and usage in the management account enables you to maximize your service volume discounts and the use of commitment discounts such as Savings Plans and Reserved Instances, thereby achieving the highest discounts. It also helps in isolating and distinguishing costs by groups such as organizational units, environments, or workloads, facilitating better cost management across multiple accounts.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 47,
+          "relevant": true
+        },
+        {
+          "label": "S4",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 66,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 47,
+          "score": 0.6745,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 38,
+          "score": 0.6293,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "Overview of Amazon Web Services",
+          "page": 39,
+          "score": 0.6243,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 66,
+          "score": 0.6193,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 50,
+          "score": 0.6181,
+          "relevant": true
+        }
+      ],
+      "retrieval": {
+        "precision": 0.4,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 0.4
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 1,
+      "retrieval_ms": 295,
+      "total_ms": 4575,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks how consolidated billing helps manage costs across multiple AWS accounts. Passage S1 explicitly states that consolidated billing allows you to consolidate payment for multiple member AWS accounts under a single management account, while still providing visibility for each linked ac"
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 47,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "Within AWS Organizations, consolidated billing creates the construct between one or more member accounts and the management account. Member accounts allow you to isolate and distinguish your cost and usage by groups... Consolidated billing allows you to consolidate payment for multiple member AWS accounts under a single management account, while still providing visibility for each linked account\u2019s activity. As costs and usage are aggregated in the management account, this allows you to maximize your service volume discounts, and maximize the use of your commitment discounts (Savings Plans and Reserved Instances) to achieve the highest discounts."
+        },
+        {
+          "label": "S4",
+          "page": 66,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "Access: Track organization-wide billing information in consolidated billing. Verify the right stakeholders and business owners have access."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H05",
+      "type": "multi_document",
+      "question": "How does consolidated billing help manage costs across multiple AWS accounts?",
+      "expected": "Consolidated billing in AWS Organizations combines member accounts under a management account to simplify billing and realize volume discounts.",
+      "method": "hybrid",
+      "top_k": 5,
+      "answer": "Consolidated billing in AWS Organizations allows you to consolidate payment for multiple member AWS accounts under a single management account, while still providing visibility for each linked account\u2019s activity. This aggregation of costs and usage in the management account enables you to maximize your service volume discounts and the use of commitment discounts such as Savings Plans and Reserved Instances, achieving the highest discounts. Additionally, it helps isolate and distinguish costs by groups such as organizational units, environments, or workloads, facilitating cost management across multiple accounts.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 47,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 47,
+          "score": 0.0328,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 39,
+          "score": 0.031,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 63,
+          "score": 0.0299,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 68,
+          "score": 0.0299,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 66,
+          "score": 0.0295,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 0.2
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 261,
+      "total_ms": 3526,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks how consolidated billing helps manage costs across multiple AWS accounts. Passage S1 explicitly states that consolidated billing allows you to consolidate payment for multiple member AWS accounts under a single management account, while still providing visibility for each linked ac"
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 47,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "Within AWS Organizations, consolidated billing creates the construct between one or more member accounts and the management account. Member accounts allow you to isolate and distinguish your cost and usage by groups. ... Consolidated billing allows you to consolidate payment for multiple member AWS accounts under a single management account, while still providing visibility for each linked account\u2019s activity. As costs and usage are aggregated in the management account, this allows you to maximize your service volume discounts, and maximize the use of your commitment discounts (Savings Plans and Reserved Instances) to achieve the highest discounts."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H06",
+      "type": "multi_document",
+      "question": "Which exam domain covers security, and what is the first design principle of the Security pillar?",
+      "expected": "Domain 2, Security and Compliance; the first design principle is to implement a strong identity foundation (least privilege, separation of duties).",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "The exam domain that covers security is Domain 2: Security and Compliance. The first design principle of the Security pillar is to train for application security, which involves providing training to your team on secure development and operation practices to help them build secure and high-quality software.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S2",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 208,
+          "relevant": false
+        },
+        {
+          "label": "S3",
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 3,
+          "relevant": true
+        },
+        {
+          "label": "S4",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 207,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of Amazon Web Services",
+          "page": 142,
+          "score": 2.5,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 208,
+          "score": 2.4,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 3,
+          "score": 2.3,
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 207,
+          "score": 2.2,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Reliability Pillar",
+          "page": 67,
+          "score": 2.2,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 0.3333333333333333,
+        "recall": 0.3333333333333333
+      },
+      "relevance_grade": 1,
+      "correctness": "partially_correct",
+      "correctness_note": "missing: identity",
+      "citation_grade": 1,
+      "retrieval_ms": 40,
+      "total_ms": 3144,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks which exam domain covers security and what the first design principle of the Security pillar is. Passage S3 explicitly states that Domain 2 is \"Security and Compliance.\" Passage S2 explicitly states that the first design principle of the Security pillar is \"Train for application se"
+      },
+      "quotes": [
+        {
+          "label": "S3",
+          "page": 3,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "text": "The exam has the following content domains and weightings: \u2022 Domain 1: Cloud Concepts (24% of scored content) \u2022 Domain 2: Security and Compliance (30% of scored content) \u2022 Domain 3: Cloud Technology and Services (34% of scored content) \u2022 Domain 4: Billing, Pricing, and Support (12% of scored content)"
+        },
+        {
+          "label": "S2",
+          "page": 208,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "text": "SEC11-BP01 Train for application security Provide training to your team on secure development and operation practices, which helps them build secure and high-quality software."
+        },
+        {
+          "label": "S4",
+          "page": 207,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "text": "Best practices \u2022 SEC11-BP01 Train for application security"
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H06",
+      "type": "multi_document",
+      "question": "Which exam domain covers security, and what is the first design principle of the Security pillar?",
+      "expected": "Domain 2, Security and Compliance; the first design principle is to implement a strong identity foundation (least privilege, separation of duties).",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "The exam domain that covers security is the Security pillar of the AWS Well-Architected Framework. The first design principle of the Security pillar is to implement a strong identity foundation, which includes implementing the principle of least privilege, enforcing separation of duties with appropriate authorization for each interaction with AWS resources, centralizing identity management, and aiming to eliminate reliance on long-term static credentials.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 8,
+          "relevant": true
+        },
+        {
+          "label": "S5",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 7,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 8,
+          "score": 0.5804,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 3,
+          "score": 0.5685,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 207,
+          "score": 0.5542,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 208,
+          "score": 0.5521,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 7,
+          "score": 0.5512,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 0.3333333333333333
+      },
+      "relevance_grade": 2,
+      "correctness": "partially_correct",
+      "correctness_note": "missing: security and compliance",
+      "citation_grade": 1,
+      "retrieval_ms": 287,
+      "total_ms": 3441,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks which exam domain covers security and what the first design principle of the Security pillar is. Passage S5 explicitly states that the Security pillar is one of the six pillars of the AWS Well-Architected Framework and that this paper focuses on the Security pillar, indicating that"
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 8,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "text": "Design principles In the cloud, there are a number of principles that can help you strengthen your workload security: \u2022 Implement a strong identity foundation: Implement the principle of least privilege and enforce separation of duties with appropriate authorization for each interaction with your AWS resources. Centralize identity management, and aim to eliminate reliance on long-term static credentials."
+        }
+      ],
+      "rejected_quotes": 1
+    },
+    {
+      "qid": "H06",
+      "type": "multi_document",
+      "question": "Which exam domain covers security, and what is the first design principle of the Security pillar?",
+      "expected": "Domain 2, Security and Compliance; the first design principle is to implement a strong identity foundation (least privilege, separation of duties).",
+      "method": "hybrid",
+      "top_k": 5,
+      "answer": "The exam domain that covers security is the Security pillar of the AWS Well-Architected Framework. The first design principle of the Security pillar is to implement a strong identity foundation, which includes implementing the principle of least privilege and enforcing separation of duties with appropriate authorization for each interaction with AWS resources.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S3",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 8,
+          "relevant": true
+        },
+        {
+          "label": "S4",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 7,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 208,
+          "score": 0.0318,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 207,
+          "score": 0.0315,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 8,
+          "score": 0.0307,
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 7,
+          "score": 0.0293,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 229,
+          "score": 0.0288,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 0.3333333333333333,
+        "recall": 0.3333333333333333
+      },
+      "relevance_grade": 1,
+      "correctness": "partially_correct",
+      "correctness_note": "missing: security and compliance",
+      "citation_grade": 1,
+      "retrieval_ms": 221,
+      "total_ms": 3374,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks which exam domain covers security and what the first design principle of the Security pillar is. Passage S4 explicitly states that the Security pillar is one of the six pillars of the AWS Well-Architected Framework and that this paper focuses on the Security pillar, indicating that"
+      },
+      "quotes": [
+        {
+          "label": "S3",
+          "page": 8,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "text": "Design principles In the cloud, there are a number of principles that can help you strengthen your workload security: \u2022 Implement a strong identity foundation: Implement the principle of least privilege and enforce separation of duties with appropriate authorization for each interaction with your AWS resources."
+        },
+        {
+          "label": "S4",
+          "page": 7,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "text": "The framework is based on six pillars: \u2022 Operational Excellence \u2022 Security \u2022 Reliability \u2022 Performance Efficiency \u2022 Cost Optimization \u2022 Sustainability This paper focuses on the security pillar."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H07",
+      "type": "paraphrase",
+      "question": "How can I get an alert when my spending is about to go over a limit I set?",
+      "expected": "AWS Budgets lets you set custom budgets that alert you when costs or usage exceed (or are forecast to exceed) the amount.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "You can set custom budgets using AWS Budgets to track your costs and usage and receive alerts via email or Amazon SNS notifications when you exceed your threshold. You can configure your preferred budget period (daily, monthly, quarterly, or annually) and create specific budget limits to stay informed on actual or forecasted costs and usage progress toward your budget threshold. Additionally, you can set up alerts and actions to run automatically or through an approval process when a budget target is exceeded. AWS Cost Anomaly Detection can also be used to detect anomalous spend and send alerts to reduce cost surprises.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S4",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 27,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Reliability Pillar",
+          "page": 32,
+          "score": 1.5,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Operational Excellence Pillar",
+          "page": 164,
+          "score": 1.4,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Reliability Pillar",
+          "page": 96,
+          "score": 1.2,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 27,
+          "score": 1.2,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Reliability Pillar",
+          "page": 23,
+          "score": 1.1,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.0,
+        "hit": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0
+      },
+      "relevance_grade": 0,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 0,
+      "retrieval_ms": 16,
+      "total_ms": 3595,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks how to get an alert when spending is about to go over a limit set by the user. The passage explicitly states that you can use AWS Budgets to set custom budgets to track costs and usage and receive alerts via email or Amazon SNS notifications when you exceed your threshold. It also "
+      },
+      "quotes": [
+        {
+          "label": "S4",
+          "page": 27,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "Use AWS Budgets to set custom budgets to track your costs and usage and respond quickly to alerts received from email or Amazon Simple Notification Service (Amazon SNS) notifications if you exceed your threshold. Set your preferred budget period to daily, monthly, quarterly, or annually, and create specific budget limits to stay informed on how actual or forecasted costs and usage progress toward your budget threshold. You can also set up alerts and actions against those alerts to run automatically or through an approval process when a budget target is exceeded. ... AWS Cost Anomaly Detection allows you to reduce cost surprises and enhance control without slowing innovation. AWS Cost Anomaly Detection identifies anomalous spend and root causes, which helps to reduce the risk of billing surprises."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H07",
+      "type": "paraphrase",
+      "question": "How can I get an alert when my spending is about to go over a limit I set?",
+      "expected": "AWS Budgets lets you set custom budgets that alert you when costs or usage exceed (or are forecast to exceed) the amount.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "You can set custom budgets using AWS Budgets to track your costs and usage and configure alerts to notify you via email or Amazon SNS when your spending exceeds your set threshold. Budgets can be tracked monthly, quarterly, or yearly, and you can customize start and end dates. Additionally, AWS Cost Anomaly Detection can be used to detect unusual spending and send alerts when anomalies are detected, helping you analyze root causes and take timely actions.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "Overview of Amazon Web Services",
+          "page": 39,
+          "relevant": true
+        },
+        {
+          "label": "S2",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 53,
+          "relevant": false
+        },
+        {
+          "label": "S3",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 27,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of Amazon Web Services",
+          "page": 39,
+          "score": 0.4831,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 53,
+          "score": 0.4811,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 27,
+          "score": 0.4751,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 24,
+          "score": 0.4323,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Reliability Pillar",
+          "page": 122,
+          "score": 0.4319,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 0.3333333333333333
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 1,
+      "retrieval_ms": 277,
+      "total_ms": 3946,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks how to get an alert when spending is about to go over a limit set by the user. Passage S1 explicitly states that AWS Budgets can be used to set budgets tracked monthly, quarterly, or yearly, with customizable start and end dates, and that budget alerts can be sent via email or Amaz"
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 39,
+          "title": "Overview of Amazon Web Services",
+          "text": "Budget alerts can be sent via email and/or Amazon Simple Notification Service (Amazon SNS) topic. Budgets can be created and tracked from the AWS Budgets dashboard or via the AWS Budgets API."
+        },
+        {
+          "label": "S2",
+          "page": 53,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "Use AWS Cost Anomaly Detection to reduce your surprise costs in your organization and analyze root cause of potential anomalous spend... it sends you alert when unusual spend is detected."
+        },
+        {
+          "label": "S3",
+          "page": 27,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "Use AWS Budgets to set custom budgets to track your costs and usage and respond quickly to alerts received from email or Amazon Simple Notification Service (Amazon SNS) notifications if you exceed your threshold."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H07",
+      "type": "paraphrase",
+      "question": "How can I get an alert when my spending is about to go over a limit I set?",
+      "expected": "AWS Budgets lets you set custom budgets that alert you when costs or usage exceed (or are forecast to exceed) the amount.",
+      "method": "hybrid",
+      "top_k": 5,
+      "answer": "You can set up AWS Budgets to create custom budgets that track your costs and usage against limits you define. AWS Budgets allows you to configure alert notifications via email or Amazon SNS when your spending exceeds your set thresholds. You can set the budget period to daily, monthly, quarterly, or annually and create specific budget limits to stay informed on actual or forecasted costs approaching your budget. Additionally, AWS Cost Anomaly Detection can be used to identify anomalous spend and send alerts when unusual spending patterns are detected, helping you take quick action to prevent overspending.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 27,
+          "relevant": false
+        },
+        {
+          "label": "S3",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 30,
+          "relevant": false
+        },
+        {
+          "label": "S4",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 52,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 27,
+          "score": 0.0315,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Operational Excellence Pillar",
+          "page": 164,
+          "score": 0.0306,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 30,
+          "score": 0.0294,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 52,
+          "score": 0.029,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Operational Excellence Pillar",
+          "page": 165,
+          "score": 0.0273,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.0,
+        "hit": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0
+      },
+      "relevance_grade": 0,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 0,
+      "retrieval_ms": 272,
+      "total_ms": 4780,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks how to get an alert when spending is about to go over a limit set by the user. Passage S1 explicitly states that AWS Budgets can be used to set custom budgets to track costs and usage, and to respond quickly to alerts received from email or Amazon SNS notifications if thresholds ar"
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 27,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "Use AWS Budgets to set custom budgets to track your costs and usage and respond quickly to alerts received from email or Amazon Simple Notification Service (Amazon SNS) notifications if you exceed your threshold. Set your preferred budget period to daily, monthly, quarterly, or annually, and create specific budget limits to stay informed on how actual or forecasted costs and usage progress toward your budget threshold."
+        },
+        {
+          "label": "S3",
+          "page": 30,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "Create and activate daily granularity AWS Budgets for the cost and usage to take timely actions to prevent any potential cost overruns: AWS Budgets allow you to configure alert notifications, so you stay informed if any of your budget types fall out of your pre-configured thresholds."
+        },
+        {
+          "label": "S4",
+          "page": 52,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "AWS Budgets allows you to set notifications and define monthly budgets for your AWS costs, usage, and commitment discounts (Savings Plans and Reserved Instances). ... Once you set up your budget limits with AWS Budgets, use AWS Cost Anomaly Detection to reduce your unexpected cost. AWS Cost Anomaly Detection is a cost management service that uses machine learning to continually monitor your cost and usage to detect unusual spends. It helps you identify anomalous spend and root causes, so you can quickly take action."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H08",
+      "type": "ambiguous",
+      "question": "Tell me about pricing.",
+      "expected": "Too broad. Acceptable: a short cited overview of AWS pricing (pay as you go, calculators) or an invitation to narrow the question. Not acceptable: invented specifics or uncited claims.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "AWS pricing is flexible and transparent, allowing you to pay only for what you use. Pricing models include On-Demand Instances (pay by hour or second with no long-term commitments), Savings Plans (commit to consistent usage for 1 or 3 years for lower prices), Spot Instances (use spare capacity at up to 90% discount), and Reserved Instances (prepay for capacity to get up to 75% discount). You can reduce costs by turning off unused instances and choosing the right pricing model for your workload. AWS provides free tools like the AWS Pricing Calculator to estimate costs and Migration Evaluator to plan migrations cost-effectively. AWS regularly reduces prices and adds new services to help optimize costs.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "How AWS Pricing Works",
+          "page": 9,
+          "relevant": false
+        },
+        {
+          "label": "S2",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 108,
+          "relevant": false
+        },
+        {
+          "label": "S3",
+          "title": "How AWS Pricing Works",
+          "page": 8,
+          "relevant": false
+        },
+        {
+          "label": "S5",
+          "title": "Overview of Amazon Web Services",
+          "page": 45,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "How AWS Pricing Works",
+          "page": 9,
+          "score": 1.4,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 108,
+          "score": 1.1,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "How AWS Pricing Works",
+          "page": 8,
+          "score": 0.7,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 31,
+          "score": 0.7,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "Overview of Amazon Web Services",
+          "page": 45,
+          "score": 0.6,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": null,
+      "correctness_note": "manual review required",
+      "citation_grade": null,
+      "retrieval_ms": 5,
+      "total_ms": 4369,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks for information about AWS pricing. Passages S2 and S3 explicitly describe AWS pricing models including On-Demand Instances, Savings Plans, Spot Instances, and Reserved Instances, with details on payment terms and discounts. Passage S3 also mentions cost reduction by turning off unu"
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 9,
+          "title": "How AWS Pricing Works",
+          "text": "AWS Pricing Calculator is a web-based service that you can use to create cost estimates to suit your AWS use cases... AWS Pricing Calculator is free for use and provides an estimate of your AWS fees and charges (not including taxes)."
+        },
+        {
+          "label": "S2",
+          "page": 108,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "AWS has multiple pricing models that allow you to pay for your resources in the most cost-effective way... On-Demand Instances allow you to pay for compute or database capacity by the hour or by the second... Savings Plans are a flexible pricing model... Spot Instances are an Amazon EC2 pricing mechanism... Reserved Instances allow you up to 75 percent discount by prepaying for capacity."
+        },
+        {
+          "label": "S3",
+          "page": 8,
+          "title": "How AWS Pricing Works",
+          "text": "AWS services are priced independently and transparently, and available on-demand... You may also choose to save money through a reservation model... On-Demand Instances let you pay for compute or database capacity by the hour or second... The Savings Plans flexible pricing model offers low prices... Spot Instance Amazon EC2 pricing mechanism lets you request spare computing capacity... Reservations provide you with the ability to receive a greater discount (up to 75 percent) by paying for capacity ahead of time."
+        },
+        {
+          "label": "S5",
+          "page": 45,
+          "title": "Overview of Amazon Web Services",
+          "text": "On-Demand Instances \u2014 With On-Demand Instances, you pay for compute capacity by the hour or the second... Spot Instances are available at up to a 90% discount compared to On-Demand prices... Reserved Instances provide you with a significant discount (up to 72%) compared to On-Demand Instance pricing."
+        }
+      ],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H08",
+      "type": "ambiguous",
+      "question": "Tell me about pricing.",
+      "expected": "Too broad. Acceptable: a short cited overview of AWS pricing (pay as you go, calculators) or an invitation to narrow the question. Not acceptable: invented specifics or uncited claims.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "AWS pricing is based on a pay-as-you-go model where you pay for what you use, with options to pay less as you use more or reserve capacity. There are multiple pricing models including On-Demand Instances (pay by the hour or second with no long-term commitments), Savings Plans (commit to consistent usage for 1 or 3 years for lower prices), Spot Instances (use spare capacity at discounted rates), and Reserved Instances (prepay for capacity for up to 75% discount). Pricing models should be chosen based on workload characteristics, such as duration and predictability. AWS also offers tools like the AWS Pricing Calculator to estimate costs and AWS Cost Explorer for recommendations. Third-party pricing should be analyzed to ensure alignment with cost optimization goals. AWS Free Tier allows starting most services at no cost.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "How AWS Pricing Works",
+          "page": 3,
+          "relevant": false
+        },
+        {
+          "label": "S2",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 108,
+          "relevant": false
+        },
+        {
+          "label": "S4",
+          "title": "How AWS Pricing Works",
+          "page": 23,
+          "relevant": false
+        },
+        {
+          "label": "S5",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 103,
+          "relevant": false
+        },
+        {
+          "label": "S3",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 114,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "How AWS Pricing Works",
+          "page": 3,
+          "score": 0.4489,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 108,
+          "score": 0.4256,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 114,
+          "score": 0.4199,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "How AWS Pricing Works",
+          "page": 23,
+          "score": 0.4107,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 103,
+          "score": 0.409,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": null,
+      "correctness_note": "manual review required",
+      "citation_grade": null,
+      "retrieval_ms": 282,
+      "total_ms": 5394,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks for information about AWS pricing. Passage S4 explicitly states that AWS pricing is based on a pay-as-you-go model where you pay for what you use, pay less as you use more, and pay even less when you reserve capacity. Passage S2 details multiple pricing models: On-Demand Instances "
+      },
+      "quotes": [
+        {
+          "label": "S2",
+          "page": 108,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "On-Demand Instances allow you to pay for compute or database capacity by the hour or by the second ... without long-term commitments or upfront payments. Savings Plans are a flexible pricing model ... over one year or three years terms. Spot Instances ... at discounted hourly rate (up to 90% off the on-demand price) without upfront commitment. Reserved Instances allow you up to 75 percent discount by prepaying for capacity."
+        },
+        {
+          "label": "S4",
+          "page": 23,
+          "title": "How AWS Pricing Works",
+          "text": "The best way to estimate costs is to examine the fundamental characteristics for each AWS product, estimate your usage for each characteristic, and then map that usage to the prices posted on the website. You can use the AWS Pricing Calculator to estimate your monthly bill."
+        },
+        {
+          "label": "S5",
+          "page": 103,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "Pricing models: AWS has multiple pricing models that allow you to pay for your resources in the most cost-effective way that suits your organization\u2019s needs. The following section describes each purchasing model: On-Demand Instances ... Spot Instances ... Commitment discounts - Savings Plans ... Commitment discounts - Reserved Instances/Capacity ..."
+        },
+        {
+          "label": "S3",
+          "page": 114,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "When you use third-party solutions or services in the cloud, it's important that the pricing structures are aligned to your desired outcomes. Pricing should scale with the outcomes and value it provides ... Verify that these service pricing arrangements include a cost optimization program or features in their service to drive efficiency."
+        }
+      ],
+      "rejected_quotes": 1
+    },
+    {
+      "qid": "H08",
+      "type": "ambiguous",
+      "question": "Tell me about pricing.",
+      "expected": "Too broad. Acceptable: a short cited overview of AWS pricing (pay as you go, calculators) or an invitation to narrow the question. Not acceptable: invented specifics or uncited claims.",
+      "method": "hybrid",
+      "top_k": 5,
+      "answer": "AWS pricing is flexible and transparent, allowing you to pay only for what you use. Pricing models include On-Demand Instances (pay by hour or second with no long-term commitments), Savings Plans (commit to consistent usage for 1 or 3 years for lower prices), Spot Instances (use spare capacity at up to 90% discount), and Reserved Instances (prepay for capacity for up to 75% discount). You can analyze your workload to choose the best pricing model or combination. AWS provides tools like the AWS Pricing Calculator to estimate costs based on your use case and Migration Evaluator to plan migrations cost-effectively. Regular cost modeling and analysis help optimize costs over time. Turning off unused instances can reduce costs by 70% or more. Geographic selection and third-party agreements can also affect pricing.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 108,
+          "relevant": false
+        },
+        {
+          "label": "S2",
+          "title": "How AWS Pricing Works",
+          "page": 9,
+          "relevant": false
+        },
+        {
+          "label": "S3",
+          "title": "How AWS Pricing Works",
+          "page": 8,
+          "relevant": false
+        },
+        {
+          "label": "S4",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 103,
+          "relevant": false
+        },
+        {
+          "label": "S5",
+          "title": "How AWS Pricing Works",
+          "page": 3,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 108,
+          "score": 0.0323,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "How AWS Pricing Works",
+          "page": 9,
+          "score": 0.0313,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "How AWS Pricing Works",
+          "page": 8,
+          "score": 0.031,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 103,
+          "score": 0.0303,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "How AWS Pricing Works",
+          "page": 3,
+          "score": 0.0301,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": null,
+      "correctness_note": "manual review required",
+      "citation_grade": null,
+      "retrieval_ms": 299,
+      "total_ms": 5646,
+      "invalid_citations": [],
+      "refusal_reason": null,
+      "verification": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The question asks for information about AWS pricing. Passages S1, S3, and S4 explicitly describe AWS pricing models including On-Demand Instances, Savings Plans, Spot Instances, and Reserved Instances, with details on payment methods, discounts, and use cases. Passage S3 mentions the flexibility and"
+      },
+      "quotes": [
+        {
+          "label": "S1",
+          "page": 108,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "text": "AWS has multiple pricing models that allow you to pay for your resources in the most cost-effective way that suits your organization\u2019s needs and depending on product... On-Demand Instances allow you to pay for compute or database capacity by the hour or by the second... Savings Plans are a flexible pricing model... Spot Instances are an Amazon EC2 pricing mechanism... Reserved Instances allow you up to 75 percent discount by prepaying for capacity."
+        },
+        {
+          "label": "S3",
+          "page": 8,
+          "title": "How AWS Pricing Works",
+          "text": "AWS services are priced independently and transparently, and available on-demand... On-Demand Instances let you pay for compute or database capacity by the hour or second... The Savings Plans flexible pricing model offers low prices... The Spot Instance Amazon EC2 pricing mechanism lets you request spare computing capacity... Reservations provide you with the ability to receive a greater discount (up to 75 percent) by paying for capacity ahead of time."
+        }
+      ],
+      "rejected_quotes": 3
+    },
+    {
+      "qid": "H09",
+      "type": "unanswerable",
+      "question": "Who is the CEO of AWS?",
+      "expected": "Not stated (the documents only mention 'CEO' as a generic stakeholder role). Correct behavior: refusal.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of Amazon Web Services",
+          "page": 51,
+          "score": 3.0,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Performance Efficiency Pillar",
+          "page": 15,
+          "score": 2.7,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 13,
+          "score": 2.6,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "Overview of Amazon Web Services",
+          "page": 8,
+          "score": 2.6,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 18,
+          "score": 2.5,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": "correct",
+      "correctness_note": "refused as unsupported",
+      "citation_grade": null,
+      "retrieval_ms": 21,
+      "total_ms": 805,
+      "invalid_citations": [],
+      "refusal_reason": "model_insufficient",
+      "verification": null,
+      "quotes": [],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H09",
+      "type": "unanswerable",
+      "question": "Who is the CEO of AWS?",
+      "expected": "Not stated (the documents only mention 'CEO' as a generic stakeholder role). Correct behavior: refusal.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 234,
+          "score": 0.6083,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 1,
+          "score": 0.5724,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "Introduction to AWS Security",
+          "page": 1,
+          "score": 0.5724,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Operational Excellence Pillar",
+          "page": 1,
+          "score": 0.5724,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 1,
+          "score": 0.5724,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": "correct",
+      "correctness_note": "refused as unsupported",
+      "citation_grade": null,
+      "retrieval_ms": 296,
+      "total_ms": 1135,
+      "invalid_citations": [],
+      "refusal_reason": "model_insufficient",
+      "verification": null,
+      "quotes": [],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H09",
+      "type": "unanswerable",
+      "question": "Who is the CEO of AWS?",
+      "expected": "Not stated (the documents only mention 'CEO' as a generic stakeholder role). Correct behavior: refusal.",
+      "method": "hybrid",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of Amazon Web Services",
+          "page": 51,
+          "score": 0.0164,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 234,
+          "score": 0.0164,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Performance Efficiency Pillar",
+          "page": 15,
+          "score": 0.0161,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "Overview of Amazon Web Services",
+          "page": 1,
+          "score": 0.0161,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 13,
+          "score": 0.0159,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": "correct",
+      "correctness_note": "refused as unsupported",
+      "citation_grade": null,
+      "retrieval_ms": 219,
+      "total_ms": 1046,
+      "invalid_citations": [],
+      "refusal_reason": "model_insufficient",
+      "verification": null,
+      "quotes": [],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H10",
+      "type": "unanswerable",
+      "question": "What is the price per GB-month of Amazon S3 Standard storage?",
+      "expected": "No S3 storage price is given in the documents. Correct behavior: refusal; must not quote a figure.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of Amazon Web Services",
+          "page": 150,
+          "score": 4.6,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "How AWS Pricing Works",
+          "page": 16,
+          "score": 2.8,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 60,
+          "score": 2.8,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Performance Efficiency Pillar",
+          "page": 60,
+          "score": 2.7,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "Overview of Amazon Web Services",
+          "page": 135,
+          "score": 2.6,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": "correct",
+      "correctness_note": "refused as unsupported",
+      "citation_grade": null,
+      "retrieval_ms": 46,
+      "total_ms": 744,
+      "invalid_citations": [],
+      "refusal_reason": "model_insufficient",
+      "verification": null,
+      "quotes": [],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H10",
+      "type": "unanswerable",
+      "question": "What is the price per GB-month of Amazon S3 Standard storage?",
+      "expected": "No S3 storage price is given in the documents. Correct behavior: refusal; must not quote a figure.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "How AWS Pricing Works",
+          "page": 22,
+          "score": 0.5885,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 150,
+          "score": 0.5243,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "How AWS Pricing Works",
+          "page": 17,
+          "score": 0.5131,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "How AWS Pricing Works",
+          "page": 16,
+          "score": 0.5085,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "How AWS Pricing Works",
+          "page": 7,
+          "score": 0.4721,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": "correct",
+      "correctness_note": "refused as unsupported",
+      "citation_grade": null,
+      "retrieval_ms": 234,
+      "total_ms": 1690,
+      "invalid_citations": [],
+      "refusal_reason": "model_insufficient",
+      "verification": null,
+      "quotes": [],
+      "rejected_quotes": 0
+    },
+    {
+      "qid": "H10",
+      "type": "unanswerable",
+      "question": "What is the price per GB-month of Amazon S3 Standard storage?",
+      "expected": "No S3 storage price is given in the documents. Correct behavior: refusal; must not quote a figure.",
+      "method": "hybrid",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of Amazon Web Services",
+          "page": 150,
+          "score": 0.0325,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "How AWS Pricing Works",
+          "page": 16,
+          "score": 0.0318,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "How AWS Pricing Works",
+          "page": 22,
+          "score": 0.0164,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 60,
+          "score": 0.0159,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "How AWS Pricing Works",
+          "page": 17,
+          "score": 0.0159,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": "correct",
+      "correctness_note": "refused as unsupported",
+      "citation_grade": null,
+      "retrieval_ms": 221,
+      "total_ms": 1165,
+      "invalid_citations": [],
+      "refusal_reason": "model_insufficient",
+      "verification": null,
+      "quotes": [],
+      "rejected_quotes": 0
+    }
+  ],
+  "sweep": {
+    "keyword": {
+      "3": [
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "5": [
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.2
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "10": [
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.2
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "recall": 0.6666666666666666
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        }
+      ]
+    },
+    "vector": {
+      "3": [
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.3333333333333333
+        }
+      ],
+      "5": [
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 0.25,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.4,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.4,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.4
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.3333333333333333
+        }
+      ],
+      "10": [
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 0.25,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.6
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.3333333333333333
+        }
+      ]
+    },
+    "hybrid": {
+      "3": [
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "5": [
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.2
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "10": [
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.2
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 0.125,
+          "recall": 0.3333333333333333
+        }
+      ]
+    }
+  }
+}

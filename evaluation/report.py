@@ -21,9 +21,10 @@ def table(headers, rows):
 
 
 def summarize(results: list[dict], sweep: dict, meta: dict) -> str:
+    methods = tuple(meta.get("methods") or METHODS)
     out = ["# Evaluation results\n",
            f"Run: {meta['timestamp']} · answer model `{meta['model']}` · embeddings `{meta['embedding_model']}` · "
-           f"top-k {meta['top_k']} · {meta['n_questions']} questions × 2 methods. Single run, temperature 0.\n"]
+           f"top-k {meta['top_k']} · {meta['n_questions']} questions × {len(methods)} methods. Single run, temperature 0.\n"]
     def by(m):
         return [r for r in results if r["method"] == m]
 
@@ -32,7 +33,7 @@ def summarize(results: list[dict], sweep: dict, meta: dict) -> str:
         return [r["retrieval"] for r in rs if r["retrieval"]]
 
     rows = []
-    for m in METHODS:
+    for m in methods:
         ret = labeled(by(m))
         rows.append([m, len(ret)] + [fmt(mean(x[k] for x in ret)) for k in ("precision", "hit", "mrr", "recall")])
     out += ["## Retrieval quality (answerable questions with page-level relevance labels)\n",
@@ -41,7 +42,7 @@ def summarize(results: list[dict], sweep: dict, meta: dict) -> str:
     # 2. top-k sweep
     if sweep:
         rows = []
-        for m in METHODS:
+        for m in methods:
             for k, vals in sorted(sweep[m].items(), key=lambda kv: int(kv[0])):
                 rows.append([m, k, fmt(mean(v["hit"] for v in vals)), fmt(mean(v["precision"] for v in vals)),
                              fmt(mean(v["recall"] for v in vals))])
@@ -49,7 +50,7 @@ def summarize(results: list[dict], sweep: dict, meta: dict) -> str:
 
     # 3. answer quality
     rows = []
-    for m in METHODS:
+    for m in methods:
         rs = by(m)
         graded = [r for r in rs if r["correctness"]]
         c = Counter(r["correctness"] for r in graded)
@@ -68,29 +69,29 @@ def summarize(results: list[dict], sweep: dict, meta: dict) -> str:
     # 3b. why answers were refused (verification layers)
     reasons = sorted({r["refusal_reason"] for r in results if r.get("refusal_reason")})
     if reasons:
-        rows = [[why] + [sum(1 for r in by(m) if r.get("refusal_reason") == why) for m in METHODS] for why in reasons]
-        verdicts = {m: Counter((r.get("verification") or {}).get("verdict") for r in by(m) if r.get("verification")) for m in METHODS}
-        out += ["## Why answers were refused (counts)\n", table(["reason", "keyword", "vector"], rows),
+        rows = [[why] + [sum(1 for r in by(m) if r.get("refusal_reason") == why) for m in methods] for why in reasons]
+        verdicts = {m: Counter((r.get("verification") or {}).get("verdict") for r in by(m) if r.get("verification")) for m in methods}
+        out += ["## Why answers were refused (counts)\n", table(["reason", *methods], rows),
                 "", "Verifier verdicts on answers that reached verification: "
-                + "; ".join(f"{m}: " + ", ".join(f"{k} {v}" for k, v in sorted(verdicts[m].items())) for m in METHODS), ""]
+                + "; ".join(f"{m}: " + ", ".join(f"{k} {v}" for k, v in sorted(verdicts[m].items())) for m in methods), ""]
 
     # 4. by type
     types = sorted({r["type"] for r in results})
     rows = []
     for t in types:
         row = [t]
-        for m in METHODS:
+        for m in methods:
             rs = [r for r in by(m) if r["type"] == t]
             c = Counter(r["correctness"] or "manual" for r in rs)
             row.append(f"{c['correct']}c {c['partially_correct']}p {c['incorrect']}i" + (f" {c['manual']}m" if c["manual"] else ""))
         rows.append(row)
     out += ["## Correctness by question type (c=correct, p=partial, i=incorrect, m=manual review)\n",
-            table(["type", "keyword", "vector"], rows), ""]
+            table(["type", *methods], rows), ""]
 
     # 5. per question
     rows = []
     for qid in sorted({r["qid"] for r in results}):
-        for m in METHODS:
+        for m in methods:
             r = next(x for x in results if x["qid"] == qid and x["method"] == m)
             ret = r["retrieval"]
             rows.append([qid, r["type"], m, r["correctness"] or "manual", "n/a" if r["citation_grade"] is None else r["citation_grade"],

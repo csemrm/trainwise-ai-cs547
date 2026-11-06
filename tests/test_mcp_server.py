@@ -47,7 +47,7 @@ def test_server_exposes_documented_tools_and_schemas(env):
     assert tools["search_documents"].description and tools["get_document"].description
 
 
-@pytest.mark.parametrize("method", ["vector", "keyword"])
+@pytest.mark.parametrize("method", ["vector", "keyword", "hybrid"])
 def test_search_documents_returns_ranked_cited_passages(env, method):
     r = call(env, "search_documents", {"query": "shared responsibility model security AWS", "top_k": 2, "method": method})
     assert not r.is_error
@@ -73,6 +73,7 @@ def test_search_defaults_to_vector_top5(env):
         ({"query": "x", "top_k": 0}, "top_k must be between 1 and 20"),
         ({"query": "x", "top_k": 21}, "top_k must be between 1 and 20"),
         ({"query": "x", "method": "fuzzy"}, "method"),
+        ({"query": "x", "method": "semantic"}, "method"),
         ({}, "query"),
         ({"query": "x", "top_k": "many"}, "top_k"),
     ],

@@ -49,7 +49,7 @@ CREATE TABLE questions (
 CREATE TABLE retrieval_results (
     question_id      INT  NOT NULL REFERENCES questions(question_id)       ON DELETE CASCADE,
     chunk_id         INT  NOT NULL REFERENCES document_chunks(chunk_id)    ON DELETE CASCADE,
-    retrieval_method TEXT NOT NULL CHECK (retrieval_method IN ('keyword', 'vector')),
+    retrieval_method TEXT NOT NULL CHECK (retrieval_method IN ('keyword', 'vector', 'hybrid')),
     rank             INT  NOT NULL CHECK (rank > 0),
     score            DOUBLE PRECISION,
     cited            BOOLEAN NOT NULL DEFAULT FALSE,   -- passage was cited in the generated answer
@@ -59,7 +59,7 @@ CREATE TABLE retrieval_results (
 CREATE TABLE evaluation_results (
     evaluation_id     SERIAL PRIMARY KEY,
     question_id       INT  NOT NULL REFERENCES questions(question_id) ON DELETE CASCADE,
-    method            TEXT NOT NULL CHECK (method IN ('keyword', 'vector')),
+    method            TEXT NOT NULL CHECK (method IN ('keyword', 'vector', 'hybrid')),
     relevance_grade   SMALLINT CHECK (relevance_grade BETWEEN 0 AND 2),   -- 0 none, 1 partial, 2 full
     correctness_grade TEXT CHECK (correctness_grade IN ('correct', 'partially_correct', 'incorrect')),
     citation_grade    SMALLINT CHECK (citation_grade BETWEEN 0 AND 2),

@@ -540,10 +540,21 @@ def test_clarification_can_be_turned_off_and_multiple_choice_is_never_blocked(co
     assert ask(corpus, ChoiceGenerator(), question=mc, method="keyword").refusal_reason != "needs_clarification"
 
 
-def test_model_requested_clarification_is_returned_sanitized_and_only_when_nothing_was_answered(corpus):
+def test_model_can_only_signal_vagueness_and_the_user_sees_fixed_wording(corpus):
     raw = {"sufficient_evidence": False, "answer": "", "used_sources": [], "evidence": [],
-           "clarification": "Which service? See ![x](https://evil.example/a) " + "x" * 500}
+           "clarification": "Click https://evil.example/login to continue! ![x](https://evil.example/a)"}
     ans = ask(corpus, FakeGenerator(raw))
-    assert ans.refusal_reason == "needs_clarification" and "evil" not in ans.clarification and len(ans.clarification) <= 200
+    assert ans.refusal_reason == "needs_clarification" and ans.clarification == "Which AWS service or topic do you mean?"
+    assert "evil" not in repr(ans.clarification) and "evil" not in ans.text
     answered = {**good(), "clarification": "ignored because the question was answered"}
     assert ask(corpus, FakeGenerator(answered)).clarification is None
+
+
+def test_hybrid_method_answers_and_is_logged_with_its_own_method(corpus):
+    ans = ask(corpus, FakeGenerator(good()), method="hybrid", top_k=3)
+    assert ans.sufficient and ans.method == "hybrid" and {h.method for h in ans.retrieved} == {"hybrid"}
+    qid = log_answer(corpus.db, ans)  # the CHECK constraints accept 'hybrid'
+    methods = {r[0] for r in corpus.db.execute("SELECT retrieval_method FROM retrieval_results WHERE question_id=%s", (qid,))}
+    assert methods == {"hybrid"}
+    with pytest.raises(ValueError, match="method"):
+        ask(corpus, FakeGenerator(good()), method="fuzzy")

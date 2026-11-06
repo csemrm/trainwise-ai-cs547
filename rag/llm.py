@@ -21,7 +21,7 @@ ANSWER_SCHEMA = {
                 "used_sources": {"type": "array", "items": {"type": "string"}},
                 "choice": {"type": "string"},  # letter of the chosen option for multiple-choice questions, else ""
                 "explanation": {"type": "string"},  # multiple choice: why the passages support the choice, else ""
-                "clarification": {"type": "string"},  # too-vague question: one short question back to the user, else ""
+                "clarification": {"type": "string"},  # signal only ("vague" when the question is too vague, else ""); never shown
                 "evidence": {
                     "type": "array",
                     "items": {

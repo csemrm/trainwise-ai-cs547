@@ -12,7 +12,7 @@ from retrieval.vector_store import get_collection
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("question", help='a question; multiple choice works too: "... A. one B. two C. three"')
-    parser.add_argument("--method", choices=["vector", "keyword"], default="vector")
+    parser.add_argument("--method", choices=["vector", "keyword", "hybrid"], default="vector")
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--no-log", action="store_true", help="do not store the question in PostgreSQL")
     parser.add_argument("--no-verify", action="store_true", help="skip the second support check (faster, weaker)")
