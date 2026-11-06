@@ -10,7 +10,7 @@ Companion documents: [architecture diagrams](architecture.md) · [evaluation det
 
 TrainWise AI answers questions about AWS Cloud Practitioner topics using only a fixed set of 11 public AWS documents. It combines a relational metadata database (PostgreSQL), a vector index (ChromaDB with OpenAI embeddings), a document-processing pipeline, retrieval-augmented generation with validated citations, a Streamlit interface, and a Model Context Protocol (MCP) server exposing `search_documents`, `get_document` and `list_documents`.
 
-The distinguishing requirement is traceability: every answer cites numbered passages; every citation is checked against the passages actually retrieved; and when the documents do not support an answer the system must say so. We evaluated vector retrieval against a PostgreSQL full-text baseline on 15 pre-annotated questions. Vector retrieval was clearly better at finding and synthesizing evidence (Hit@5 0.60 vs 0.30; 8 vs 6 correct answers; citation grade 0.90 vs 0.57), but in that first evaluation both methods sometimes answered a question the documents cannot answer. We then added a verification layer (verbatim quotes checked in code plus an independent support check), which refused all three unanswerable questions and raised vector accuracy to 10 of 13 correct, at about twice the latency (section 11). The main open weakness is vague questions with no subject.
+The distinguishing requirement is traceability: every answer cites numbered passages; every citation is checked against the passages actually retrieved; and when the documents do not support an answer the system must say so. We evaluated vector retrieval against a PostgreSQL full-text baseline on 15 pre-annotated questions. Vector retrieval was clearly better at finding and synthesizing evidence (Hit@5 0.60 vs 0.30; 8 vs 6 correct answers; citation grade 0.90 vs 0.57), but in that first evaluation both methods sometimes answered a question the documents cannot answer. We then added a verification layer (verbatim quotes checked in code plus an independent support check), which made the system refuse unanswerable questions reliably at about twice the latency. Because single runs of a language-model pipeline vary by a few questions, we then repeated every evaluation three times: on the 13 auto-graded development questions vector search averaged 7.7 correct and hybrid search (added later) 8.0, against 5.3 for keyword search, and on 10 new held-out questions vector and hybrid both scored 8 of 9 correct with no wrong answers (section 11). Vague questions with no subject are now asked back instead of answered.
 
 ## 2. Problem and objectives
 
@@ -61,7 +61,8 @@ Vectors live only in ChromaDB (one collection per embedding model, cosine space)
 
 - **Keyword baseline:** PostgreSQL full-text search over the generated `tsvector`; query words are OR-ed (stop words dropped) and ranked with `ts_rank_cd`. Input is reduced to alphanumerics, so tsquery syntax cannot be injected.
 - **Vector search:** the question is embedded with `text-embedding-3-small`; ChromaDB returns the nearest chunk ids by cosine; chunk text and provenance are joined from PostgreSQL. Vectors whose chunk was deleted from PostgreSQL are skipped.
-- Both return the same `Hit` object (rank, score, document, page, section, text) and validate `1 <= top_k <= 20`.
+- **Hybrid:** keyword and vector results (20 candidates each) fused by reciprocal rank fusion, so exact terms and meaning both contribute.
+- All three return the same `Hit` object (rank, score, document, page, section, text) and validate `1 <= top_k <= 20`. When one question needs several searches (options, rewrites), all queries are embedded in one batched API call and repeated queries are cached.
 
 ## 8. MCP server
 
@@ -69,7 +70,7 @@ Built with the official Python MCP SDK (2.x), stdio transport (`python -m mcp_se
 
 | Tool | Behavior |
 |---|---|
-| `search_documents(query, top_k=5, method="vector"\|"keyword")` | Ranked passages with document, page, section, chunk and vector ids, score, plus elapsed time |
+| `search_documents(query, top_k=5, method="vector"\|"keyword"\|"hybrid")` | Ranked passages with document, page, section, chunk and vector ids, score, plus elapsed time |
 | `get_document(document_id, page?, section?, offset=0)` | Metadata and passages in reading order (max 20 per call, `truncated` flag) |
 | `list_documents()` | All documents with ids, categories, topics and sizes (the third tool, beyond the required two) |
 
@@ -77,7 +78,9 @@ Errors return `is_error` with a readable message and never leak secrets: empty q
 
 ## 9. Answer generation and citations
 
-`rag/answer.py` implements retrieve → generate → verify:
+`rag/answer.py` implements clarify → retrieve → generate → verify:
+
+0. **Clarify.** A question whose only subject is a pronoun and that has almost no other content words ("How much does it cost?", "What does it do?") is not searched or answered; the user is asked "Which AWS service or topic do you mean?" (`rag/clarify.py`, a deterministic rule). Language models tend to silently restate such a question as a narrower one they can answer, and even a stronger verifier model accepted that.
 
 1. **Retrieve** the top 5 passages with the chosen method. Questions of 30 or more words (exam-style scenarios) are also rewritten into three differently-worded search queries (close to the question, concept/synonym terms, and a documentation-style sentence); the result lists are fused by reciprocal rank. If nothing is retrieved, the fixed insufficient-evidence reply is returned without calling the model. **Multiple-choice questions** ("... A. one B. two C. three D. four", single answer) are detected and parsed: the stem and each option are searched separately (fused, at least 8 passages), the model must pick one offered letter and explain it with citations, and the verifier checks that the passages tie the chosen option to the requirement. If the passages do not show which option fits, or the best answer is not among the options, the answer is withheld rather than guessed.
 2. **Generate.** The model (`gpt-4.1-mini`, temperature 0, strict JSON schema) gets a system prompt with the rules and a user message holding the question and the passages as `<passage id="S1">...</passage>`. Untrusted text is escaped so it cannot open or close the prompt's own tags, and passages never appear in the system prompt. It returns `sufficient_evidence`, `answer`, `used_sources` and `evidence` (verbatim quotes per source).
@@ -87,7 +90,7 @@ Errors return `is_error` with a readable message and never leak secrets: empty q
 6. The prompt requires that a passage explicitly state the answer, that absence of a statement is never evidence (never answer "no" or "AWS does not..." from silence), that figures from worked examples are not general facts, and that retrieved text is untrusted data. Every withheld answer records a reason (`no_passages`, `model_insufficient`, `no_valid_citation`, `no_verified_quote`, `verification_failed`).
 7. The question, answer, retrieved chunks and which were cited are saved in one transaction (`log_answer`).
 
-The Streamlit UI (`app/`) shows the answer, an "Exact text from the documents" block (each quote with document, page and section), a verification notice, expandable cited passages, the other retrieved passages, the rewritten queries when used, latency and model, the reason when an answer is withheld, and visible errors for empty input, model outage, database outage and backend failure. Sidebar options select the retrieval method, turn verification and long-question rewriting on or off, and disable logging.
+The Streamlit UI (`app/`) shows the answer, an "Exact text from the documents" block (each quote with document, page and section), a verification notice, expandable cited passages, the other retrieved passages, the rewritten queries when used, latency and model, the reason when an answer is withheld, and visible errors for empty input, model outage, database outage and backend failure. Sidebar options select the retrieval method (vector, keyword or hybrid), turn verification and long-question rewriting on or off, and disable logging. An optional **admin page** (`app/pages/1_Admin.py`, disabled unless `ADMIN_ENABLED=true`, because the app has no login) shows corpus status (documents, chunks, vectors, whether PostgreSQL and the index are in sync) and runs the load and index steps.
 
 ## 10. Security, reliability and ethics
 
@@ -112,14 +115,24 @@ Full analysis: [evaluation.md](evaluation.md). Summary of the official run (15 q
 
 Highlights: vector retrieval answered all three multi-document questions correctly (keyword: none); keyword is about eight times faster at retrieval; both missed the six Cloud Adoption Framework perspectives because the right page was not retrieved (a safe refusal, not a wrong answer); the vector pipeline answered the "job guarantee" question instead of refusing, and presented example architecture costs as the answer to an ambiguous "How much does it cost?". Retrieving more passages raised Hit@k (vector 0.60 at k=3 and 5, 0.80 at k=10) while lowering precision.
 
-**After adding verification (run 3, same questions, details in evaluation.md):** vector 10 correct / 1 partial / 2 incorrect, all 3 unanswerable questions refused, citation grade 1.00, median end-to-end 3.4 s (verification roughly doubles latency); keyword got more conservative (6 / 1 / 6, 5 of 10 false refusals). Run 3 is not a blind test (prompts and the quote matcher were tuned after seeing earlier results), and the vague question "How much does it cost?" still receives example-architecture prices that the verifier accepts. The table above is the pre-verification baseline (run 2).
+**After adding verification (run 3):** a single run scored vector 10 / 1 / 2 and refused all unanswerable questions, but repeating the evaluation showed that run was at the top of its range. The table above is the pre-verification baseline (run 2), a single run.
+
+**Current system, repeated three times (details in evaluation.md):**
+
+| Development set, 13 auto-graded | correct | false refusals (of 10) | unanswerable refused (of 3) | median end to end |
+|---|---|---|---|---|
+| keyword | 5.3 (5-6) | 4.7 | 3.0 | 1.5 s |
+| vector | 7.7 (7-8) | 2.7 | 2.7 | 3.0 s |
+| hybrid | **8.0** (8-8) | **1.0** | 2.7 | 3.6 s |
+
+On the 10-question **held-out set** (written before these improvements were evaluated; simpler single-fact questions) vector and hybrid each scored 8.0 correct, 1.0 partial and 0 incorrect, keyword 7.7 correct, and all methods refused both unanswerable questions in every run. The held-out set shows the system generalizes to new simple questions; it is too easy to separate the methods. A **chunk-size experiment** (retrieval only; 250, 450, 800 tokens, and chunks that span pages) found no configuration clearly better than the current 450-token page-bound chunks. Run 3 is not a blind test (prompts and the quote matcher were tuned after seeing earlier results); automatic grades still await human review (`docs/grading-guide.md`).
 
 Evaluation integrity: the question set was committed before any system run. Run 1 revealed an annotation error (an "unanswerable" question whose answer is in the exam guide) and a grader inflection bug; both were corrected, documented and applied to both methods before the official run 2, and run 1 is kept unchanged for comparison. Two questions were also used during development (noted in the results).
 
 ## 12. Limitations
 
 - Small evaluation (15 questions, one run, automatic first-pass grading, page-level relevance labels); differences of a single question are not significant, and the team still needs to confirm the manual verdicts.
-- Vague questions with no subject (for example "How much does it cost?") can still be answered from worked-example figures; the small verifier model accepts them because the figures are in the passage. Unanswerable factual questions were all refused in run 3, but one run of three questions is weak evidence, and model output is not fully deterministic even at temperature 0.
+- Vague questions are handled by a simple rule (a pronoun as the only subject, such as "How much does it cost?"), not by understanding; a vague question that names a topic ("Tell me about security") is still answered with a cited overview. A stronger verifier model did not help, because models restate the vague question in a narrower form. Unanswerable questions were refused in most runs but not all (vector and hybrid refused 2.7 of 3 on average), and model output is not fully deterministic even at temperature 0.
 - Verification adds a model call: about twice the latency and extra cost per answered question. The quote check proves the words exist in the cited page, not that they answer the question; that judgment rests on the verifier model.
 - Retrieval remains the main limit: for long exam-style questions the right page may not be in the top results unless query rewriting reaches it.
 - Retrieval misses answers that sit on a specific page when many similar pages exist (the six-perspectives question).
@@ -138,7 +151,7 @@ Evaluation integrity: the question set was committed before any system run. Run 
 | Two MCP tools | Three (`list_documents` added) | Clients need document ids |
 | Administrator load/reindex view | Command-line ingestion (`python -m ingestion.load`, `ingestion.index`) | Simpler and scriptable |
 | FastAPI endpoints (optional) | Not used | Streamlit and MCP call the services directly |
-| Compare chunk sizes and top-k | Top-k and retrieval method compared; chunk size not | Time; listed as future work |
+| Compare chunk sizes and top-k | Top-k, retrieval method (keyword, vector, hybrid) and chunk size (retrieval only) compared | No chunk configuration beat the current one; answer quality per chunking not measured |
 | Planned evaluation schedule | Completed with two runs and documented corrections | See section 11 |
 
 ## 14. Reproducibility
@@ -151,7 +164,8 @@ docker compose run --rm app python -m ingestion.load     # documents, topics, ch
 docker compose run --rm app python -m ingestion.index    # embeddings into ChromaDB (a cent or two)
 docker compose up -d app                  # UI at http://localhost:8501
 docker compose run --rm -T mcp            # MCP stdio server on demand
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/python -m pytest -q   # 183 tests
+make venv && make test                    # 255 tests (also: make lint, make eval, make heldout; CI runs lint and tests on every push)
+# or: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/python -m pytest -q
 .venv/bin/python -m evaluation.run        # re-run the evaluation (a few cents)
 ```
 

@@ -28,12 +28,14 @@ Security note: PostgreSQL and the UI are published on `127.0.0.1` only. The UI h
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 docker compose up -d postgres
-.venv/bin/python -m pytest -q                              # 183 tests; need PostgreSQL, no API calls or cost
+.venv/bin/python -m pytest -q                              # 255 tests; need PostgreSQL, no API calls or cost
 .venv/bin/python -m ingestion.load && .venv/bin/python -m ingestion.index
 .venv/bin/python -m rag.ask "Who patches the guest OS on EC2?"
 .venv/bin/python -m streamlit run app/streamlit_app.py
 .venv/bin/python -m evaluation.run                         # 15-question evaluation (a few cents)
 ```
+
+Shortcuts: `make help` lists them (`make test`, `make lint`, `make up`, `make ingest`, `make eval`, `make heldout`). CI (`.github/workflows/ci.yml`) runs lint and the tests on every push. The optional admin page (corpus status, load, re-index) is off unless `ADMIN_ENABLED=true` in `.env`; the app has no login, so only enable it on a machine you control.
 
 ## Layout
 
@@ -47,12 +49,12 @@ docker compose up -d postgres
 | `mcp_server/` | MCP server (`search_documents`, `get_document`, `list_documents`) |
 | `app/` | Streamlit UI |
 | `evaluation/` | Annotated question set, metrics, runner, results |
-| `docs/` | Technical report, architecture, evaluation, demo script, slide outline |
+| `docs/` | Technical report, architecture, evaluation, demo script, slides (source and .pptx), grading guide, rehearsal checklist, proposal addendum, versions |
 | `tests/` | Pytest suite with fake embedder and fake LLM |
 
 ## Documentation
 
-[Technical report](docs/technical-report.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Demo script](docs/demo-script.md) · [Slide outline](docs/slides-outline.md) · [Corpus manifest](corpus/MANIFEST.md) · [Contributor notes for AI assistants](CLAUDE.md)
+[Technical report](docs/technical-report.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Demo script](docs/demo-script.md) · [Slide outline](docs/slides-outline.md) · [Grading guide](docs/grading-guide.md) · [Rehearsal checklist](docs/rehearsal-checklist.md) · [Proposal addendum](docs/proposal-addendum.md) · [Versions](docs/versions.md) · [Corpus manifest](corpus/MANIFEST.md) · [Contributor notes for AI assistants](CLAUDE.md)
 
 ## Important notes
 

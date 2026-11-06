@@ -17,7 +17,7 @@ Use it from Claude Code: the repo ships `.mcp.json` (approve the `trainwise` ser
 
 | Tool | Inputs | Output |
 |---|---|---|
-| `search_documents` | `query` (required, non-empty), `top_k` (1-20, default 5), `method` (`vector` default \| `keyword`) | `results[]` ranked passages: `rank`, `score`, `text`, `document_id`, `document_title`, `chunk_id`, `vector_id`, `page_number`, `section_label`; plus `count`, `elapsed_ms` |
+| `search_documents` | `query` (required, non-empty), `top_k` (1-20, default 5), `method` (`vector` default \| `keyword` \| `hybrid`) | `results[]` ranked passages: `rank`, `score`, `text`, `document_id`, `document_title`, `chunk_id`, `vector_id`, `page_number`, `section_label`; plus `count`, `elapsed_ms` |
 | `get_document` | `document_id` (required), `page` (optional, 1-based PDF page), `section` (optional, case-insensitive substring of the section label), `offset` (default 0) | `document` metadata (title, category, version, topics, `chunk_count`, `last_page`, `content_hash`), `passages[]` in reading order (max 20 per call), `total_matching`, `truncated` |
 | `list_documents` | none | every document with id, title, category, topics, `chunk_count`, `last_page` |
 

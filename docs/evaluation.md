@@ -66,11 +66,47 @@ What it did:
 - **Cost:** a second model call roughly doubles end-to-end latency for vector answers and adds one call's cost per answered question.
 - **Not fixed:** the vague question "How much does it cost?" (Q12, vector) still produces a sample-architecture price breakdown. The verifier accepts it because every figure really is in the cited passage, and our attempts to make the small model judge "answers a narrower question than asked" did not work. Treat vague questions as a known failure.
 
-Honest caveats for run 3: it is not a blind test. The prompt rules and the quote matcher were adjusted after we saw run 2 and early run 3 results (for example the matcher now tolerates PDF glyph noise and marked gaps because genuine quotes were being rejected, which caused a false refusal on Q07). The question set is also reused. A held-out set would be needed to claim these gains generalize. Refusal reasons are recorded per answer (`refusal_reason` in `results.json`), and run 3's summary has a table of them.
+Honest caveats for run 3 (see the correction in the next section: repeated runs show vector's typical score is about 7.7, not 10): it is not a blind test. The prompt rules and the quote matcher were adjusted after we saw run 2 and early run 3 results (for example the matcher now tolerates PDF glyph noise and marked gaps because genuine quotes were being rejected, which caused a false refusal on Q07). The question set is also reused. A held-out set would be needed to claim these gains generalize. Refusal reasons are recorded per answer (`refusal_reason` in `results.json`), and run 3's summary has a table of them.
 
 ### Exam-style question that exposed the problem
 
 The question "A company runs its workloads on premises ... which AWS service will meet this requirement?" first received "AWS TCO Calculator", supported only by a *Related documents* link list on Cost Optimization p.86. With verification that answer is withheld; with query rewriting (long questions are also searched using three rewrites fused by reciprocal rank) retrieval reaches How AWS Pricing Works p.10 and the system answers **Migration Evaluator**, quoting: "...it outputs a business case with a comparison of the current-state against multiple future-state configurations showing the flexibility of AWS." (verifier verdict: supported). Pricing p.9 also states that AWS Pricing Calculator "can help with calculating the total cost of ownership". This question is not in the 15-question set; it is kept as a regression case in the unit tests (with a fake model) and was checked live.
+
+## Runs 4 and held-out: repeated runs, hybrid retrieval, clarification (`run4-*`, `heldout-*`)
+
+**A correction first.** Run 3 reported vector search at 10 correct of 13. When we repeated the evaluation, the same pipeline scored between 7 and 8: language models are not fully deterministic even at temperature 0, and run 3 was the top of the range. Single runs move by one to three questions, so **from here on we report the mean and range over three runs** (`evaluation/results/run4-aggregate.md`, produced by `python -m evaluation.aggregate`). Please treat the run 3 numbers above as one sample, not the expected value.
+
+Changes since run 3, all in the system under test: hybrid retrieval (keyword and vector results fused by reciprocal rank), a clarification step (a question with no subject, such as "How much does it cost?", gets "Which AWS service or topic do you mean?" instead of an answer, with no search and no model call), and batched query embeddings. The answer and verification gates are unchanged.
+
+### Development set (15 questions, 13 auto-graded), three runs each
+
+| method | correct | partial | incorrect | false refusals (of 10 answerable) | unanswerable refused (of 3) | citation grade | median end to end |
+|---|---|---|---|---|---|---|---|
+| keyword | 5.3 (5-6) | 2.0 | 5.7 (5-6) | 4.7 (4-5) | 3.0 | 0.49 | 1.5 s |
+| vector | 7.7 (7-8) | 2.3 (2-3) | 3.0 (2-4) | 2.7 (2-3) | 2.7 (2-3) | 0.96 | 3.0 s |
+| hybrid | **8.0** (8-8) | 2.7 (2-3) | 2.3 (2-3) | **1.0** (1-1) | 2.7 (2-3) | 0.79 | 3.6 s |
+
+Retrieval (deterministic, ten labeled questions): Hit@5 keyword 0.30, vector 0.60, hybrid 0.50; MRR 0.30, 0.47, 0.45.
+
+- **Hybrid had the fewest false refusals and the best mean correctness**, but the margin over vector (0.3 questions) is inside the run-to-run noise, and on the page-level retrieval metric hybrid is slightly *lower* than vector (Hit@5 0.50 vs 0.60) with a lower citation grade. We therefore do not claim hybrid is better, only that it is competitive and more willing to answer.
+- **Keyword remains the weakest** at answering and the fastest. Its perfect refusal score on unanswerable questions is mostly an effect of finding little to answer from.
+- The vague question "How much does it cost?" (Q12) is now handled by the clarification step. A stronger verifier model did not fix it: both `gpt-4.1-mini` and `gpt-4.1` accepted the example prices, because the models restate the vague question as "the cost of the sample setup" in their own reasoning.
+
+### Held-out set (10 new questions, written and committed before these improvements were evaluated), three runs each
+
+Nine were auto-graded (one ambiguous question needs human review). Results: vector 8.0 correct / 1.0 partial / 0 incorrect, hybrid 8.0 / 1.0 / 0, keyword 7.7 / 1.0 / 0.3; false refusals about 0 of 7; both unanswerable questions refused by every method in every run; median end-to-end 2.8 s (keyword), 3.3 s (vector), 3.1 s (hybrid). The held-out questions are simpler single-fact questions than the development set (which was built to include hard cases), so they sit near the ceiling and do not separate the methods. What they do show is that the system is not just tuned to the development questions: it answers new simple questions correctly and refuses the unanswerable ones.
+
+### Chunk size (retrieval only, 17 labeled questions from both sets)
+
+| configuration | chunks | mean tokens | Hit@5 | MRR | Recall@5 (capped) |
+|---|---|---|---|---|---|
+| page-bound 250 | 2,618 | 180 | 0.71 | 0.59 | 0.49 |
+| **page-bound 450 (current)** | 1,579 | 288 | **0.76** | **0.64** | **0.55** |
+| page-bound 800 | 1,386 | 320 | 0.71 | 0.58 | 0.53 |
+| spanning 450 | 1,199 | 423 | 0.71 | 0.63 | 0.56 |
+| spanning 800 | 657 | 769 | 0.71 | 0.58 | 0.53 |
+
+No configuration clearly beat the current one; differences are one or two questions out of 17 and well inside the noise. Spanning chunks touch more pages, which slightly inflates their relevance scores. Details: `evaluation/results/chunk-experiment/summary.md`. This was a retrieval-only comparison: answer quality was not re-measured per chunking.
 
 ## Evaluation defects found and fixed (transparency)
 
@@ -78,13 +114,14 @@ Run 1 (`evaluation/results/run1-initial/`) exposed two problems in the evaluatio
 
 ## Limitations
 
-- Small set, one run, one corpus, one answer model, automatic first-pass grading, page-level relevance labels.
-- Chunk size was not varied (450-token, sentence-aware, never crossing a page). The proposal planned 400-600 tokens; real chunks average about 250 because of the page boundary rule, so a chunk-size experiment is open work.
-- Improvements made after seeing results (prompt rule, plain-text rendering, link stripping) would need a fresh held-out question set to evaluate without overfitting.
+- Small question sets (15 development, 10 held-out), one corpus, one answer model, automatic first-pass grading, page-level relevance labels. Repeated runs show single-run differences of one to three questions are noise.
+- Chunk size was varied only in a retrieval-only experiment, and no configuration was clearly better; answer quality per chunking was not measured.
+- The development set was used to tune prompts and the quote matcher; the held-out set was written before the later improvements were evaluated, but it is easier, so it cannot show gains on hard questions.
+- Human grades are still pending (`docs/grading-guide.md`); the headline tables are automatic grades.
 
 ## Recommended next steps
 
-1. ~~Add a verification pass~~ Done (run 3). Remaining: a stronger verifier model for vague questions like Q12 (keep `OPENAI_MODEL` for answers and add a separate verifier setting), and a question-clarification step for questions with no subject.
-2. Hybrid retrieval (vector + keyword fusion) and/or reranking for the Q02 class of failures.
-3. A chunk-size experiment (for example 250 vs 450 vs 800 tokens, cross-page chunks) as the second planned comparison.
-4. A held-out set of new questions for any further tuning.
+1. A reranker (a cross-encoder or a model that reorders the top 20 candidates), the part of "hybrid retrieval and reranking" not built here, for the right-document-wrong-page failures.
+2. Measure answer quality per chunking, and add more hard held-out questions (multi-document and paraphrase) so the methods can be separated.
+3. A deterministic answer mode (for example sampling several answers and requiring agreement) to reduce run-to-run variation.
+4. Learn which refusals are false refusals and why (log reasons per question across many runs).
