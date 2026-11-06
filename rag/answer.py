@@ -17,6 +17,7 @@ from dataclasses import dataclass, field, replace
 import psycopg
 
 from rag.choices import parse_choices
+from rag.clarify import CLARIFICATION, needs_clarification
 from rag.llm import VERDICTS, GenerationError, Generator  # noqa: F401  (re-exported for callers)
 from rag.prompt import (
     MAX_QUESTION_CHARS,
@@ -43,6 +44,7 @@ _LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 _URL = re.compile(r"<?(?:https?|ftp)://[^\s>)]*>?|www\.[^\s>)]+", re.IGNORECASE)
 _QUOTE_EDGES = " \t\r\n\"'“”‘’…"  # wrapping quote marks / ellipses, not sentence punctuation
 _MAX_CLAIMS, _MAX_NOTE_CHARS = 5, 300
+_MAX_CLARIFICATION_CHARS = 200
 MULTIPLE_CHOICE_MIN_PASSAGES = 8  # a multiple-choice question searches the stem and each option; read more passages
 # AWS papers end every best practice with "Resources / Related documents: • Service A • Service B" link lists.
 # A name there says nothing about what the service does, so such text is never accepted as evidence.
@@ -92,6 +94,7 @@ class Answer:
     search_queries: list[str] = field(default_factory=list)  # rewritten queries searched in addition to the question
     choice: str | None = None  # multiple choice: letter of the option the passages support
     options: dict[str, str] | None = None  # multiple choice: parsed {letter: option text}
+    clarification: str | None = None  # too-vague question: a short question back to the user (plain text)
 
 
 def check_citations(raw: dict, labels: set[str]) -> tuple[str, list[str], list[str]]:
@@ -218,6 +221,7 @@ def answer_question(
     method: str = "vector",
     verify: bool = True,
     rewrite: bool = False,
+    clarify: bool = True,
 ) -> Answer:
     """Raises ValueError for bad input and GenerationError / backend errors for outages. Verification
     errors also raise (fail closed): an answer is never returned without its verification. Query
@@ -232,6 +236,11 @@ def answer_question(
 
     start = time.perf_counter()
     parsed = parse_choices(question)
+    if clarify and not parsed and needs_clarification(question):
+        # no concrete subject: ask what the user means instead of letting a model reinterpret the question
+        return Answer(question, NO_EVIDENCE, False, [], [], method, top_k, generator.model,
+                      total_ms=round((time.perf_counter() - start) * 1000),
+                      refusal_reason="needs_clarification", clarification=CLARIFICATION)
     stem, options = parsed if parsed else (question, None)  # multiple choice: search the stem and every option
     k = max(top_k, MULTIPLE_CHOICE_MIN_PASSAGES) if options else top_k
     search_queries: list[str] = []
@@ -252,11 +261,12 @@ def answer_question(
     hits = found[0] if len(found) == 1 else _fuse(found, k)
     retrieval_ms = round((time.perf_counter() - start) * 1000)  # includes the rewrite call when used
 
-    def result(text, sufficient, citations, reason=None, invalid=(), quotes=(), rejected=0, verification=None, choice=None):
+    def result(text, sufficient, citations, reason=None, invalid=(), quotes=(), rejected=0, verification=None, choice=None,
+               clarification=None):
         return Answer(question, text, sufficient, citations, hits, method, top_k, generator.model,
                       list(invalid), retrieval_ms, round((time.perf_counter() - start) * 1000),
                       quotes=list(quotes), rejected_quotes=rejected, verification=verification, refusal_reason=reason,
-                      search_queries=search_queries, choice=choice, options=options)
+                      search_queries=search_queries, choice=choice, options=options, clarification=clarification)
 
     if not hits:  # nothing to ground an answer on: do not call the model at all
         return result(NO_EVIDENCE, False, [], "no_passages")
@@ -267,6 +277,10 @@ def answer_question(
     text, valid, invalid = check_citations(raw, set(by_label))
 
     if raw.get("sufficient_evidence") is not True or not text:
+        clarify = raw.get("clarification")
+        clarify = sanitize_answer(clarify).strip()[:_MAX_CLARIFICATION_CHARS] if isinstance(clarify, str) else ""
+        if clarify and raw.get("sufficient_evidence") is not True:  # asking back beats guessing on a vague question
+            return result(NO_EVIDENCE, False, [], "needs_clarification", invalid, clarification=clarify)
         return result(NO_EVIDENCE, False, [], "model_insufficient", invalid)
     choice = None
     if options:

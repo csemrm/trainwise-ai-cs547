@@ -21,6 +21,7 @@ ANSWER_SCHEMA = {
                 "used_sources": {"type": "array", "items": {"type": "string"}},
                 "choice": {"type": "string"},  # letter of the chosen option for multiple-choice questions, else ""
                 "explanation": {"type": "string"},  # multiple choice: why the passages support the choice, else ""
+                "clarification": {"type": "string"},  # too-vague question: one short question back to the user, else ""
                 "evidence": {
                     "type": "array",
                     "items": {
@@ -31,7 +32,7 @@ ANSWER_SCHEMA = {
                     },
                 },
             },
-            "required": ["sufficient_evidence", "answer", "used_sources", "choice", "explanation", "evidence"],
+            "required": ["sufficient_evidence", "answer", "used_sources", "choice", "explanation", "clarification", "evidence"],
             "additionalProperties": False,
         },
     },
@@ -89,9 +90,11 @@ class Generator(Protocol):
 
 
 class OpenAIChat:
-    def __init__(self, model: str | None = None, client=None):
+    def __init__(self, model: str | None = None, client=None, verify_model: str | None = None):
         load_env()
         self.model = model or os.getenv("OPENAI_MODEL", DEFAULT_MODEL)
+        # the support check can use a stronger model than answer generation (OPENAI_VERIFY_MODEL)
+        self.verify_model = verify_model or os.getenv("OPENAI_VERIFY_MODEL") or self.model
         if client is None:
             from openai import OpenAI
 
@@ -100,10 +103,10 @@ class OpenAIChat:
             client = OpenAI()
         self.client = client
 
-    def _complete(self, system: str, user: str, schema: dict) -> dict:
+    def _complete(self, system: str, user: str, schema: dict, model: str | None = None) -> dict:
         try:
             response = self.client.chat.completions.create(
-                model=self.model,
+                model=model or self.model,
                 temperature=0,
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
                 response_format=schema,
@@ -125,7 +128,7 @@ class OpenAIChat:
         return self._complete(system, user, ANSWER_SCHEMA)
 
     def verify(self, system: str, user: str) -> dict:
-        return self._complete(system, user, VERIFY_SCHEMA)
+        return self._complete(system, user, VERIFY_SCHEMA, self.verify_model)
 
     def rewrite(self, system: str, user: str) -> dict:
         return self._complete(system, user, REWRITE_SCHEMA)

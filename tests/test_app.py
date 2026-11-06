@@ -144,6 +144,15 @@ def test_multiple_choice_question_shows_the_best_supported_option(make_app):
     assert any(QUOTE_S1 in t.value for t in at.text)
 
 
+def test_vague_question_gets_a_clarifying_question_in_the_ui(make_app):
+    gen = FakeGenerator(GOOD)
+    at = ask(make_app(gen), "How much does it cost?")
+    assert any("could not find enough information" in i.value for i in at.info)
+    assert any("too broad" in c.value for c in at.caption)
+    assert any(t.value == "To help you, I need to know: Which AWS service or topic do you mean?" for t in at.text)
+    assert gen.calls == []  # nothing was searched or generated
+
+
 def test_question_is_logged_by_default(make_app, corpus):
     ask(make_app(FakeGenerator(GOOD)), "shared responsibility model security AWS")
     assert corpus.db.execute("SELECT count(*) FROM questions").fetchone()[0] == 1

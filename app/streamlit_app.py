@@ -28,6 +28,7 @@ REFUSAL_REASONS = {  # fixed strings only (never model output)
     "no_valid_citation": "The model's answer had no valid citation, so it was withheld.",
     "no_verified_quote": "The model could not quote the documents word for word, so its answer was withheld.",
     "verification_failed": "A second check found that the cited passages do not support the answer, so it was withheld.",
+    "needs_clarification": "Your question is too broad to answer reliably.",
 }
 
 st.set_page_config(page_title="TrainWise AI", page_icon=":mortar_board:", layout="wide")
@@ -111,6 +112,8 @@ if submitted:
         st.info(answer.text)  # fixed constant message, not model output
         if answer.refusal_reason in REFUSAL_REASONS:
             st.caption(REFUSAL_REASONS[answer.refusal_reason])
+        if answer.clarification:
+            st.text(f"To help you, I need to know: {answer.clarification}")  # model-written: plain text only
 
     if answer.quotes:
         st.subheader("Exact text from the documents")

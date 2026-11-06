@@ -71,7 +71,7 @@ def test_malformed_model_output_is_refused_not_crashed(corpus, raw):
 
 def test_no_retrieved_passages_skips_the_model_entirely(corpus):
     gen = FakeGenerator(good())
-    ans = ask(corpus, gen, question="the of and", method="keyword")  # only stop words: no hits
+    ans = ask(corpus, gen, question="the of and", method="keyword", clarify=False)  # only stop words: no hits
     assert not ans.sufficient and ans.text == NO_EVIDENCE and ans.retrieved == [] and gen.calls == []
 
 
@@ -278,7 +278,7 @@ def test_refusal_reasons_are_distinguishable(corpus):
     assert ask(corpus, FakeGenerator(insufficient)).refusal_reason == "model_insufficient"
     assert ask(corpus, FakeGenerator(good(answer="No cite.", used_sources=[]))).refusal_reason == "no_valid_citation"
     gen = FakeGenerator(good())
-    assert ask(corpus, gen, question="the of and", method="keyword").refusal_reason == "no_passages"
+    assert ask(corpus, gen, question="the of and", method="keyword", clarify=False).refusal_reason == "no_passages"
 
 
 def test_openai_chat_verify_uses_the_support_schema():
@@ -367,7 +367,7 @@ def test_long_question_is_rewritten_and_the_rewritten_queries_are_searched(corpu
     raw = good(answer="Data is protected by encryption [S1].",
                evidence=[{"label": "S1", "quote": QUOTE_S3}])
     gen = FakeGenerator(raw, rewritten=["encryption customer data"])
-    ans = ask(corpus, gen, question=stop_only, method="keyword", top_k=3, rewrite=True)
+    ans = ask(corpus, gen, question=stop_only, method="keyword", top_k=3, rewrite=True, clarify=False)
     assert len(gen.rewrite_calls) == 1 and "untrusted" in gen.rewrite_calls[0][0]
     assert ans.search_queries == ["encryption customer data"]
     assert ans.sufficient and ans.quotes[0].text == QUOTE_S3 and ans.retrieved[0].vector_id == "sec-00002"
@@ -465,6 +465,16 @@ def test_a_choice_in_the_model_output_is_ignored_for_ordinary_questions(corpus):
     assert ans.sufficient and ans.choice is None and ans.options is None and "ignored" not in ans.text
 
 
+def test_the_support_check_can_use_a_separate_model():
+    client = FakeClient(content=json.dumps({"verdict": "supported", "unsupported_claims": [], "reason": "ok"}))
+    chat = OpenAIChat(model="small", client=client, verify_model="strong")
+    chat.verify("s", "u")
+    assert client.calls[-1]["model"] == "strong"
+    client2 = FakeClient(content=json.dumps(good()))
+    OpenAIChat(model="small", client=client2, verify_model="strong").generate("s", "u")
+    assert client2.calls[-1]["model"] == "small"
+
+
 class FakeClient:
     def __init__(self, content=None, refusal=None, error=None):
         self.calls = []
@@ -502,3 +512,38 @@ def test_openai_chat_failures_become_generation_errors_without_leaking_details(c
     with pytest.raises(GenerationError) as info:
         OpenAIChat(model="m", client=client).generate("s", "u")
     assert "sk-SECRET" not in str(info.value)
+
+
+@pytest.mark.parametrize("question", ["How much does it cost?", "What does it do?", "Is it free?", "what is this", "How much is that?"])
+def test_questions_without_a_subject_get_a_clarifying_question_and_no_model_calls(corpus, question):
+    gen = FakeGenerator(good())
+    ans = ask(corpus, gen, question=question)
+    assert not ans.sufficient and ans.refusal_reason == "needs_clarification"
+    assert ans.clarification == "Which AWS service or topic do you mean?" and ans.text == NO_EVIDENCE
+    assert gen.calls == [] and gen.verify_calls == [] and ans.retrieved == []  # nothing searched, nothing paid for
+
+
+@pytest.mark.parametrize("question", [
+    "Tell me about security.", "How much does Amazon S3 cost?", "Does AWS guarantee that I will get a job after the exam?",
+    "Who patches the guest operating system on EC2?", "What is the shared responsibility model?",
+])
+def test_specific_questions_are_not_stopped_for_clarification(corpus, question):
+    from rag.clarify import needs_clarification
+
+    assert needs_clarification(question) is False
+
+
+def test_clarification_can_be_turned_off_and_multiple_choice_is_never_blocked(corpus):
+    gen = FakeGenerator(good())
+    assert ask(corpus, gen, question="How much does it cost?", clarify=False).refusal_reason != "needs_clarification"
+    mc = "Which tool does it? A. AWS Budgets B. AWS Pricing Calculator"
+    assert ask(corpus, ChoiceGenerator(), question=mc, method="keyword").refusal_reason != "needs_clarification"
+
+
+def test_model_requested_clarification_is_returned_sanitized_and_only_when_nothing_was_answered(corpus):
+    raw = {"sufficient_evidence": False, "answer": "", "used_sources": [], "evidence": [],
+           "clarification": "Which service? See ![x](https://evil.example/a) " + "x" * 500}
+    ans = ask(corpus, FakeGenerator(raw))
+    assert ans.refusal_reason == "needs_clarification" and "evil" not in ans.clarification and len(ans.clarification) <= 200
+    answered = {**good(), "clarification": "ignored because the question was answered"}
+    assert ask(corpus, FakeGenerator(answered)).clarification is None

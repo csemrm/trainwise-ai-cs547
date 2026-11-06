@@ -16,13 +16,14 @@ def main() -> int:
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--no-log", action="store_true", help="do not store the question in PostgreSQL")
     parser.add_argument("--no-verify", action="store_true", help="skip the second support check (faster, weaker)")
+    parser.add_argument("--verify-model", help="model for the support check (default OPENAI_VERIFY_MODEL or OPENAI_MODEL)")
     parser.add_argument("--no-rewrite", action="store_true", help="never rewrite long questions into a search query")
     args = parser.parse_args()
 
     embedder = OpenAIEmbedder()
     try:
         with connect() as conn:
-            ans = answer_question(conn, get_collection(embedder.model), embedder, OpenAIChat(),
+            ans = answer_question(conn, get_collection(embedder.model), embedder, OpenAIChat(verify_model=args.verify_model),
                                   args.question, args.top_k, args.method, verify=not args.no_verify,
                                   rewrite=not args.no_rewrite)
             if not args.no_log:
@@ -44,6 +45,8 @@ def main() -> int:
             print(f'  [{q.label}] "{q.text}" ({q.hit.document_title}, p.{q.hit.page_number})')
     if ans.verification:
         print(f"\nverification: {ans.verification['verdict']}" + (f" ({ans.verification['reason']})" if ans.verification["reason"] else ""))
+    if ans.clarification:
+        print(f"\nclarification needed: {ans.clarification}")
     if ans.refusal_reason:
         print(f"\nwithheld: {ans.refusal_reason}" + (f" ({ans.verification['reason']})" if ans.verification and ans.verification["reason"] else ""))
     print(f"\nsufficient={ans.sufficient} invalid_citations={ans.invalid_citations} retrieval={ans.retrieval_ms}ms "
