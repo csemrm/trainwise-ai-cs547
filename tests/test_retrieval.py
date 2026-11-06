@@ -8,7 +8,6 @@ from retrieval.search import keyword_search, vector_search
 from retrieval.vector_store import collection_name, get_collection
 from tests.fakes import FakeEmbedder
 
-
 TEXTS = [
     "The shared responsibility model divides security duties between AWS and the customer.",
     "Amazon S3 offers durable object storage with several storage classes.",

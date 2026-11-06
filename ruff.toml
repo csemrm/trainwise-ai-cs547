@@ -1,0 +1,13 @@
+line-length = 130
+target-version = "py312"
+extend-exclude = ["docs/slides-deck", "chroma_data", ".venv"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = [
+  "E501",  # line length: long SQL strings and prompts are intentional
+  "B008",
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["B011", "E731"]

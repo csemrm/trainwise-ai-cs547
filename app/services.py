@@ -1,7 +1,8 @@
 """Dependency wiring for the Streamlit app (built once per process; tests patch `build_services`)."""
+from collections.abc import Callable
 from contextlib import AbstractContextManager
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any
 
 import psycopg
 import streamlit as st

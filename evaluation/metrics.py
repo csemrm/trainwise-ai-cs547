@@ -3,7 +3,6 @@
 Relevance is page-level: a retrieved chunk is relevant if its (document file stem, PDF page) is listed under
 the question's `relevant` annotation. Annotations were written from the document text before any run.
 """
-import re
 
 
 def _stem(word: str) -> str:

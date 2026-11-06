@@ -4,8 +4,15 @@ from pathlib import Path
 import psycopg
 import pytest
 
-from evaluation.metrics import (element_coverage, grade_citations, grade_correctness, normalize, relevance_grade,
-                                relevant_pages, retrieval_metrics)
+from evaluation.metrics import (
+    element_coverage,
+    grade_citations,
+    grade_correctness,
+    normalize,
+    relevance_grade,
+    relevant_pages,
+    retrieval_metrics,
+)
 from evaluation.report import summarize
 from evaluation.run import evaluate, top_k_sweep, write_outputs
 from ingestion.config import connect

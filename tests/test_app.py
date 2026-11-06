@@ -42,7 +42,7 @@ def test_answer_with_citations_and_sources(make_app):
     assert not at.exception
     assert any("shared between AWS" in t.value for t in at.text)
     labels = [e.label for e in at.expander]
-    assert any(l.startswith("[S1] Security Doc") and "page 1" in l for l in labels)
+    assert any(lab.startswith("[S1] Security Doc") and "page 1" in lab for lab in labels)
     assert [m.label for m in at.metric] == ["Retrieval", "End to end", "Model"]
 
 

@@ -81,7 +81,7 @@ def vector_search(
     }
     return [
         Hit(*rows[i][:7], "vector", rank, 1.0 - dist)
-        for rank, (i, dist) in enumerate(zip(ids, distances), start=1)
+        for rank, (i, dist) in enumerate(zip(ids, distances, strict=True), start=1)
         if i in rows  # skip vectors whose chunk was deleted from PostgreSQL but not yet from Chroma
     ]
 

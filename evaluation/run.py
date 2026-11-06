@@ -11,8 +11,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from evaluation.metrics import (grade_citations, grade_correctness, relevance_grade, relevant_pages,
-                                retrieval_metrics)
+from evaluation.metrics import grade_citations, grade_correctness, relevance_grade, relevant_pages, retrieval_metrics
 from evaluation.report import METHODS, summarize
 from ingestion.config import connect
 from rag.answer import answer_question, log_answer
@@ -33,7 +32,9 @@ def stems_by_title() -> dict[str, str]:
 def evaluate(conn, collection, embedder, generator, qs: dict, top_k: int, log_to_db: bool,
              title_stem: dict[str, str] | None = None) -> list[dict]:
     files, title_stem = qs["files"], title_stem or stems_by_title()
-    page_of = lambda hit: (title_stem[hit.document_title], hit.page_number)
+    def page_of(hit):
+        return (title_stem[hit.document_title], hit.page_number)
+
     results = []
     for q in qs["questions"]:
         relevant = relevant_pages(q, files)

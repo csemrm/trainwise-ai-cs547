@@ -8,7 +8,7 @@ import pytest
 from rag.answer import answer_question, check_citations, log_answer
 from rag.llm import GenerationError, OpenAIChat
 from rag.prompt import NO_EVIDENCE, SYSTEM_PROMPT, build_user_prompt
-from retrieval.search import Hit, keyword_search
+from retrieval.search import Hit
 from tests.fakes import QUOTE_S1, FakeGenerator
 
 QUESTION = "shared responsibility model security AWS"

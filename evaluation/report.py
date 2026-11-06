@@ -21,13 +21,16 @@ def table(headers, rows):
 
 
 def summarize(results: list[dict], sweep: dict, meta: dict) -> str:
-    out = [f"# Evaluation results\n",
+    out = ["# Evaluation results\n",
            f"Run: {meta['timestamp']} · answer model `{meta['model']}` · embeddings `{meta['embedding_model']}` · "
            f"top-k {meta['top_k']} · {meta['n_questions']} questions × 2 methods. Single run, temperature 0.\n"]
-    by = lambda m: [r for r in results if r["method"] == m]
+    def by(m):
+        return [r for r in results if r["method"] == m]
 
     # 1. retrieval quality
-    labeled = lambda rs: [r["retrieval"] for r in rs if r["retrieval"]]
+    def labeled(rs):
+        return [r["retrieval"] for r in rs if r["retrieval"]]
+
     rows = []
     for m in METHODS:
         ret = labeled(by(m))

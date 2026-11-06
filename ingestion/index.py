@@ -33,7 +33,7 @@ def index_chunks(conn: psycopg.Connection, collection, embedder: Embedder) -> In
     ).fetchall()
     wanted = {r[0]: r for r in rows}
     existing = collection.get(include=["metadatas"])
-    indexed = {i: (m or {}).get("text_sha") for i, m in zip(existing["ids"], existing["metadatas"])}
+    indexed = {i: (m or {}).get("text_sha") for i, m in zip(existing["ids"], existing["metadatas"], strict=True)}
 
     stale = [i for i in indexed if i not in wanted]
     for i in range(0, len(stale), 500):

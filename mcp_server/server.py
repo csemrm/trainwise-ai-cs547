@@ -6,9 +6,10 @@ Transport: stdio (run `python -m mcp_server`). Never print to stdout here: it is
 import functools
 import logging
 import time
+from collections.abc import Callable
 from contextlib import AbstractContextManager
 from dataclasses import asdict
-from typing import Any, Callable, Literal
+from typing import Any, Literal
 
 import psycopg
 from mcp.server.mcpserver import MCPServer

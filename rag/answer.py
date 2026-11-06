@@ -17,10 +17,22 @@ from dataclasses import dataclass, field, replace
 import psycopg
 
 from rag.choices import parse_choices
-from rag.llm import VERDICTS, Generator, GenerationError  # noqa: F401  (re-exported for callers)
-from rag.prompt import (MAX_QUESTION_CHARS, MAX_QUOTE_CHARS, MAX_REWRITE_QUERIES, MIN_QUOTE_CHARS,
-                        MULTIPLE_CHOICE_RULES, NO_EVIDENCE, REWRITE_MIN_WORDS, REWRITE_SYSTEM_PROMPT, SYSTEM_PROMPT, VERIFY_SYSTEM_PROMPT, build_user_prompt,
-                        build_verify_prompt, label)
+from rag.llm import VERDICTS, GenerationError, Generator  # noqa: F401  (re-exported for callers)
+from rag.prompt import (
+    MAX_QUESTION_CHARS,
+    MAX_QUOTE_CHARS,
+    MAX_REWRITE_QUERIES,
+    MIN_QUOTE_CHARS,
+    MULTIPLE_CHOICE_RULES,
+    NO_EVIDENCE,
+    REWRITE_MIN_WORDS,
+    REWRITE_SYSTEM_PROMPT,
+    SYSTEM_PROMPT,
+    VERIFY_SYSTEM_PROMPT,
+    build_user_prompt,
+    build_verify_prompt,
+    label,
+)
 from retrieval.embed import Embedder
 from retrieval.search import Hit, keyword_search, vector_search
 
