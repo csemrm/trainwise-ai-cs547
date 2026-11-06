@@ -1,0 +1,21 @@
+qid,type,method,sufficient,correctness,citation_grade,relevance_grade,precision,hit,mrr,recall,retrieval_ms,total_ms,note
+H01,direct,keyword,True,correct,2,2,0.2,1.0,1.0,1.0,17,3978,all key elements present
+H01,direct,vector,True,correct,1,2,0.2,1.0,1.0,1.0,879,3487,all key elements present
+H02,direct,keyword,True,correct,2,2,0.2,1.0,1.0,1.0,20,2609,all key elements present
+H02,direct,vector,True,correct,2,1,0.2,1.0,0.25,1.0,605,3038,all key elements present
+H03,direct,keyword,True,correct,2,2,0.2,1.0,1.0,1.0,34,2561,all key elements present
+H03,direct,vector,True,correct,2,2,0.4,1.0,1.0,1.0,373,2783,all key elements present
+H04,direct,keyword,True,correct,2,2,0.2,1.0,1.0,1.0,21,4516,all key elements present
+H04,direct,vector,True,correct,1,2,0.2,1.0,1.0,1.0,362,4263,all key elements present
+H05,multi_document,keyword,True,correct,1,2,0.2,1.0,1.0,0.2,40,4267,all key elements present
+H05,multi_document,vector,True,correct,1,2,0.4,1.0,1.0,0.4,344,4070,all key elements present
+H06,multi_document,keyword,True,partially_correct,1,1,0.2,1.0,0.3333333333333333,0.3333333333333333,24,3591,missing: identity
+H06,multi_document,vector,True,partially_correct,1,2,0.2,1.0,1.0,0.3333333333333333,300,5008,missing: security and compliance
+H07,paraphrase,keyword,True,correct,0,0,0.0,0.0,0.0,0.0,21,4232,all key elements present
+H07,paraphrase,vector,True,correct,1,2,0.2,1.0,1.0,0.3333333333333333,463,4879,all key elements present
+H08,ambiguous,keyword,True,,,,,,,,5,5030,manual review required
+H08,ambiguous,vector,True,,,,,,,,397,5774,manual review required
+H09,unanswerable,keyword,False,correct,,,,,,,11,1015,refused as unsupported
+H09,unanswerable,vector,False,correct,,,,,,,279,1110,refused as unsupported
+H10,unanswerable,keyword,False,correct,,,,,,,46,1035,refused as unsupported
+H10,unanswerable,vector,False,correct,,,,,,,179,1180,refused as unsupported

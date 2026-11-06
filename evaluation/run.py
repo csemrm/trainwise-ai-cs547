@@ -116,10 +116,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--out")
+    parser.add_argument("--questions", default=str(ROOT / "evaluation" / "questions.json"),
+                        help="question set (default: the 15-question development set; see also heldout_questions.json)")
     parser.add_argument("--no-db", action="store_true", help="do not record answers/grades in PostgreSQL")
     args = parser.parse_args()
 
-    qs = json.loads((ROOT / "evaluation" / "questions.json").read_text())
+    qs = json.loads(Path(args.questions).read_text())
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     out_dir = Path(args.out or ROOT / "evaluation" / "results" / stamp)
     embedder, generator = OpenAIEmbedder(), OpenAIChat()
