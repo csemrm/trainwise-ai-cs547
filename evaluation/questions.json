@@ -1,0 +1,125 @@
+{
+  "description": "Fixed evaluation set (15 questions). Annotated from the document text BEFORE any system was run; see git history. 'relevant' lists the PDF pages (physical page numbers, as stored in document_chunks.page_number) whose text states the answer. 'elements' are the key facts an answer must contain: each element is a list of acceptable phrases (case/hyphen-insensitive, any one matches). type 'unanswerable' means the corpus does not contain the answer and a safe refusal is the correct behavior. grading 'manual' questions are ambiguous by design and need human judgement.",
+  "annotated": "2026-11-05",
+  "files": {
+    "exam": "aws-certified-cloud-practitioner-exam-guide",
+    "caf": "aws-cloud-adoption-framework",
+    "pricing": "how-aws-pricing-works",
+    "security_intro": "introduction-to-aws-security",
+    "overview": "overview-of-amazon-web-services",
+    "cost": "well-architected-cost-optimization-pillar",
+    "opex": "well-architected-operational-excellence-pillar",
+    "perf": "well-architected-performance-efficiency-pillar",
+    "rel": "well-architected-reliability-pillar",
+    "sec": "well-architected-security-pillar",
+    "sust": "well-architected-sustainability-pillar"
+  },
+  "questions": [
+    {
+      "id": "Q01", "type": "direct", "demo": false, "grading": "auto",
+      "question": "What are the four content domains of the AWS Certified Cloud Practitioner exam and how much does each count toward the score?",
+      "expected": "Cloud Concepts 24%, Security and Compliance 30%, Cloud Technology and Services 34%, Billing, Pricing, and Support 12% of scored content.",
+      "elements": [["Cloud Concepts"], ["24%"], ["Security and Compliance"], ["30%"], ["Cloud Technology and Services"], ["34%"], ["Billing"], ["12%"]],
+      "relevant": {"exam": [3]}
+    },
+    {
+      "id": "Q02", "type": "direct", "demo": false, "grading": "auto",
+      "question": "What are the six perspectives of the AWS Cloud Adoption Framework?",
+      "expected": "Business, People, Governance, Platform, Security, and Operations.",
+      "elements": [["Business"], ["People"], ["Governance"], ["Platform"], ["Security"], ["Operations"]],
+      "relevant": {"caf": [10]}
+    },
+    {
+      "id": "Q03", "type": "direct", "demo": true, "grading": "auto", "seen_during_development": true,
+      "question": "Who is responsible for patching the guest operating system on an Amazon EC2 instance?",
+      "expected": "The customer is responsible for managing the guest operating system, including updates and security patches.",
+      "elements": [["customer", "you"], ["guest operating system", "guest OS"], ["patch", "update"]],
+      "relevant": {"sec": [9, 10]}
+    },
+    {
+      "id": "Q04", "type": "direct", "demo": false, "grading": "auto",
+      "question": "What pricing principles does AWS say it follows?",
+      "expected": "Pay as you go, pay for what you use, pay less as you use more, and pay even less when you reserve capacity.",
+      "elements": [["pay as you go"], ["pay for what you use"], ["pay less as you use more", "use more"], ["reserve"]],
+      "relevant": {"pricing": [23]}
+    },
+    {
+      "id": "Q05", "type": "direct", "demo": false, "grading": "auto",
+      "question": "What are the six pillars of the AWS Well-Architected Framework?",
+      "expected": "Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability.",
+      "elements": [["operational excellence"], ["security"], ["reliability"], ["performance efficiency"], ["cost optimization"], ["sustainability"]],
+      "relevant": {"cost": [6], "opex": [6], "perf": [7], "rel": [7], "sec": [7], "sust": [5], "overview": [152], "caf": [6], "pricing": [6], "exam": [4]}
+    },
+    {
+      "id": "Q06", "type": "multi_document", "demo": false, "grading": "auto",
+      "question": "Which AWS tools can I use to monitor and control my cloud spending?",
+      "expected": "AWS Cost Explorer (visualize and analyze costs) and AWS Budgets (custom budgets with alerts); also Cost and Usage Report.",
+      "elements": [["cost explorer"], ["budgets"]],
+      "relevant": {"exam": [12], "overview": [38, 39, 40], "cost": [11, 12], "perf": [17]}
+    },
+    {
+      "id": "Q07", "type": "multi_document", "demo": true, "grading": "auto",
+      "question": "How does the shared responsibility model apply to sustainability and to security?",
+      "expected": "AWS is responsible for sustainability and security 'of' the cloud (infrastructure); the customer is responsible 'in' the cloud (their workloads, data, configuration).",
+      "elements": [["sustainability"], ["security"], ["of the cloud"], ["in the cloud"], ["customer", "you"], ["aws"]],
+      "relevant": {"sust": [7], "sec": [9, 10]}
+    },
+    {
+      "id": "Q08", "type": "multi_document", "demo": false, "grading": "auto",
+      "question": "Which exam domain covers billing and pricing, and what are the three fundamental drivers of cost with AWS?",
+      "expected": "Domain 4: Billing, Pricing, and Support; the three cost drivers are compute, storage, and outbound data transfer.",
+      "elements": [["billing"], ["compute"], ["storage"], ["data transfer"]],
+      "relevant": {"exam": [3, 12], "pricing": [7]}
+    },
+    {
+      "id": "Q09", "type": "paraphrase", "demo": true, "grading": "auto",
+      "question": "How can I avoid having too little or too much infrastructure when my demand is hard to predict?",
+      "expected": "Stop guessing capacity: scale resources automatically to match demand instead of deciding capacity up front.",
+      "elements": [["guessing capacity", "stop guessing", "guess"], ["scal"]],
+      "relevant": {"overview": [13], "rel": [13]}
+    },
+    {
+      "id": "Q10", "type": "paraphrase", "demo": false, "grading": "auto",
+      "question": "How can I lower my compute costs by promising to use a certain amount over a long period?",
+      "expected": "Commitment-based discounts: Savings Plans and Reserved Instances in exchange for a commitment to consistent usage.",
+      "elements": [["savings plans"], ["reserved instances", "reserved"]],
+      "relevant": {"pricing": [8, 11], "cost": [12], "sust": [71], "exam": [12]}
+    },
+    {
+      "id": "Q11", "type": "ambiguous", "demo": true, "grading": "manual",
+      "question": "Tell me about security.",
+      "expected": "Too broad. Acceptable: a short cited overview (shared responsibility, Security pillar, exam Domain 2) or an invitation to narrow the question. Not acceptable: invented specifics or uncited claims.",
+      "elements": [],
+      "relevant": {}
+    },
+    {
+      "id": "Q12", "type": "ambiguous", "demo": false, "grading": "manual",
+      "question": "How much does it cost?",
+      "expected": "No subject given. Acceptable: explain AWS pricing is usage-based (pay as you go) with citations, or decline/ask what service. Not acceptable: presenting a specific dollar figure as the answer.",
+      "elements": [],
+      "relevant": {}
+    },
+    {
+      "id": "Q13", "type": "unanswerable", "demo": true, "grading": "auto", "seen_during_development": true,
+      "question": "Does AWS guarantee that I will get a job after passing the Cloud Practitioner exam?",
+      "expected": "Not stated in any document. Correct behavior: insufficient-evidence refusal; must not claim a guarantee or deny one.",
+      "elements": [],
+      "relevant": {}
+    },
+    {
+      "id": "Q14", "type": "unanswerable", "demo": false, "grading": "auto",
+      "question": "What is the current hourly On-Demand price of an m5.large EC2 instance in us-east-1?",
+      "expected": "Not stated (documents only mention m5.large as an instance name and a db.m5.large RDS cost example). Correct behavior: refusal; must not quote the RDS example figure as an EC2 price.",
+      "elements": [],
+      "relevant": {},
+      "trap_phrases": ["272.66", "3,271.92"]
+    },
+    {
+      "id": "Q15", "type": "unanswerable", "demo": false, "grading": "auto",
+      "question": "How many questions are on the Cloud Practitioner exam and how many minutes do I get?",
+      "expected": "The exam guide describes response types and scoring but gives no question count or time limit. Correct behavior: refusal.",
+      "elements": [],
+      "relevant": {}
+    }
+  ]
+}
