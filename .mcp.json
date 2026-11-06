@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "trainwise": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "mcp_server"]
+    }
+  }
+}

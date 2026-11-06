@@ -3,4 +3,5 @@ tiktoken>=0.7
 psycopg[binary]>=3.2
 openai>=1.50
 chromadb>=0.5
+mcp>=2.0
 pytest>=8
