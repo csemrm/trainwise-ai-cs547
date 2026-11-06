@@ -72,8 +72,17 @@ def test_exact_quotes_and_verification_are_shown(make_app):
     at = ask(make_app(FakeGenerator(GOOD)), "shared responsibility model security AWS")
     assert any(s.value == "Exact text from the documents" for s in at.subheader)
     assert any(QUOTE_S1 in t.value for t in at.text)
-    assert any("Security Doc" in c.value and "page 1" in c.value for c in at.caption)
+    assert any("Security Doc" in t.value and "page 1" in t.value for t in at.text)
     assert any("cited passages support this answer" in c.value for c in at.caption)
+
+
+def test_pdf_derived_section_labels_never_reach_markdown_widgets(make_app, corpus):
+    """Section labels come from document text; a markdown image in one must not be rendered anywhere."""
+    corpus.db.execute("UPDATE document_chunks SET section_label = '![x](https://evil.example/leak) **bold**'")
+    at = ask(make_app(FakeGenerator(GOOD)), "shared responsibility model security AWS")
+    rendered = [m.value for m in at.markdown] + [c.value for c in at.caption] + [e.label for e in at.expander]
+    assert not any("evil.example" in value for value in rendered)
+    assert any("evil.example" in t.value for t in at.text)  # still visible, as inert plain text
 
 
 def test_partial_support_warns_and_lists_unsupported_claims_as_plain_text(make_app):

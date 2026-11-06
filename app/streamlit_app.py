@@ -115,9 +115,11 @@ if submitted:
         st.caption("Word-for-word excerpts, each checked to appear on the cited page.")
         for q in answer.quotes:
             h = q.hit
-            st.text(f"“{q.text}”")  # plain text: document content is untrusted
-            st.caption(f"[{q.label}] {h.document_title} · page {h.page_number}"
-                       + (f" · {h.section_label}" if h.section_label else ""))
+            # st.text only: quote and section label come from document text (untrusted), and st.caption /
+            # st.markdown would render markdown image or link syntax inside them
+            st.text(f"“{q.text}”")
+            st.text(f"    [{q.label}] {h.document_title} · page {h.page_number}"
+                    + (f" · {h.section_label}" if h.section_label else ""))
 
     if answer.search_queries:
         with st.expander("Also searched for (rewritten from your long question)"):
@@ -133,9 +135,11 @@ if submitted:
         st.subheader("Sources cited")
         for c in answer.citations:
             h = c.hit
-            where = f"page {h.page_number}" + (f" · {h.section_label}" if h.section_label else "")
-            with st.expander(f"[{c.label}] {h.document_title} — {where}"):
+            # expander labels render markdown: only catalog-controlled fields here, never the PDF-derived section label
+            with st.expander(f"[{c.label}] {h.document_title} — page {h.page_number}"):
                 st.caption(f"{answer.method} score {h.score:.3f} · chunk {h.chunk_id} · {h.vector_id}")
+                if h.section_label:
+                    st.text(f"Section: {h.section_label}")
                 st.text(h.text)  # plain text: document content is untrusted
     if answer.invalid_citations:
         st.warning("The model referenced sources that were not retrieved; those references were removed: "
@@ -146,7 +150,7 @@ if submitted:
     if others:
         with st.expander(f"Other retrieved passages not cited ({len(others)})"):
             for h in others:
-                st.markdown(f"**{h.document_title}**, page {h.page_number} · score {h.score:.3f}")
+                st.text(f"{h.document_title}, page {h.page_number} · score {h.score:.3f}")
                 st.text(h.text)
 
 st.divider()

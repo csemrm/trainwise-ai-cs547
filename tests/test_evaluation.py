@@ -141,8 +141,18 @@ def test_evaluate_end_to_end_with_fakes_and_db_recording(corpus):
         {"id": "T2", "type": "unanswerable", "grading": "auto", "question": "guaranteed employment payroll",
          "expected": "refuse", "elements": [], "relevant": {}},
     ]}
-    gen = FakeGenerator({"sufficient_evidence": True, "answer": "Security is shared with the customer [S1].",
-                         "used_sources": ["S1"], "evidence": EVIDENCE})
+    class PerQuestionGenerator(FakeGenerator):
+        """Quotes real text for the answerable question and invents a quote for the unanswerable one, so the
+        outcome does not depend on how the toy embedder happens to rank passages."""
+
+        def generate(self, system, user):
+            fabricated = "payroll" in user
+            self.response = {"sufficient_evidence": True, "answer": "Security is shared with the customer [S1].",
+                             "used_sources": ["S1"], "evidence": [{"label": "S1", "quote": (
+                                 "AWS guarantees every certified person a job and payroll." if fabricated else QUOTE_S1)}]}
+            return super().generate(system, user)
+
+    gen = PerQuestionGenerator()
     title_stem = {"Security Doc": "sec", "Pricing Doc": "price"}
     results = evaluate(corpus.db, corpus.collection, corpus.embedder, gen, qs, 3, True, title_stem)
     assert [(r["qid"], r["method"]) for r in results] == [("T1", "keyword"), ("T1", "vector"), ("T2", "keyword"), ("T2", "vector")]
