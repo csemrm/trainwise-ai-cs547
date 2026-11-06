@@ -1,5 +1,7 @@
 # Slide outline
 
+**The deck is built.** Slide source (one HTML file per slide, with speaker notes and suggested presenters) is in `docs/slides-deck/project/`; it was published as a private Artifact (https://claude.ai/artifact/1yQYLVZEDWJSgxWTfNm6je), from which it can be presented and downloaded as .pptx or PDF. This outline remains the plan it was built from.
+
 Maps the course's required slide contents to concrete slides, with the source file for each figure or number. Aim for 12-14 slides; keep text short and cite sources on the slide (AWS documents by title; tools by name).
 
 | # | Required content | Slide | Content and source |

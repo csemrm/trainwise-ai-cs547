@@ -1,0 +1,18 @@
+{
+  "v": 4,
+  "createdOnFiles": {"v": 1, "at": "2026-11-06T04:40:00Z"},
+  "lists": "css",
+  "title": "TrainWise AI Final Presentation",
+  "order": ["cover", "problem", "corpus", "architecture", "datamodel", "pipeline", "retrieval", "answers", "mcp", "demo", "evaldesign", "evalresults", "challenges", "nextsteps", "conclusion", "references"],
+  "sections": {
+    "s1": {"description": "The problem, the goal and the corpus.", "start": "cover"},
+    "s2": {"description": "Architecture, data model and how answers are built.", "start": "architecture"},
+    "s3": {"description": "Live demo and evaluation results.", "start": "demo"},
+    "s4": {"description": "What went wrong, what is next, and the takeaways.", "start": "challenges"}
+  },
+  "faces": {
+    "space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"},
+    "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"}
+  },
+  "designSystems": []
+}

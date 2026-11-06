@@ -1,0 +1,31 @@
+<section id="pipeline" data-transition="fade" style="background:#F6F4EF;color:#1B2430;font-family:'Inter', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#0B6B5D">Document pipeline</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#16212E">Four steps, each safe to re-run</h2>
+</div>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFDF9;border:1px solid #DDD8CD;border-radius:16px;padding:32px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.0;color:#0B6B5D">1</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:36px;font-weight:600;line-height:1.2;color:#16212E">Extract and clean</h3>
+<p style="font-size:28px;line-height:1.4;color:#3B4654">Strip repeated headers and page numbers, fix ligatures, keep the footer title as the section label.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFDF9;border:1px solid #DDD8CD;border-radius:16px;padding:32px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.0;color:#0B6B5D">2</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:36px;font-weight:600;line-height:1.2;color:#16212E">Chunk</h3>
+<p style="font-size:28px;line-height:1.4;color:#3B4654">Sentence-aware chunks up to 450 tokens. A chunk never crosses a page, so each citation has one page.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFDF9;border:1px solid #DDD8CD;border-radius:16px;padding:32px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.0;color:#0B6B5D">3</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:36px;font-weight:600;line-height:1.2;color:#16212E">Load</h3>
+<p style="font-size:28px;line-height:1.4;color:#3B4654">One transaction per document. Unchanged hash: skipped. Changed: replaced atomically.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFDF9;border:1px solid #DDD8CD;border-radius:16px;padding:32px">
+<p style="font-family:'Space Grotesk', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.0;color:#0B6B5D">4</p>
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:36px;font-weight:600;line-height:1.2;color:#16212E">Index</h3>
+<p style="font-size:28px;line-height:1.4;color:#3B4654">Embed only new or changed chunks (OpenAI text-embedding-3-small) and delete vectors of removed chunks.</p>
+</div>
+</div>
+<p style="font-size:32px;line-height:1.4;color:#16212E"><b>Re-running is safe:</b> no duplicate chunks, no duplicate vectors, and a failed document leaves nothing behind.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5D6773">TrainWise AI · CS 547 · Group 2 · 6 of 16</p>
+<aside>[Presenter: Md Mostafizur Rahman] Explain each step briefly. Cleaning matters more than it sounds: the PDFs repeat headers and footers on every page, and they contain ligature characters that would break keyword search, so we normalize them. Chunks never cross a page boundary because we want every citation to name exactly one page. Loading is one database transaction per document, and a document whose hash has not changed is skipped. Indexing compares a hash of each chunk text so we only pay to embed what changed. We tested this: failed loads roll back completely, and re-running adds nothing.</aside>
+</section>

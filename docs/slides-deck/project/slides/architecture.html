@@ -1,0 +1,32 @@
+<section id="architecture" data-transition="fade" style="background:#F6F4EF;color:#1B2430;font-family:'Inter', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#0B6B5D">Architecture</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#16212E">One retrieval service behind every client</h2>
+</div>
+<div style="display:flex;align-items:center;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFDF9;border:1px solid #DDD8CD;border-radius:16px;padding:32px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:36px;font-weight:600;line-height:1.2;color:#16212E">11 AWS PDFs</h3>
+<p style="font-size:28px;line-height:1.4;color:#3B4654">extract, clean, chunk, embed</p>
+</div>
+<x-shape kind="arrow-right" style="width:48px;height:36px;background:#0B6B5D"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFDF9;border:1px solid #DDD8CD;border-radius:16px;padding:32px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:36px;font-weight:600;line-height:1.2;color:#16212E">Two stores</h3>
+<p style="font-size:28px;line-height:1.4;color:#3B4654">PostgreSQL: metadata, logs. ChromaDB: vectors.</p>
+</div>
+<x-shape kind="arrow-right" style="width:48px;height:36px;background:#0B6B5D"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFDF9;border:1px solid #DDD8CD;border-radius:16px;padding:32px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:36px;font-weight:600;line-height:1.2;color:#16212E">Retrieval</h3>
+<p style="font-size:28px;line-height:1.4;color:#3B4654">keyword search, vector search, document lookup</p>
+</div>
+<x-shape kind="arrow-right" style="width:48px;height:36px;background:#0B6B5D"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFDF9;border:1px solid #DDD8CD;border-radius:16px;padding:32px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:36px;font-weight:600;line-height:1.2;color:#16212E">Clients</h3>
+<p style="font-size:28px;line-height:1.4;color:#3B4654">Streamlit UI, MCP server, evaluation runner</p>
+</div>
+</div>
+<div style="background:#16212E;border-radius:16px;padding:36px 40px">
+<p style="font-size:32px;line-height:1.4;color:#F6F4EF">The RAG layer (OpenAI gpt-4.1-mini) sits between retrieval and the UI. It retrieves, quotes, verifies, and withholds weak answers. Every question and its retrieved passages are logged to PostgreSQL.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5D6773">TrainWise AI · CS 547 · Group 2 · 4 of 16</p>
+<aside>[Presenter: Md Al Amin] Walk left to right. PDFs are processed into chunks. Metadata lives only in PostgreSQL and vectors live only in ChromaDB, linked by a stable vector ID. One shared set of retrieval services feeds the web UI, the MCP server and the evaluation runner, so all three behave identically. The RAG layer adds the answer generation and the safety checks you will see in two slides. Everything runs locally under Docker Compose. The full diagrams are in docs/architecture.md.</aside>
+</section>

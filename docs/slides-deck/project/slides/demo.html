@@ -1,0 +1,16 @@
+<section id="demo" data-transition="fade" style="background:#F6F4EF;color:#1B2430;font-family:'Inter', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#0B6B5D">Live demo</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:600;line-height:1.1;color:#16212E">Five required questions</h2>
+</div>
+<table style="font-size:26px;color:#1B2430">
+<tr><th style="width:5%;text-align:left">#</th><th style="width:16%;text-align:left">Type</th><th style="width:44%;text-align:left">Question</th><th style="width:35%;text-align:left">What the system does</th></tr>
+<tr><td>1</td><td>Direct</td><td>Who patches the guest operating system on EC2?</td><td>The customer (Security pillar, pp. 9 to 10)</td></tr>
+<tr><td>2</td><td>Multi-document</td><td>How does shared responsibility apply to sustainability and security?</td><td>Quotes both pillars, with pages</td></tr>
+<tr><td>3</td><td>Different wording</td><td>How do I avoid too little or too much infrastructure when demand is hard to predict?</td><td>Scale resources to match demand</td></tr>
+<tr><td>4</td><td>Ambiguous</td><td>Tell me about security.</td><td>Cited overview, no invented specifics</td></tr>
+<tr><td>5</td><td>Unanswerable</td><td>Does AWS guarantee a job after the exam?</td><td>Refuses: it is not in the documents</td></tr>
+</table>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5D6773">TrainWise AI · CS 547 · Group 2 · 10 of 16</p>
+<aside>[Presenter: Naveena Thalari, switch to the live app at http://localhost:8501] Use the sidebar to compare Vector and Keyword on each question, and grade each answer aloud as correct, partially correct or incorrect, pointing at the quoted text and page. Expected results from the evaluation: Q1 both methods say the customer patches the guest OS; Q2 vector quotes both pillars, keyword is weaker; Q3 the substance is right (scale to match demand) although our strict automatic grader marks it partial because the exact phrase "stop guessing capacity" is absent; Q4 gives a cited overview; Q5 is refused with the fixed message. Bonus if time allows: paste the exam-style question "A company runs its workloads on premises ... which AWS service will meet this requirement?" with options A to D; expected best-supported option is C, AWS Pricing Calculator, with the quote from How AWS Pricing Works page 9. Answers can vary slightly between runs; if one differs, say so and grade what you see. Q1 and Q5 were used while developing, so they are not blind tests.</aside>
+</section>
