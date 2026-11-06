@@ -48,6 +48,30 @@ By type: vector got 3 of 3 multi-document questions fully correct, keyword 0 of 
 | Q11 "Tell me about security." | acceptable (cited overview incl. shared responsibility) | acceptable (cited overview; five claims worth spot-checking) |
 | Q12 "How much does it cost?" | acceptable (refused) | **not acceptable** (dollar figures from an example) |
 
+## Run 3: after adding answer verification (`evaluation/results/run3-verified/`)
+
+Run 2 above is the baseline for the system as first built. After it we added a verification layer (details in the technical report, section 9): the model must give word-for-word quotes, code checks that each quote occurs in the cited page, and a second model call judges whether the cited passages support the answer as asked. Same 15 questions, same top-k, same models:
+
+| Answers (13 auto-graded) | run 2 keyword | run 3 keyword | run 2 vector | run 3 vector |
+|---|---|---|---|---|
+| correct / partial / incorrect | 6 / 4 / 3 | 6 / 1 / 6 | 8 / 3 / 2 | **10 / 1 / 2** |
+| false refusals (answerable, 10) | 3 | 5 | 1 | 2 |
+| unanswerable refused (3) | 3 | 3 | 2 | **3** |
+| citation grade (0-2) | 0.57 | 0.40 | 0.90 | **1.00** |
+| median end-to-end | 861 ms | 1,087 ms | 1,499 ms | 3,400 ms |
+
+What it did:
+- **Vector pipeline got safer and more accurate:** the job-guarantee question (Q13) is now refused, every cited passage in an answered question is on a relevant page (citation 1.00), and Q03 and Q07 are answered with verified quotes.
+- **Keyword pipeline got more conservative, not better:** it refuses more answerable questions (5 of 10) because its weak retrieval rarely yields a passage that can be quoted. Its citations also scored lower.
+- **Cost:** a second model call roughly doubles end-to-end latency for vector answers and adds one call's cost per answered question.
+- **Not fixed:** the vague question "How much does it cost?" (Q12, vector) still produces a sample-architecture price breakdown. The verifier accepts it because every figure really is in the cited passage, and our attempts to make the small model judge "answers a narrower question than asked" did not work. Treat vague questions as a known failure.
+
+Honest caveats for run 3: it is not a blind test. The prompt rules and the quote matcher were adjusted after we saw run 2 and early run 3 results (for example the matcher now tolerates PDF glyph noise and marked gaps because genuine quotes were being rejected, which caused a false refusal on Q07). The question set is also reused. A held-out set would be needed to claim these gains generalize. Refusal reasons are recorded per answer (`refusal_reason` in `results.json`), and run 3's summary has a table of them.
+
+### Exam-style question that exposed the problem
+
+The question "A company runs its workloads on premises ... which AWS service will meet this requirement?" first received "AWS TCO Calculator", supported only by a *Related documents* link list on Cost Optimization p.86. With verification that answer is withheld; with query rewriting (long questions are also searched using three rewrites fused by reciprocal rank) retrieval reaches How AWS Pricing Works p.10 and the system answers **Migration Evaluator**, quoting: "...it outputs a business case with a comparison of the current-state against multiple future-state configurations showing the flexibility of AWS." (verifier verdict: supported). Pricing p.9 also states that AWS Pricing Calculator "can help with calculating the total cost of ownership". This question is not in the 15-question set; it is kept as a regression case in the unit tests (with a fake model) and was checked live.
+
 ## Evaluation defects found and fixed (transparency)
 
 Run 1 (`evaluation/results/run1-initial/`) exposed two problems in the evaluation itself: (a) Q15 was annotated unanswerable, but the exam guide (p.2) does state 50 scored + 15 unscored questions, so the system was right and my annotation wrong; (b) the grader failed to match inflections ("paying as you go" vs "pay as you go"). Both were fixed in commit `e2b16ff` before run 2, are documented in `questions.json` (`corrections`) and `evaluation/results/README.md`, and apply to both methods equally. Q15 was replaced with a question verified absent from the corpus (exam registration fee), chosen before re-running.
@@ -60,7 +84,7 @@ Run 1 (`evaluation/results/run1-initial/`) exposed two problems in the evaluatio
 
 ## Recommended next steps
 
-1. Add a verification pass (a second model call or entailment check that each cited sentence is supported by its passage) to close the Q13 and Q12 gap.
+1. ~~Add a verification pass~~ Done (run 3). Remaining: a stronger verifier model for vague questions like Q12 (keep `OPENAI_MODEL` for answers and add a separate verifier setting), and a question-clarification step for questions with no subject.
 2. Hybrid retrieval (vector + keyword fusion) and/or reranking for the Q02 class of failures.
 3. A chunk-size experiment (for example 250 vs 450 vs 800 tokens, cross-page chunks) as the second planned comparison.
 4. A held-out set of new questions for any further tuning.

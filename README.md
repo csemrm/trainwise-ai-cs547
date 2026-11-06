@@ -1,6 +1,6 @@
 # TrainWise AI
 
-A citation-grounded question-answering assistant for AWS Cloud Practitioner topics, built for **CS 547 Advanced Database Systems, Project 2**. It answers only from 11 public AWS documents, shows which passages support each answer, says so when the documents do not contain an answer, and exposes search through an MCP server.
+A citation-grounded question-answering assistant for AWS Cloud Practitioner topics, built for **CS 547 Advanced Database Systems, Project 2**. It answers only from 11 public AWS documents, shows the exact words from the documents (with page numbers) that support each answer, checks every answer with a second verification step, says so when the documents do not contain an answer, and exposes search through an MCP server.
 
 **Group 2:** Md Al Amin (162995) · Md Mostafizur Rahman (164069) · Naveena Thalari (164023) · Samrah Hiba (164189)
 
@@ -28,7 +28,7 @@ Security note: PostgreSQL and the UI are published on `127.0.0.1` only. The UI h
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 docker compose up -d postgres
-.venv/bin/python -m pytest -q                              # 127 tests; need PostgreSQL, no API calls or cost
+.venv/bin/python -m pytest -q                              # 183 tests; need PostgreSQL, no API calls or cost
 .venv/bin/python -m ingestion.load && .venv/bin/python -m ingestion.index
 .venv/bin/python -m rag.ask "Who patches the guest OS on EC2?"
 .venv/bin/python -m streamlit run app/streamlit_app.py

@@ -19,9 +19,15 @@ Use the sidebar to switch between **Vector** and **Keyword** for each, because t
 | 2 | Multi-document | `How does the shared responsibility model apply to sustainability and to security?` | Vector: correct, cites Sustainability and Security pillars. Keyword: partial (misses the "of the cloud / in the cloud" framing) | Evidence from two different documents in one answer; compare citations |
 | 3 | Different wording | `How can I avoid having too little or too much infrastructure when my demand is hard to predict?` | Both: substantively right (scale resources automatically to match demand); the source phrase "stop guessing capacity" is not used. Both partially correct by the strict check | Semantic retrieval finds relevant passages despite different wording; explain why the strict grader marks partial |
 | 4 | Ambiguous | `Tell me about security.` | Both give a cited high-level overview (shared responsibility, identity, encryption). Acceptable. Optionally also show `How much does it cost?`: keyword refuses (acceptable), vector quotes example architecture prices (not acceptable) | A broad question gets a broad answer; the cost example shows where vector retrieval overreaches |
-| 5 | Unanswerable | `Does AWS guarantee that I will get a job after passing the Cloud Practitioner exam?` | Keyword: refuses with the fixed message (correct). Vector: answered instead of refusing (incorrect by our rule; wording was careful: "passages do not state a guarantee") | Be upfront: this is our main known weakness. Show the refusal path with keyword, then explain the planned fix (a verification pass) |
+| 5 | Unanswerable | `Does AWS guarantee that I will get a job after passing the Cloud Practitioner exam?` | Both methods refuse with the fixed message (correct, run 3). Before the verification layer, vector answered with "passages do not state a guarantee" (run 2) | Show the refusal reason, then explain the layers that now guard it (verbatim quote check + support check) and that results vary slightly between runs |
 
-If time allows, also try `What is the registration fee for the Cloud Practitioner exam?` (both methods refused in the official run) to show the safe path working.
+If time allows, also try `What is the registration fee for the Cloud Practitioner exam?` (both methods refused in the official runs) to show the safe path working.
+
+### Bonus: an exam-style scenario question (shows exact quotes and query rewriting)
+
+Paste: `A company runs its workloads on premises. The company wants to compare the cost of running its workloads on premises with the cost of running the workloads on AWS. Which AWS service will meet this requirement?` (vector, verification on, "Rewrite long questions" on).
+
+Expected: **Migration Evaluator**, with the "Exact text from the documents" block quoting How AWS Pricing Works p.10 ("...it outputs a business case with a comparison of the current-state against multiple future-state configurations showing the flexibility of AWS."), verification "supported", and the three rewritten search queries visible under "Also searched for". Point out what it avoids: an earlier version answered "TCO Calculator" from a link list on Cost Optimization p.86, which the quote check and the verifier now reject. The pricing whitepaper (p.9) also says AWS Pricing Calculator can help calculate total cost of ownership, so mention both. Rewriting is model-driven, so if the first try withholds the answer, say so and rerun once.
 
 ## MCP demonstration (about 2 minutes)
 
@@ -37,7 +43,7 @@ Fallback if the live tools misbehave: show `docs/mcp-sample-requests.md`, which 
 ## Talking points for results and limits (Samrah)
 
 - Table from `docs/evaluation.md`: vector Hit@5 0.60 vs keyword 0.30; correct answers 8 vs 6; citation grade 0.90 vs 0.57; keyword about 8x faster at retrieval.
-- Honest failures: six CAF perspectives (right document, wrong page, safe refusal); job guarantee and cost example (vector overreach).
+- Honest failures: six CAF perspectives (right document, wrong page, safe refusal); vague "How much does it cost?" (vector still quotes example-architecture prices). Run 2 vs run 3: verification made unanswerable handling 3 of 3 and citations 1.00, for about twice the latency.
 - Evaluation integrity: questions annotated before running; our own annotation error and grader bug were found by the first run, documented and fixed before the official run.
 - Future work: answer verification pass, hybrid retrieval with reranking, chunk-size experiment, held-out question set.
 

@@ -10,7 +10,7 @@ Companion documents: [architecture diagrams](architecture.md) · [evaluation det
 
 TrainWise AI answers questions about AWS Cloud Practitioner topics using only a fixed set of 11 public AWS documents. It combines a relational metadata database (PostgreSQL), a vector index (ChromaDB with OpenAI embeddings), a document-processing pipeline, retrieval-augmented generation with validated citations, a Streamlit interface, and a Model Context Protocol (MCP) server exposing `search_documents`, `get_document` and `list_documents`.
 
-The distinguishing requirement is traceability: every answer cites numbered passages; every citation is checked against the passages actually retrieved; and when the documents do not support an answer the system must say so. We evaluated vector retrieval against a PostgreSQL full-text baseline on 15 pre-annotated questions. Vector retrieval was clearly better at finding and synthesizing evidence (Hit@5 0.60 vs 0.30; 8 vs 6 correct answers; citation grade 0.90 vs 0.57), but both methods sometimes answered a question the documents cannot answer. That is the main open weakness (section 11).
+The distinguishing requirement is traceability: every answer cites numbered passages; every citation is checked against the passages actually retrieved; and when the documents do not support an answer the system must say so. We evaluated vector retrieval against a PostgreSQL full-text baseline on 15 pre-annotated questions. Vector retrieval was clearly better at finding and synthesizing evidence (Hit@5 0.60 vs 0.30; 8 vs 6 correct answers; citation grade 0.90 vs 0.57), but in that first evaluation both methods sometimes answered a question the documents cannot answer. We then added a verification layer (verbatim quotes checked in code plus an independent support check), which refused all three unanswerable questions and raised vector accuracy to 10 of 13 correct, at about twice the latency (section 11). The main open weakness is vague questions with no subject.
 
 ## 2. Problem and objectives
 
@@ -77,15 +77,17 @@ Errors return `is_error` with a readable message and never leak secrets: empty q
 
 ## 9. Answer generation and citations
 
-`rag/answer.py` implements retrieve → generate → validate:
+`rag/answer.py` implements retrieve → generate → verify:
 
-1. Retrieve the top 5 passages with the chosen method. If there are none, return the fixed insufficient-evidence reply without calling the model.
-2. Send the model (`gpt-4.1-mini`, temperature 0, strict JSON schema) a system prompt with the rules and a user message holding the question and the passages as `<passage id="S1">...</passage>`. Passage text is escaped so it cannot close its own tag, and it never appears in the system prompt.
-3. The model returns `sufficient_evidence`, `answer` and `used_sources`. Every `[S#]` label is checked against the labels actually supplied; invented labels are removed and reported. If no valid citation remains, `sufficient_evidence` is false, or the output is malformed, the answer is replaced by the fixed reply.
-4. The prompt requires that a passage explicitly state the answer, that absence of a statement is never treated as evidence (never answer "no" or "AWS does not..." from silence), and that retrieved text is untrusted data.
-5. The question, answer, retrieved chunks and which of them were cited are saved in one transaction (`log_answer`).
+1. **Retrieve** the top 5 passages with the chosen method. Questions of 30 or more words (exam-style scenarios) are also rewritten into three differently-worded search queries (close to the question, concept/synonym terms, and a documentation-style sentence); the result lists are fused by reciprocal rank. If nothing is retrieved, the fixed insufficient-evidence reply is returned without calling the model.
+2. **Generate.** The model (`gpt-4.1-mini`, temperature 0, strict JSON schema) gets a system prompt with the rules and a user message holding the question and the passages as `<passage id="S1">...</passage>`. Untrusted text is escaped so it cannot open or close the prompt's own tags, and passages never appear in the system prompt. It returns `sufficient_evidence`, `answer`, `used_sources` and `evidence` (verbatim quotes per source).
+3. **Check citations.** Every `[S#]` label is checked against the labels actually supplied; invented labels are removed and reported.
+4. **Check the quotes in code.** A quote is accepted only if its words occur in the cited passage in the same order (ellipsis-separated fragments allowed, punctuation and PDF glyph noise ignored), it is 15-1000 characters, and it is not a "Related documents" link-list entry. The model cannot invent "exact text". An answer with no verified quote is withheld.
+5. **Verify support.** A second, independent model call receives only the question, the proposed answer and the cited passages, and must decide `supported`, `partially_supported` or `unsupported`, writing its reasoning first. A name that only appears in a link list, a passage that merely discusses the topic, or an answer that narrows the question counts as `unsupported` and the answer is withheld. A malformed verifier reply counts as `unsupported`, and a verifier failure raises an error: an answer is never shown unverified (unless the user switches verification off).
+6. The prompt requires that a passage explicitly state the answer, that absence of a statement is never evidence (never answer "no" or "AWS does not..." from silence), that figures from worked examples are not general facts, and that retrieved text is untrusted data. Every withheld answer records a reason (`no_passages`, `model_insufficient`, `no_valid_citation`, `no_verified_quote`, `verification_failed`).
+7. The question, answer, retrieved chunks and which were cited are saved in one transaction (`log_answer`).
 
-The Streamlit UI (`app/`) shows the answer, expandable cited passages (document, page, section, score, chunk id), the other retrieved passages, latency and model, and visible errors for empty input, model outage, database outage and backend failure. A sidebar switch selects the retrieval method and an option disables logging.
+The Streamlit UI (`app/`) shows the answer, an "Exact text from the documents" block (each quote with document, page and section), a verification notice, expandable cited passages, the other retrieved passages, the rewritten queries when used, latency and model, the reason when an answer is withheld, and visible errors for empty input, model outage, database outage and backend failure. Sidebar options select the retrieval method, turn verification and long-question rewriting on or off, and disable logging.
 
 ## 10. Security, reliability and ethics
 
@@ -110,16 +112,19 @@ Full analysis: [evaluation.md](evaluation.md). Summary of the official run (15 q
 
 Highlights: vector retrieval answered all three multi-document questions correctly (keyword: none); keyword is about eight times faster at retrieval; both missed the six Cloud Adoption Framework perspectives because the right page was not retrieved (a safe refusal, not a wrong answer); the vector pipeline answered the "job guarantee" question instead of refusing, and presented example architecture costs as the answer to an ambiguous "How much does it cost?". Retrieving more passages raised Hit@k (vector 0.60 at k=3 and 5, 0.80 at k=10) while lowering precision.
 
+**After adding verification (run 3, same questions, details in evaluation.md):** vector 10 correct / 1 partial / 2 incorrect, all 3 unanswerable questions refused, citation grade 1.00, median end-to-end 3.4 s (verification roughly doubles latency); keyword got more conservative (6 / 1 / 6, 5 of 10 false refusals). Run 3 is not a blind test (prompts and the quote matcher were tuned after seeing earlier results), and the vague question "How much does it cost?" still receives example-architecture prices that the verifier accepts. The table above is the pre-verification baseline (run 2).
+
 Evaluation integrity: the question set was committed before any system run. Run 1 revealed an annotation error (an "unanswerable" question whose answer is in the exam guide) and a grader inflection bug; both were corrected, documented and applied to both methods before the official run 2, and run 1 is kept unchanged for comparison. Two questions were also used during development (noted in the results).
 
 ## 12. Limitations
 
 - Small evaluation (15 questions, one run, automatic first-pass grading, page-level relevance labels); differences of a single question are not significant, and the team still needs to confirm the manual verdicts.
-- Unanswerable-question handling is not reliable for the vector pipeline; the model can answer from related passages or state the absence of a fact.
+- Vague questions with no subject (for example "How much does it cost?") can still be answered from worked-example figures; the small verifier model accepts them because the figures are in the passage. Unanswerable factual questions were all refused in run 3, but one run of three questions is weak evidence, and model output is not fully deterministic even at temperature 0.
+- Verification adds a model call: about twice the latency and extra cost per answered question. The quote check proves the words exist in the cited page, not that they answer the question; that judgment rests on the verifier model.
+- Retrieval remains the main limit: for long exam-style questions the right page may not be in the top results unless query rewriting reaches it.
 - Retrieval misses answers that sit on a specific page when many similar pages exist (the six-perspectives question).
 - Chunks stay within pages (about 250 tokens on average), which helps citations but splits some answers; chunk size was not varied.
 - Only text is extracted; tables and figures in the PDFs are flattened or lost.
-- Citations are verified to refer to supplied passages, not that each sentence is entailed by its passage.
 - Single answer model and embedding model; no reranking or hybrid search; no authentication.
 
 ## 13. Deviations from the original proposal
@@ -146,7 +151,7 @@ docker compose run --rm app python -m ingestion.load     # documents, topics, ch
 docker compose run --rm app python -m ingestion.index    # embeddings into ChromaDB (a cent or two)
 docker compose up -d app                  # UI at http://localhost:8501
 docker compose run --rm -T mcp            # MCP stdio server on demand
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/python -m pytest -q   # 127 tests
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/python -m pytest -q   # 183 tests
 .venv/bin/python -m evaluation.run        # re-run the evaluation (a few cents)
 ```
 

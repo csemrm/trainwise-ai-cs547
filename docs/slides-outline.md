@@ -11,13 +11,13 @@ Maps the course's required slide contents to concrete slides, with the source fi
 | 5 | Database / data-model design | **Data model** | ER diagram from `database/docs/er-diagram.md`; call out vector_id link, 3NF, UNIQUE/CHECK constraints, GIN full-text index |
 | 6 | Key features and implementation | **Document pipeline** | extract, clean, chunk (page-bound), transactional load, idempotent index; show one chunk with page and section |
 | 7 | Key features and implementation | **Retrieval: keyword vs vector** | Postgres full-text vs Chroma cosine on OpenAI embeddings; same corpus, same top-k |
-| 8 | Key features and implementation | **Grounded answers and citations** | Sequence diagram (question path); strict JSON, label validation, refusal rule, plain-text rendering |
+| 8 | Key features and implementation | **Grounded answers and citations** | Sequence diagram (question path); strict JSON, label validation, **verbatim quotes checked in code**, **second-call support check**, refusal rule, plain-text rendering; show the "Exact text from the documents" block |
 | 9 | Key features and implementation | **MCP server** | Three tools table (`mcp_server/README.md`), a sample request/response from `docs/mcp-sample-requests.md`, error handling |
 | 10 | Demonstration results | **Live demo** | Five required questions and the correct/partial/incorrect verdict for each (`docs/demo-script.md`) |
-| 11 | Testing and evaluation | **Evaluation design** | 15 pre-annotated questions, 5 types, metrics, 127 automated tests, honest corrections (run 1 vs run 2) |
-| 12 | Testing and evaluation | **Evaluation results** | Results table from `docs/evaluation.md` (Hit@5, correct answers, citation grade, latency); one chart if time (bar of correct/partial/incorrect per method) |
-| 13 | Challenges and limitations | **What went wrong** | Job-guarantee and example-cost overreach; six-perspectives retrieval miss; strict vs lenient auto-grading; our own annotation error; security reviews found a markdown-image exfiltration risk, fixed |
-| 14 | Future improvements | **Next steps** | Verification pass for answers, hybrid retrieval and reranking, chunk-size experiment, held-out question set |
+| 11 | Testing and evaluation | **Evaluation design** | 15 pre-annotated questions, 5 types, metrics, 183 automated tests, honest corrections (run 1 vs run 2), then the verification layer (run 3) |
+| 12 | Testing and evaluation | **Evaluation results** | Results tables from `docs/evaluation.md`: baseline (run 2) vs with verification (run 3): correct answers, unanswerable refused, citation grade, latency (about 2x); one chart if time (bar of correct/partial/incorrect per method and run) |
+| 13 | Challenges and limitations | **What went wrong** | An exam-style question first answered from a link list (caught, fixed by verification + query rewriting); vague questions still get example prices; six-perspectives retrieval miss; strict vs lenient auto-grading; our own annotation error; security reviews found markdown-image and prompt-structure injection risks, fixed |
+| 14 | Future improvements | **Next steps** | Stronger verifier model and a clarification step for vague questions, hybrid retrieval and reranking, chunk-size experiment, held-out question set |
 | 15 | Conclusion | **Takeaways** | Vector retrieval wins on quality, keyword on speed; traceable citations work; refusing correctly is the hard part |
 | 16 | Citations | **References** | AWS documents (titles and URLs from the manifest), PostgreSQL, ChromaDB, MCP, OpenAI, Streamlit docs |
 

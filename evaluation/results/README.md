@@ -6,3 +6,4 @@
 - `run2-final/`: re-run after fixing both (grader now stems words; Q15 replaced by a verified-unanswerable question about the exam registration fee). The corrections are listed in `evaluation/questions.json` under `corrections`.
 
 Neither fix was chosen to favor a method: the grader change applies to both methods equally, and the replacement question was picked before re-running. Results of run 1 remain the reference for what the original annotations produced.
+- `run3-verified/`: the system after adding answer verification (verbatim quotes checked in code, a second support-check call, rejection of link-list quotes) and query rewriting for long questions (not triggered by these 15 short questions). Same question set as run 2. Not a blind test: prompts and the quote matcher were adjusted after seeing earlier results. Compare with `run2-final/` in `docs/evaluation.md`.

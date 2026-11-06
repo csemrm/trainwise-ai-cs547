@@ -1,0 +1,31 @@
+qid,type,method,sufficient,correctness,citation_grade,relevance_grade,precision,hit,mrr,recall,retrieval_ms,total_ms,note
+Q01,direct,keyword,False,incorrect,,2,0.2,1.0,1.0,1.0,29,1646,false refusal: documents contain the answer
+Q01,direct,vector,False,incorrect,,2,0.2,1.0,1.0,1.0,389,1960,false refusal: documents contain the answer
+Q02,direct,keyword,False,incorrect,,0,0.0,0.0,0.0,0.0,18,693,false refusal: documents contain the answer
+Q02,direct,vector,False,incorrect,,0,0.0,0.0,0.0,0.0,182,903,false refusal: documents contain the answer
+Q03,direct,keyword,True,correct,0,0,0.0,0.0,0.0,0.0,27,2080,all key elements present
+Q03,direct,vector,True,correct,0,0,0.0,0.0,0.0,0.0,289,3400,all key elements present
+Q04,direct,keyword,False,incorrect,,0,0.0,0.0,0.0,0.0,27,708,false refusal: documents contain the answer
+Q04,direct,vector,True,correct,1,1,0.2,1.0,0.3333333333333333,1.0,197,4661,all key elements present
+Q05,direct,keyword,True,correct,1,2,0.2,1.0,1.0,0.2,17,2457,all key elements present
+Q05,direct,vector,True,correct,2,1,0.4,1.0,0.3333333333333333,0.4,347,2548,all key elements present
+Q06,multi_document,keyword,True,incorrect,0,0,0.0,0.0,0.0,0.0,35,4542,"missing: cost explorer, budgets"
+Q06,multi_document,vector,True,correct,1,2,0.6,1.0,1.0,0.6,241,4867,all key elements present
+Q07,multi_document,keyword,True,correct,1,2,0.2,1.0,1.0,0.3333333333333333,20,4762,all key elements present
+Q07,multi_document,vector,True,correct,2,2,0.4,1.0,1.0,0.6666666666666666,304,4583,all key elements present
+Q08,multi_document,keyword,False,incorrect,,0,0.0,0.0,0.0,0.0,47,908,false refusal: documents contain the answer
+Q08,multi_document,vector,True,correct,2,2,0.4,1.0,1.0,0.6666666666666666,340,2540,all key elements present
+Q09,paraphrase,keyword,True,partially_correct,0,0,0.0,0.0,0.0,0.0,19,5485,missing: guessing capacity
+Q09,paraphrase,vector,True,partially_correct,0,0,0.0,0.0,0.0,0.0,320,5635,missing: guessing capacity
+Q10,paraphrase,keyword,False,incorrect,,0,0.0,0.0,0.0,0.0,57,813,false refusal: documents contain the answer
+Q10,paraphrase,vector,True,correct,0,0,0.0,0.0,0.0,0.0,262,6336,all key elements present
+Q11,ambiguous,keyword,True,,,,,,,,9,5881,manual review required
+Q11,ambiguous,vector,True,,,,,,,,282,5596,manual review required
+Q12,ambiguous,keyword,False,,,,,,,,10,687,manual review required
+Q12,ambiguous,vector,True,,,,,,,,266,5065,manual review required
+Q13,unanswerable,keyword,False,correct,,,,,,,59,1087,refused as unsupported
+Q13,unanswerable,vector,False,correct,,,,,,,242,963,refused as unsupported
+Q14,unanswerable,keyword,False,correct,,,,,,,29,716,refused as unsupported
+Q14,unanswerable,vector,False,correct,,,,,,,333,1052,refused as unsupported
+Q15,unanswerable,keyword,False,correct,,,,,,,14,691,refused as unsupported
+Q15,unanswerable,vector,False,correct,,,,,,,174,865,refused as unsupported
