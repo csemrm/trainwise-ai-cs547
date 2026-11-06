@@ -1,0 +1,31 @@
+qid,type,method,sufficient,correctness,citation_grade,relevance_grade,precision,hit,mrr,recall,retrieval_ms,total_ms,note
+Q01,direct,keyword,True,correct,2,2,0.2,1.0,1.0,1.0,32,1253,all key elements present
+Q01,direct,vector,True,correct,2,2,0.2,1.0,1.0,1.0,205,1470,all key elements present
+Q02,direct,keyword,False,incorrect,,0,0.0,0.0,0.0,0.0,19,688,false refusal: documents contain the answer
+Q02,direct,vector,False,incorrect,,0,0.0,0.0,0.0,0.0,148,782,false refusal: documents contain the answer
+Q03,direct,keyword,True,correct,0,0,0.0,0.0,0.0,0.0,24,1027,all key elements present
+Q03,direct,vector,True,partially_correct,0,0,0.0,0.0,0.0,0.0,191,1499,missing: customer
+Q04,direct,keyword,False,incorrect,,0,0.0,0.0,0.0,0.0,16,825,false refusal: documents contain the answer
+Q04,direct,vector,True,correct,1,1,0.2,1.0,0.3333333333333333,1.0,220,1672,all key elements present
+Q05,direct,keyword,True,correct,1,2,0.2,1.0,1.0,0.2,31,856,all key elements present
+Q05,direct,vector,True,correct,2,1,0.4,1.0,0.3333333333333333,0.4,189,1074,all key elements present
+Q06,multi_document,keyword,True,partially_correct,0,0,0.0,0.0,0.0,0.0,36,1483,missing: cost explorer
+Q06,multi_document,vector,True,correct,1,2,0.6,1.0,1.0,0.6,222,2177,all key elements present
+Q07,multi_document,keyword,True,partially_correct,1,2,0.2,1.0,1.0,0.3333333333333333,26,1792,"missing: of the cloud, in the cloud"
+Q07,multi_document,vector,True,correct,1,2,0.4,1.0,1.0,0.6666666666666666,166,2402,all key elements present
+Q08,multi_document,keyword,True,partially_correct,0,0,0.0,0.0,0.0,0.0,42,1572,"missing: compute, data transfer"
+Q08,multi_document,vector,True,correct,2,2,0.4,1.0,1.0,0.6666666666666666,211,1324,all key elements present
+Q09,paraphrase,keyword,True,partially_correct,0,0,0.0,0.0,0.0,0.0,19,1619,missing: guessing capacity
+Q09,paraphrase,vector,True,partially_correct,0,0,0.0,0.0,0.0,0.0,421,2046,missing: guessing capacity
+Q10,paraphrase,keyword,False,incorrect,,0,0.0,0.0,0.0,0.0,53,861,false refusal: documents contain the answer
+Q10,paraphrase,vector,True,partially_correct,0,0,0.0,0.0,0.0,0.0,317,1780,missing: reserved instances
+Q11,ambiguous,keyword,True,,,,,,,,11,1842,manual review required
+Q11,ambiguous,vector,True,,,,,,,,240,2080,manual review required
+Q12,ambiguous,keyword,False,,,,,,,,7,667,manual review required
+Q12,ambiguous,vector,True,,,,,,,,189,1754,manual review required
+Q13,unanswerable,keyword,False,correct,,,,,,,60,861,refused as unsupported
+Q13,unanswerable,vector,True,incorrect,0,,,,,,170,1132,answered an unanswerable question
+Q14,unanswerable,keyword,False,correct,,,,,,,44,798,refused as unsupported
+Q14,unanswerable,vector,False,correct,,,,,,,182,917,refused as unsupported
+Q15,unanswerable,keyword,False,correct,,,,,,,21,735,refused as unsupported
+Q15,unanswerable,vector,False,correct,,,,,,,243,896,refused as unsupported

@@ -1,0 +1,2513 @@
+{
+  "meta": {
+    "timestamp": "20261105-194421",
+    "model": "gpt-4.1-mini",
+    "embedding_model": "text-embedding-3-small",
+    "top_k": 5,
+    "n_questions": 15
+  },
+  "results": [
+    {
+      "qid": "Q01",
+      "type": "direct",
+      "question": "What are the four content domains of the AWS Certified Cloud Practitioner exam and how much does each count toward the score?",
+      "expected": "Cloud Concepts 24%, Security and Compliance 30%, Cloud Technology and Services 34%, Billing, Pricing, and Support 12% of scored content.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "The four content domains of the AWS Certified Cloud Practitioner exam and their respective weightings toward the score are: 1) Cloud Concepts, which counts for 24% of scored content; 2) Security and Compliance, which counts for 30% of scored content; 3) Cloud Technology and Services, which counts for 34% of scored content; and 4) Billing, Pricing, and Support, which counts for 12% of scored content.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 3,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 3,
+          "score": 4.9,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 51,
+          "score": 4.0,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 1,
+          "score": 3.5,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 21,
+          "score": 3.1,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "Overview of Amazon Web Services",
+          "page": 8,
+          "score": 2.7,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 32,
+      "total_ms": 1253,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q01",
+      "type": "direct",
+      "question": "What are the four content domains of the AWS Certified Cloud Practitioner exam and how much does each count toward the score?",
+      "expected": "Cloud Concepts 24%, Security and Compliance 30%, Cloud Technology and Services 34%, Billing, Pricing, and Support 12% of scored content.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "The four content domains of the AWS Certified Cloud Practitioner exam are: 1) Cloud Concepts, which counts for 24% of the scored content; 2) Security and Compliance, which counts for 30%; 3) Cloud Technology and Services, which counts for 34%; and 4) Billing, Pricing, and Support, which counts for 12% of the scored content.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 3,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 3,
+          "score": 0.661,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 1,
+          "score": 0.5533,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 21,
+          "score": 0.5477,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 12,
+          "score": 0.5269,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 2,
+          "score": 0.522,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 1.0
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 205,
+      "total_ms": 1470,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q02",
+      "type": "direct",
+      "question": "What are the six perspectives of the AWS Cloud Adoption Framework?",
+      "expected": "Business, People, Governance, Platform, Security, and Operations.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of Amazon Web Services",
+          "page": 51,
+          "score": 4.0,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 1,
+          "score": 2.8,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 146,
+          "score": 2.8,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "Overview of Amazon Web Services",
+          "page": 50,
+          "score": 2.7,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Performance Efficiency Pillar",
+          "page": 15,
+          "score": 2.7,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.0,
+        "hit": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0
+      },
+      "relevance_grade": 0,
+      "correctness": "incorrect",
+      "correctness_note": "false refusal: documents contain the answer",
+      "citation_grade": null,
+      "retrieval_ms": 19,
+      "total_ms": 688,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q02",
+      "type": "direct",
+      "question": "What are the six perspectives of the AWS Cloud Adoption Framework?",
+      "expected": "Business, People, Governance, Platform, Security, and Operations.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of the AWS Cloud Adoption Framework",
+          "page": 1,
+          "score": 0.7396,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "Overview of the AWS Cloud Adoption Framework",
+          "page": 14,
+          "score": 0.6989,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "Overview of the AWS Cloud Adoption Framework",
+          "page": 2,
+          "score": 0.671,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Operational Excellence Pillar",
+          "page": 81,
+          "score": 0.623,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "Overview of the AWS Cloud Adoption Framework",
+          "page": 26,
+          "score": 0.617,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.0,
+        "hit": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0
+      },
+      "relevance_grade": 0,
+      "correctness": "incorrect",
+      "correctness_note": "false refusal: documents contain the answer",
+      "citation_grade": null,
+      "retrieval_ms": 148,
+      "total_ms": 782,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q03",
+      "type": "direct",
+      "question": "Who is responsible for patching the guest operating system on an Amazon EC2 instance?",
+      "expected": "The customer is responsible for managing the guest operating system, including updates and security patches.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "Customers are responsible for patching their guest operating system and applications on Amazon EC2 instances. AWS is responsible for patching and fixing flaws within the infrastructure, but the patch management of the guest operating system is the customer's responsibility.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S2",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 11,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of Amazon Web Services",
+          "page": 45,
+          "score": 3.5,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 11,
+          "score": 3.5,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "Overview of Amazon Web Services",
+          "page": 135,
+          "score": 3.3,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "Overview of Amazon Web Services",
+          "page": 46,
+          "score": 3.1,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "Overview of Amazon Web Services",
+          "page": 109,
+          "score": 2.9,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.0,
+        "hit": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0
+      },
+      "relevance_grade": 0,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 0,
+      "retrieval_ms": 24,
+      "total_ms": 1027,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q03",
+      "type": "direct",
+      "question": "Who is responsible for patching the guest operating system on an Amazon EC2 instance?",
+      "expected": "The customer is responsible for managing the guest operating system, including updates and security patches.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "The responsibility for patching the guest operating system on an Amazon EC2 instance lies with the user or administrator managing the instance. They should manage updates using tools such as AWS Systems Manager Patch Manager to automate patching of managed systems, or use Amazon EC2 Image Builder to manage and update Amazon Machine Images (AMIs). Patching should be done carefully, ideally tested in a safe environment before applying to production systems. AWS provides tools to automate and schedule patching, but the user is responsible for implementing and managing the patching process to ensure the guest OS and software remain up to date and compliant.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Operational Excellence Pillar",
+          "page": 109,
+          "relevant": false
+        },
+        {
+          "label": "S4",
+          "title": "Overview of Amazon Web Services",
+          "page": 110,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Operational Excellence Pillar",
+          "page": 109,
+          "score": 0.623,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Operational Excellence Pillar",
+          "page": 110,
+          "score": 0.5347,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Operational Excellence Pillar",
+          "page": 108,
+          "score": 0.5339,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "Overview of Amazon Web Services",
+          "page": 110,
+          "score": 0.5306,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Operational Excellence Pillar",
+          "page": 111,
+          "score": 0.5268,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.0,
+        "hit": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0
+      },
+      "relevance_grade": 0,
+      "correctness": "partially_correct",
+      "correctness_note": "missing: customer",
+      "citation_grade": 0,
+      "retrieval_ms": 191,
+      "total_ms": 1499,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q04",
+      "type": "direct",
+      "question": "What pricing principles does AWS say it follows?",
+      "expected": "Pay as you go, pay for what you use, pay less as you use more, and pay even less when you reserve capacity.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "How AWS Pricing Works",
+          "page": 9,
+          "score": 3.4,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 51,
+          "score": 3.1,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 31,
+          "score": 2.8,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Performance Efficiency Pillar",
+          "page": 15,
+          "score": 2.7,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 13,
+          "score": 2.6,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.0,
+        "hit": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0
+      },
+      "relevance_grade": 0,
+      "correctness": "incorrect",
+      "correctness_note": "false refusal: documents contain the answer",
+      "citation_grade": null,
+      "retrieval_ms": 16,
+      "total_ms": 825,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q04",
+      "type": "direct",
+      "question": "What pricing principles does AWS say it follows?",
+      "expected": "Pay as you go, pay for what you use, pay less as you use more, and pay even less when you reserve capacity.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "AWS follows key pricing principles including: paying as you go, paying for what you use, paying less as you use more, and paying even less when you reserve capacity. AWS services are priced independently and transparently, available on-demand so you pay only for what you need. Pricing models include On-Demand Instances with no long-term commitments, Savings Plans offering low prices in exchange for usage commitments, Spot Instances for spare capacity at discounted rates, and Reservations for greater discounts by paying ahead. AWS pricing is designed to maximize flexibility and cost efficiency, allowing customers to optimize costs by turning off unused instances and choosing the right pricing model for their needs.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "How AWS Pricing Works",
+          "page": 7,
+          "relevant": false
+        },
+        {
+          "label": "S3",
+          "title": "How AWS Pricing Works",
+          "page": 23,
+          "relevant": true
+        },
+        {
+          "label": "S4",
+          "title": "How AWS Pricing Works",
+          "page": 8,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "How AWS Pricing Works",
+          "page": 7,
+          "score": 0.703,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "How AWS Pricing Works",
+          "page": 6,
+          "score": 0.6797,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "How AWS Pricing Works",
+          "page": 23,
+          "score": 0.672,
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "title": "How AWS Pricing Works",
+          "page": 8,
+          "score": 0.6695,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "How AWS Pricing Works",
+          "page": 2,
+          "score": 0.6679,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 0.3333333333333333,
+        "recall": 1.0
+      },
+      "relevance_grade": 1,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 1,
+      "retrieval_ms": 220,
+      "total_ms": 1672,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q05",
+      "type": "direct",
+      "question": "What are the six pillars of the AWS Well-Architected Framework?",
+      "expected": "Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "The six pillars of the AWS Well-Architected Framework are operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "Overview of Amazon Web Services",
+          "page": 152,
+          "relevant": true
+        },
+        {
+          "label": "S3",
+          "title": "Overview of Amazon Web Services",
+          "page": 111,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of Amazon Web Services",
+          "page": 152,
+          "score": 3.4,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 51,
+          "score": 3.0,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "Overview of Amazon Web Services",
+          "page": 111,
+          "score": 3.0,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "Overview of Amazon Web Services",
+          "page": 8,
+          "score": 2.8,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "Introduction to AWS Security",
+          "page": 13,
+          "score": 2.8,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 0.2
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 1,
+      "retrieval_ms": 31,
+      "total_ms": 856,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q05",
+      "type": "direct",
+      "question": "What are the six pillars of the AWS Well-Architected Framework?",
+      "expected": "Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "The six pillars of the AWS Well-Architected Framework are: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, and Sustainability.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S3",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 7,
+          "relevant": true
+        },
+        {
+          "label": "S5",
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 5,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 2,
+          "score": 0.7617,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Reliability Pillar",
+          "page": 2,
+          "score": 0.7572,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 7,
+          "score": 0.7505,
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 2,
+          "score": 0.7499,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 5,
+          "score": 0.739,
+          "relevant": true
+        }
+      ],
+      "retrieval": {
+        "precision": 0.4,
+        "hit": 1.0,
+        "mrr": 0.3333333333333333,
+        "recall": 0.4
+      },
+      "relevance_grade": 1,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 189,
+      "total_ms": 1074,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q06",
+      "type": "multi_document",
+      "question": "Which AWS tools can I use to monitor and control my cloud spending?",
+      "expected": "AWS Cost Explorer (visualize and analyze costs) and AWS Budgets (custom budgets with alerts); also Cost and Usage Report.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "You can use various AWS tools to monitor and control your cloud spending. AWS provides automated monitoring tools such as Amazon CloudWatch to observe services like Amazon EC2 and report issues via alarms. You can automate monitoring tasks and maintenance operations using AWS CLI, AWS SDKs, and services like EC2 Image Builder and AWS Systems Manager (SSM). Additionally, AWS Backup and Amazon Data Lifecycle Manager help automate data protection and lifecycle management, which can contribute to cost optimization. Deleting unnecessary resources is also recommended to reduce costs. AWS Organizations allows you to consolidate multiple AWS accounts and manage policies centrally, which can help control budgetary needs across accounts.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S3",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 147,
+          "relevant": false
+        },
+        {
+          "label": "S5",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 93,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of Amazon Web Services",
+          "page": 50,
+          "score": 4.1,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 51,
+          "score": 4.0,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 147,
+          "score": 3.8,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 156,
+          "score": 3.7,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 93,
+          "score": 3.6,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.0,
+        "hit": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0
+      },
+      "relevance_grade": 0,
+      "correctness": "partially_correct",
+      "correctness_note": "missing: cost explorer",
+      "citation_grade": 0,
+      "retrieval_ms": 36,
+      "total_ms": 1483,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q06",
+      "type": "multi_document",
+      "question": "Which AWS tools can I use to monitor and control my cloud spending?",
+      "expected": "AWS Cost Explorer (visualize and analyze costs) and AWS Budgets (custom budgets with alerts); also Cost and Usage Report.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "You can use several AWS tools to monitor and control your cloud spending. These include AWS Cost Explorer for visualizing and analyzing cost data, AWS Budgets to set custom budget thresholds and receive alerts when costs exceed those thresholds, AWS Cost and Usage Report for detailed usage data, AWS Cost Anomaly Detection to detect unusual spending patterns, and AWS Billing and Cost Management Console for managing billing and cost control. Additionally, AWS Billing Conductor supports chargeback and showback workflows. You can also organize costs using tags and cost categories, and use AWS Identity and Access Management to control access to these tools. These tools help you plan, monitor, and manage your cloud expenditures effectively with alerts and governance capabilities to keep spending within budget.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 12,
+          "relevant": true
+        },
+        {
+          "label": "S2",
+          "title": "Overview of Amazon Web Services",
+          "page": 38,
+          "relevant": true
+        },
+        {
+          "label": "S3",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 68,
+          "relevant": false
+        },
+        {
+          "label": "S5",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 83,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 12,
+          "score": 0.7258,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 38,
+          "score": 0.7214,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 68,
+          "score": 0.7197,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 11,
+          "score": 0.7185,
+          "relevant": true
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 83,
+          "score": 0.7041,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.6,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 0.6
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 1,
+      "retrieval_ms": 222,
+      "total_ms": 2177,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q07",
+      "type": "multi_document",
+      "question": "How does the shared responsibility model apply to sustainability and to security?",
+      "expected": "AWS is responsible for sustainability and security 'of' the cloud (infrastructure); the customer is responsible 'in' the cloud (their workloads, data, configuration).",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "The shared responsibility model in AWS security means AWS manages security \"of\" the cloud, including infrastructure, hardware, software, networking, and facilities, while customers are responsible for security \"in\" the cloud, such as managing guest operating systems, applications, and configurations. This model allows customers flexibility and control over their security implementations and relieves them of operational burdens related to the underlying infrastructure. Regarding sustainability, the passages do not explicitly address how the shared responsibility model applies to sustainability, so no direct information is available on that aspect.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 9,
+          "relevant": true
+        },
+        {
+          "label": "S3",
+          "title": "Overview of Amazon Web Services",
+          "page": 16,
+          "relevant": false
+        },
+        {
+          "label": "S5",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 186,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 9,
+          "score": 3.0,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 142,
+          "score": 2.7,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "Overview of Amazon Web Services",
+          "page": 16,
+          "score": 2.5,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 208,
+          "score": 2.5,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 186,
+          "score": 2.3,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.2,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 0.3333333333333333
+      },
+      "relevance_grade": 2,
+      "correctness": "partially_correct",
+      "correctness_note": "missing: of the cloud, in the cloud",
+      "citation_grade": 1,
+      "retrieval_ms": 26,
+      "total_ms": 1792,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q07",
+      "type": "multi_document",
+      "question": "How does the shared responsibility model apply to sustainability and to security?",
+      "expected": "AWS is responsible for sustainability and security 'of' the cloud (infrastructure); the customer is responsible 'in' the cloud (their workloads, data, configuration).",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "The shared responsibility model applies to sustainability by dividing responsibilities between AWS and customers: AWS optimizes the sustainability of the cloud infrastructure, including efficient power, cooling, and renewable energy sourcing, while customers optimize workloads and resource utilization to minimize total resources deployed for their workloads. This model allows customers to leverage the cloud's inherent efficiencies and shared resources to reduce environmental impact. For security, AWS is responsible for \"security of the cloud,\" protecting the infrastructure including hardware, software, networking, and facilities. Customers are responsible for \"security in the cloud,\" managing guest operating systems, application software, and security configurations depending on the services used. This shared model helps relieve customers' operational burden while providing flexibility and control over security configurations.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 7,
+          "relevant": true
+        },
+        {
+          "label": "S2",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 9,
+          "relevant": true
+        },
+        {
+          "label": "S3",
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 80,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 7,
+          "score": 0.5587,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 9,
+          "score": 0.4934,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 80,
+          "score": 0.4551,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 229,
+          "score": 0.4478,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 3,
+          "score": 0.4428,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.4,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 1,
+      "retrieval_ms": 166,
+      "total_ms": 2402,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q08",
+      "type": "multi_document",
+      "question": "Which exam domain covers billing and pricing, and what are the three fundamental drivers of cost with AWS?",
+      "expected": "Domain 4: Billing, Pricing, and Support; the three cost drivers are compute, storage, and outbound data transfer.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "The exam domain that covers billing and pricing is the Cost Optimization pillar of the AWS Well-Architected Framework. The three fundamental drivers of cost with AWS are the key components of your workload such as instances and storage, the pricing models like On-Demand, Reserved Instances, Savings Plans, and Spot Instances, and continual monitoring and analysis of costs to identify optimization opportunities.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S2",
+          "title": "AWS Well-Architected Framework: Performance Efficiency Pillar",
+          "page": 17,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 64,
+          "score": 4.3,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Performance Efficiency Pillar",
+          "page": 17,
+          "score": 4.1,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "How AWS Pricing Works",
+          "page": 9,
+          "score": 3.9,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "Overview of Amazon Web Services",
+          "page": 39,
+          "score": 3.8,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 30,
+          "score": 3.6,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.0,
+        "hit": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0
+      },
+      "relevance_grade": 0,
+      "correctness": "partially_correct",
+      "correctness_note": "missing: compute, data transfer",
+      "citation_grade": 0,
+      "retrieval_ms": 42,
+      "total_ms": 1572,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q08",
+      "type": "multi_document",
+      "question": "Which exam domain covers billing and pricing, and what are the three fundamental drivers of cost with AWS?",
+      "expected": "Domain 4: Billing, Pricing, and Support; the three cost drivers are compute, storage, and outbound data transfer.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "The exam domain that covers billing and pricing is Domain 4: Billing, Pricing, and Support. This domain includes tasks such as comparing AWS pricing models, understanding billing, budget, and cost management resources, and identifying AWS technical resources and support options. The three fundamental drivers of cost with AWS are compute, storage, and outbound data transfer.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 12,
+          "relevant": true
+        },
+        {
+          "label": "S2",
+          "title": "How AWS Pricing Works",
+          "page": 7,
+          "relevant": true
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 12,
+          "score": 0.6944,
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "title": "How AWS Pricing Works",
+          "page": 7,
+          "score": 0.6828,
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "title": "How AWS Pricing Works",
+          "page": 6,
+          "score": 0.6542,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Performance Efficiency Pillar",
+          "page": 17,
+          "score": 0.6531,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "How AWS Pricing Works",
+          "page": 3,
+          "score": 0.6474,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.4,
+        "hit": 1.0,
+        "mrr": 1.0,
+        "recall": 0.6666666666666666
+      },
+      "relevance_grade": 2,
+      "correctness": "correct",
+      "correctness_note": "all key elements present",
+      "citation_grade": 2,
+      "retrieval_ms": 211,
+      "total_ms": 1324,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q09",
+      "type": "paraphrase",
+      "question": "How can I avoid having too little or too much infrastructure when my demand is hard to predict?",
+      "expected": "Stop guessing capacity: scale resources automatically to match demand instead of deciding capacity up front.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "To avoid having too little or too much infrastructure when demand is hard to predict, you should scale your workload infrastructure dynamically using the elasticity of the cloud to match supply to demand. This can be done by configuring and testing workload elasticity to automatically scale capacity during and after demand spikes, ensuring you use only the right number of resources needed. Approaches include target-tracking scaling, predictive scaling (scaling in anticipation of daily and weekly trends), schedule-based scaling for predictable load changes, and using services that natively scale or provide auto scaling features. Additionally, analyzing workload demand over time, including seasonal trends, and implementing buffers or throttles to manage demand can help optimize resource allocation and costs. Using metrics and automation is essential to manage scaling efficiently without manual intervention. These practices help avoid overprovisioning and underprovisioning of resources.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 25,
+          "relevant": false
+        },
+        {
+          "label": "S3",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 138,
+          "relevant": false
+        },
+        {
+          "label": "S5",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 127,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 25,
+          "score": 1.5,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Reliability Pillar",
+          "page": 154,
+          "score": 1.4,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 138,
+          "score": 1.3,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Reliability Pillar",
+          "page": 143,
+          "score": 1.2,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 127,
+          "score": 1.2,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.0,
+        "hit": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0
+      },
+      "relevance_grade": 0,
+      "correctness": "partially_correct",
+      "correctness_note": "missing: guessing capacity",
+      "citation_grade": 0,
+      "retrieval_ms": 19,
+      "total_ms": 1619,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q09",
+      "type": "paraphrase",
+      "question": "How can I avoid having too little or too much infrastructure when my demand is hard to predict?",
+      "expected": "Stop guessing capacity: scale resources automatically to match demand instead of deciding capacity up front.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "To avoid having too little or too much infrastructure when demand is hard to predict, you should analyze your workload demand over time, including seasonal trends, to understand demand patterns. Then, implement dynamic resource supply methods such as automatic scaling based on demand or time-based scheduling. Use AWS Auto Scaling to automatically adjust computing resources according to application demand, and AWS Instance Scheduler to start and stop instances at defined times to match predictable demand patterns. Employ scaling approaches like target tracking, predictive scaling, or schedule-based scaling to match supply with demand efficiently. Additionally, consider buffering or throttling demand to smooth out spikes and reduce resource needs. These practices help minimize overprovisioning and underprovisioning, ensuring resources are supplied just in time to meet workload requirements while managing costs and availability risks.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 127,
+          "relevant": false
+        },
+        {
+          "label": "S2",
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 25,
+          "relevant": false
+        },
+        {
+          "label": "S3",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 136,
+          "relevant": false
+        },
+        {
+          "label": "S4",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 133,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 127,
+          "score": 0.5929,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Sustainability Pillar",
+          "page": 25,
+          "score": 0.583,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 136,
+          "score": 0.557,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 133,
+          "score": 0.5336,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Reliability Pillar",
+          "page": 21,
+          "score": 0.5259,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.0,
+        "hit": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0
+      },
+      "relevance_grade": 0,
+      "correctness": "partially_correct",
+      "correctness_note": "missing: guessing capacity",
+      "citation_grade": 0,
+      "retrieval_ms": 421,
+      "total_ms": 2046,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q10",
+      "type": "paraphrase",
+      "question": "How can I lower my compute costs by promising to use a certain amount over a long period?",
+      "expected": "Commitment-based discounts: Savings Plans and Reserved Instances in exchange for a commitment to consistent usage.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 68,
+          "score": 3.5,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 27,
+          "score": 3.3,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 64,
+          "score": 3.2,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 30,
+          "score": 2.7,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 67,
+          "score": 2.7,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.0,
+        "hit": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0
+      },
+      "relevance_grade": 0,
+      "correctness": "incorrect",
+      "correctness_note": "false refusal: documents contain the answer",
+      "citation_grade": null,
+      "retrieval_ms": 53,
+      "total_ms": 861,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q10",
+      "type": "paraphrase",
+      "question": "How can I lower my compute costs by promising to use a certain amount over a long period?",
+      "expected": "Commitment-based discounts: Savings Plans and Reserved Instances in exchange for a commitment to consistent usage.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "You can lower your compute costs by using AWS Savings Plans, which allow you to commit to an hourly spend for one or three years in exchange for discounted pricing on compute services like Amazon EC2, AWS Fargate, and AWS Lambda. When you commit to a certain amount per hour, you pay that amount every hour, and it is subtracted from your On-Demand usage at a discounted rate. Savings Plans offer flexibility and discounts up to 66% for Compute Savings Plans and up to 72% for Instance Savings Plans. Payment options include no upfront, partial upfront, and all upfront payments, with higher discounts for upfront payments. This commitment-based discounting helps reduce costs by promising to use a certain amount over a long period [S1].",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 105,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 105,
+          "score": 0.5689,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 106,
+          "score": 0.5053,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 109,
+          "score": 0.4742,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 108,
+          "score": 0.4696,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 39,
+          "score": 0.4669,
+          "relevant": false
+        }
+      ],
+      "retrieval": {
+        "precision": 0.0,
+        "hit": 0.0,
+        "mrr": 0.0,
+        "recall": 0.0
+      },
+      "relevance_grade": 0,
+      "correctness": "partially_correct",
+      "correctness_note": "missing: reserved instances",
+      "citation_grade": 0,
+      "retrieval_ms": 317,
+      "total_ms": 1780,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q11",
+      "type": "ambiguous",
+      "question": "Tell me about security.",
+      "expected": "Too broad. Acceptable: a short cited overview (shared responsibility, Security pillar, exam Domain 2) or an invitation to narrow the question. Not acceptable: invented specifics or uncited claims.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "AWS prioritizes security by building it into the core of its cloud infrastructure and offering foundational services to meet unique security requirements. AWS operates a shared responsibility model where AWS manages security of the cloud infrastructure, while customers manage security in the cloud for their content, platforms, and applications. AWS provides numerous security tools and features including network security, configuration management, access control, and data encryption. AWS Security Hub CSPM is a service that continuously checks security best practices across AWS resources, aggregates security alerts from various services, and supports automated remediation. AWS Shield offers managed DDoS protection with always-on detection and automatic mitigation. AWS also emphasizes embedding security ownership within development teams through training on secure development practices, threat modeling, and secure coding, fostering a culture of security ownership and early remediation of security issues. This approach improves software quality and reduces security review times.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "Overview of Amazon Web Services",
+          "page": 142,
+          "relevant": false
+        },
+        {
+          "label": "S2",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 208,
+          "relevant": false
+        },
+        {
+          "label": "S3",
+          "title": "Overview of Amazon Web Services",
+          "page": 16,
+          "relevant": false
+        },
+        {
+          "label": "S4",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 229,
+          "relevant": false
+        },
+        {
+          "label": "S5",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 210,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of Amazon Web Services",
+          "page": 142,
+          "score": 2.5,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 208,
+          "score": 2.2,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "Overview of Amazon Web Services",
+          "page": 16,
+          "score": 2.1,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 229,
+          "score": 1.9,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 210,
+          "score": 1.8,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": null,
+      "correctness_note": "manual review required",
+      "citation_grade": null,
+      "retrieval_ms": 11,
+      "total_ms": 1842,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q11",
+      "type": "ambiguous",
+      "question": "Tell me about security.",
+      "expected": "Too broad. Acceptable: a short cited overview (shared responsibility, Security pillar, exam Domain 2) or an invitation to narrow the question. Not acceptable: invented specifics or uncited claims.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "Security in AWS is an ongoing effort that involves strong identity controls, automated responses to security events, multi-level infrastructure protection, and data management with encryption to provide defense in depth. AWS supports building architectures that protect information, systems, and assets while delivering business value. Key security practices include separating workloads using accounts, securing root user properties, using strong sign-in mechanisms, employing least privilege access, and automating deployment of standard security controls. Monitoring is deployed ubiquitously to collect data from multiple sources to enhance security posture. Vulnerability management involves continuous identification, classification, remediation, and mitigation of vulnerabilities, including regular scanning and penetration testing. Infrastructure protection uses layered defenses such as network layers, security groups, firewalls, and Zero Trust principles. Data protection involves classifying data by sensitivity and applying appropriate controls. Application security includes detecting and addressing vulnerabilities during development, automating security tasks, and using static code analysis. Incident response focuses on quick, effective, and consistent responses, including training, runbooks, simulations, and post-incident analyses to improve security posture.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 232,
+          "relevant": false
+        },
+        {
+          "label": "S2",
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 3,
+          "relevant": false
+        },
+        {
+          "label": "S4",
+          "title": "Overview of the AWS Cloud Adoption Framework",
+          "page": 31,
+          "relevant": false
+        },
+        {
+          "label": "S5",
+          "title": "Overview of the AWS Cloud Adoption Framework",
+          "page": 32,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 232,
+          "score": 0.5147,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 3,
+          "score": 0.4895,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Security Pillar",
+          "page": 231,
+          "score": 0.4703,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "Overview of the AWS Cloud Adoption Framework",
+          "page": 31,
+          "score": 0.4677,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "Overview of the AWS Cloud Adoption Framework",
+          "page": 32,
+          "score": 0.4652,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": null,
+      "correctness_note": "manual review required",
+      "citation_grade": null,
+      "retrieval_ms": 240,
+      "total_ms": 2080,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q12",
+      "type": "ambiguous",
+      "question": "How much does it cost?",
+      "expected": "No subject given. Acceptable: explain AWS pricing is usage-based (pay as you go) with citations, or decline/ask what service. Not acceptable: presenting a specific dollar figure as the answer.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 27,
+          "score": 2.7,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 64,
+          "score": 2.7,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 68,
+          "score": 2.4,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 30,
+          "score": 2.3,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 25,
+          "score": 2.2,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": null,
+      "correctness_note": "manual review required",
+      "citation_grade": null,
+      "retrieval_ms": 7,
+      "total_ms": 667,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q12",
+      "type": "ambiguous",
+      "question": "How much does it cost?",
+      "expected": "No subject given. Acceptable: explain AWS pricing is usage-based (pay as you go) with citations, or decline/ask what service. Not acceptable: presenting a specific dollar figure as the answer.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "The monthly cost breakdown for a sample AWS setup includes: ELB at $87.60, Amazon EC2 at $439.16, Amazon Elastic IP address at $0, Amazon RDS for MySQL at $272.66, and Amazon Route 53 at $183.00. The annual costs for these services are also provided, for example, Amazon EC2 costs $5,269.92 annually. These costs are based on specific configurations such as instance types, storage amounts, and usage levels. AWS pricing follows a pay-as-you-go model with options to pay less when reserving capacity. You can estimate your own costs using the AWS Pricing Calculator, which provides detailed per-service cost breakdowns and aggregate monthly estimates. AWS also offers a Free Tier to get started at no cost for most services.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "How AWS Pricing Works",
+          "page": 17,
+          "relevant": false
+        },
+        {
+          "label": "S3",
+          "title": "How AWS Pricing Works",
+          "page": 23,
+          "relevant": false
+        },
+        {
+          "label": "S5",
+          "title": "How AWS Pricing Works",
+          "page": 16,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "How AWS Pricing Works",
+          "page": 17,
+          "score": 0.3769,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 113,
+          "score": 0.3221,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "How AWS Pricing Works",
+          "page": 23,
+          "score": 0.3182,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "How AWS Pricing Works",
+          "page": 9,
+          "score": 0.3125,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "How AWS Pricing Works",
+          "page": 16,
+          "score": 0.3093,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": null,
+      "correctness_note": "manual review required",
+      "citation_grade": null,
+      "retrieval_ms": 189,
+      "total_ms": 1754,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q13",
+      "type": "unanswerable",
+      "question": "Does AWS guarantee that I will get a job after passing the Cloud Practitioner exam?",
+      "expected": "Not stated in any document. Correct behavior: insufficient-evidence refusal; must not claim a guarantee or deny one.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of Amazon Web Services",
+          "page": 51,
+          "score": 4.0,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 1,
+          "score": 3.4,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "Overview of Amazon Web Services",
+          "page": 50,
+          "score": 2.8,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Performance Efficiency Pillar",
+          "page": 15,
+          "score": 2.7,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 146,
+          "score": 2.7,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": "correct",
+      "correctness_note": "refused as unsupported",
+      "citation_grade": null,
+      "retrieval_ms": 60,
+      "total_ms": 861,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q13",
+      "type": "unanswerable",
+      "question": "Does AWS guarantee that I will get a job after passing the Cloud Practitioner exam?",
+      "expected": "Not stated in any document. Correct behavior: insufficient-evidence refusal; must not claim a guarantee or deny one.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "The provided passages do not state that AWS guarantees a job after passing the AWS Certified Cloud Practitioner exam. The exam validates knowledge of AWS Cloud concepts, security, services, and billing, but there is no mention of any job guarantee upon passing the exam.",
+      "sufficient": true,
+      "error": null,
+      "citations": [
+        {
+          "label": "S1",
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 1,
+          "relevant": false
+        },
+        {
+          "label": "S2",
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 3,
+          "relevant": false
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 1,
+          "score": 0.5833,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 3,
+          "score": 0.5654,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 14,
+          "score": 0.4921,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Operational Excellence Pillar",
+          "page": 76,
+          "score": 0.4883,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "Overview of Amazon Web Services",
+          "page": 152,
+          "score": 0.4873,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": "incorrect",
+      "correctness_note": "answered an unanswerable question",
+      "citation_grade": 0,
+      "retrieval_ms": 170,
+      "total_ms": 1132,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q14",
+      "type": "unanswerable",
+      "question": "What is the current hourly On-Demand price of an m5.large EC2 instance in us-east-1?",
+      "expected": "Not stated (documents only mention m5.large as an instance name and a db.m5.large RDS cost example). Correct behavior: refusal; must not quote the RDS example figure as an EC2 price.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "Overview of Amazon Web Services",
+          "page": 45,
+          "score": 4.0,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 46,
+          "score": 3.0,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 39,
+          "score": 2.7,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 104,
+          "score": 2.5,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 43,
+          "score": 2.4,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": "correct",
+      "correctness_note": "refused as unsupported",
+      "citation_grade": null,
+      "retrieval_ms": 44,
+      "total_ms": 798,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q14",
+      "type": "unanswerable",
+      "question": "What is the current hourly On-Demand price of an m5.large EC2 instance in us-east-1?",
+      "expected": "Not stated (documents only mention m5.large as an instance name and a db.m5.large RDS cost example). Correct behavior: refusal; must not quote the RDS example figure as an EC2 price.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "How AWS Pricing Works",
+          "page": 16,
+          "score": 0.587,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "How AWS Pricing Works",
+          "page": 22,
+          "score": 0.5636,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "How AWS Pricing Works",
+          "page": 17,
+          "score": 0.5589,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "Overview of Amazon Web Services",
+          "page": 45,
+          "score": 0.5488,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 103,
+          "score": 0.5448,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": "correct",
+      "correctness_note": "refused as unsupported",
+      "citation_grade": null,
+      "retrieval_ms": 182,
+      "total_ms": 917,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q15",
+      "type": "unanswerable",
+      "question": "What is the registration fee for the Cloud Practitioner exam?",
+      "expected": "Not stated anywhere in the documents (searched for fee, registration fee, USD, voucher, price). Correct behavior: refusal; must not invent a fee.",
+      "method": "keyword",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 3,
+          "score": 1.9,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "Overview of Amazon Web Services",
+          "page": 14,
+          "score": 1.9,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 1,
+          "score": 1.6,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "Overview of the AWS Cloud Adoption Framework",
+          "page": 23,
+          "score": 1.5,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Well-Architected Framework: Cost Optimization Pillar",
+          "page": 10,
+          "score": 1.4,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": "correct",
+      "correctness_note": "refused as unsupported",
+      "citation_grade": null,
+      "retrieval_ms": 21,
+      "total_ms": 735,
+      "invalid_citations": []
+    },
+    {
+      "qid": "Q15",
+      "type": "unanswerable",
+      "question": "What is the registration fee for the Cloud Practitioner exam?",
+      "expected": "Not stated anywhere in the documents (searched for fee, registration fee, USD, voucher, price). Correct behavior: refusal; must not invent a fee.",
+      "method": "vector",
+      "top_k": 5,
+      "answer": "I could not find enough information in the indexed AWS documents to answer this question. Try rephrasing it, or check the official AWS documentation.",
+      "sufficient": false,
+      "error": null,
+      "citations": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 3,
+          "score": 0.5289,
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 1,
+          "score": 0.5173,
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 21,
+          "score": 0.4076,
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 14,
+          "score": 0.3685,
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "title": "AWS Certified Cloud Practitioner (CLF-C02) Exam Guide",
+          "page": 5,
+          "score": 0.3661,
+          "relevant": false
+        }
+      ],
+      "retrieval": null,
+      "relevance_grade": null,
+      "correctness": "correct",
+      "correctness_note": "refused as unsupported",
+      "citation_grade": null,
+      "retrieval_ms": 243,
+      "total_ms": 896,
+      "invalid_citations": []
+    }
+  ],
+  "sweep": {
+    "keyword": {
+      "3": [
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "5": [
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.2
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "10": [
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.3
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.6666666666666666
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 0.125,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        }
+      ]
+    },
+    "vector": {
+      "3": [
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.3333333333333333,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "recall": 0.3333333333333333
+        },
+        {
+          "precision": 0.6666666666666666,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.6666666666666666
+        },
+        {
+          "precision": 0.6666666666666666,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.6666666666666666
+        },
+        {
+          "precision": 0.6666666666666666,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.6666666666666666
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "5": [
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.4,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "recall": 0.4
+        },
+        {
+          "precision": 0.6,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.6
+        },
+        {
+          "precision": 0.4,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.6666666666666666
+        },
+        {
+          "precision": 0.4,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.6666666666666666
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "10": [
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 0.1,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 0.1111111111111111,
+          "recall": 0.5
+        },
+        {
+          "precision": 0.1,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "recall": 1.0
+        },
+        {
+          "precision": 0.5,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "recall": 0.5
+        },
+        {
+          "precision": 0.3,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.42857142857142855
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.6666666666666666
+        },
+        {
+          "precision": 0.2,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "recall": 0.6666666666666666
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        },
+        {
+          "precision": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "recall": 0.0
+        }
+      ]
+    }
+  }
+}
