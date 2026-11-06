@@ -75,12 +75,14 @@ if submitted:
                  "keyword retrieval does not need the embedding service.")
         st.stop()
 
+    st.subheader("Answer")
     if answer.sufficient:
-        st.subheader("Answer")
-        st.markdown(answer.text)
+        # Plain text on purpose: model output is influenced by untrusted documents, and any markdown
+        # renderer could auto-load an attacker-chosen image URL. Regex sanitizing alone is bypassable
+        # (reference-style images, protocol-relative URLs), so no markdown parser sees this string.
+        st.text(answer.text)
     else:
-        st.subheader("Answer")
-        st.info(answer.text)
+        st.info(answer.text)  # fixed constant message, not model output
 
     c1, c2, c3 = st.columns(3)
     c1.metric("Retrieval", f"{answer.retrieval_ms} ms")
