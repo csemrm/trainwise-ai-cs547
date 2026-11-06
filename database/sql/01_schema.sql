@@ -52,6 +52,7 @@ CREATE TABLE retrieval_results (
     retrieval_method TEXT NOT NULL CHECK (retrieval_method IN ('keyword', 'vector')),
     rank             INT  NOT NULL CHECK (rank > 0),
     score            DOUBLE PRECISION,
+    cited            BOOLEAN NOT NULL DEFAULT FALSE,   -- passage was cited in the generated answer
     PRIMARY KEY (question_id, chunk_id, retrieval_method)
 );
 

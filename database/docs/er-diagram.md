@@ -51,6 +51,7 @@ erDiagram
         text retrieval_method PK
         int rank
         float score
+        boolean cited
     }
     evaluation_results {
         int evaluation_id PK

@@ -9,41 +9,15 @@ import pytest
 from mcp.client import Client
 from mcp.client.stdio import StdioServerParameters
 
-from ingestion.chunk import Chunk
-from ingestion.index import index_chunks
-from ingestion.load import DocumentMeta, load_document, upsert_topics
 from mcp_server.server import Services, create_server
-from retrieval.vector_store import get_collection
-from tests.fakes import FakeEmbedder
+from tests.fakes import SECURITY_TEXTS
 
 ROOT = Path(__file__).resolve().parent.parent
 
-SECURITY_TEXTS = [
-    "The shared responsibility model divides security duties between AWS and the customer.",
-    "AWS Identity and Access Management controls who can access which resources.",
-    "Encryption at rest and in transit protects customer data.",
-]
-
-
-def make_chunks(texts, prefix, start_page=1, per_page=1):
-    return [
-        Chunk(i, start_page + i // per_page, f"Section {chr(65 + (i // per_page) % 26)}", t, 10, f"{prefix}-{i:05d}")
-        for i, t in enumerate(texts)
-    ]
-
 
 @pytest.fixture
-def env(db, tmp_path):
-    upsert_topics(db, [{"code": "T1", "title": "Security", "category": "exam_domain"}])
-    load_document(db, DocumentMeta("sec.pdf", "Security Doc", "security", ["T1"]), "corpus/raw/sec.pdf",
-                  "a" * 64, make_chunks(SECURITY_TEXTS, "sec"))
-    long_texts = [f"Pricing paragraph number {i} about on-demand instances." for i in range(25)]
-    load_document(db, DocumentMeta("price.pdf", "Pricing Doc", "pricing", ["T1"]), "corpus/raw/price.pdf",
-                  "b" * 64, make_chunks(long_texts, "price", per_page=5))
-    embedder = FakeEmbedder()
-    collection = get_collection("fake", path=str(tmp_path / "chroma"))
-    index_chunks(db, collection, embedder)
-    return Services(connect_fn=lambda: nullcontext(db), embedder=embedder, collection=collection)
+def env(corpus):
+    return Services(connect_fn=lambda: nullcontext(corpus.db), embedder=corpus.embedder, collection=corpus.collection)
 
 
 def call(services_or_server, tool, args=None):
