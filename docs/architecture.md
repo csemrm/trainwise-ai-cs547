@@ -1,6 +1,8 @@
 # Architecture
 
-Diagrams are Mermaid (render on GitHub, VS Code with a Mermaid extension, or mermaid.live) so they stay in version control. For slides, export them as PNG/SVG from mermaid.live.
+**Print-ready versions** (architecture, request flows, physical and conceptual ER diagrams, constraints) are in `docs/diagrams/trainwise-diagrams.pdf`, with one SVG per page for slides; rebuild with `python3 docs/diagrams/build_diagrams.py` (needs Google Chrome).
+
+Diagrams below are Mermaid (render on GitHub, VS Code with a Mermaid extension, or mermaid.live) so they stay in version control. For slides, export them as PNG/SVG from mermaid.live.
 
 ## System overview
 

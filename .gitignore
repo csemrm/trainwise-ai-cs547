@@ -12,3 +12,5 @@ corpus/raw/
 *.original.pdf
 # local git worktrees
 .claude/worktrees/
+# generated print source for the diagram PDF
+docs/diagrams/trainwise-diagrams.html

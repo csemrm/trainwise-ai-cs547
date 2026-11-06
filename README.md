@@ -54,7 +54,7 @@ Shortcuts: `make help` lists them (`make test`, `make lint`, `make up`, `make in
 
 ## Documentation
 
-[Technical report](docs/technical-report.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Demo script](docs/demo-script.md) · [Slide outline](docs/slides-outline.md) · [Grading guide](docs/grading-guide.md) · [Rehearsal checklist](docs/rehearsal-checklist.md) · [Proposal addendum](docs/proposal-addendum.md) · [Versions](docs/versions.md) · [Corpus manifest](corpus/MANIFEST.md) · [Contributor notes for AI assistants](CLAUDE.md)
+[Technical report](docs/technical-report.md) · [Architecture and ER diagrams (PDF)](docs/diagrams/trainwise-diagrams.pdf) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Demo script](docs/demo-script.md) · [Slide outline](docs/slides-outline.md) · [Grading guide](docs/grading-guide.md) · [Rehearsal checklist](docs/rehearsal-checklist.md) · [Proposal addendum](docs/proposal-addendum.md) · [Versions](docs/versions.md) · [Corpus manifest](corpus/MANIFEST.md) · [Contributor notes for AI assistants](CLAUDE.md)
 
 ## Important notes
 
