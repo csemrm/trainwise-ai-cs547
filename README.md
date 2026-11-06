@@ -1,0 +1,59 @@
+# TrainWise AI
+
+A citation-grounded question-answering assistant for AWS Cloud Practitioner topics, built for **CS 547 Advanced Database Systems, Project 2**. It answers only from 11 public AWS documents, shows which passages support each answer, says so when the documents do not contain an answer, and exposes search through an MCP server.
+
+**Group 2:** Md Al Amin (162995) · Md Mostafizur Rahman (164069) · Naveena Thalari (164023) · Samrah Hiba (164189)
+
+Stack: PostgreSQL 16 (metadata, full-text baseline, logs) · ChromaDB (vectors) · OpenAI `text-embedding-3-small` and `gpt-4.1-mini` · Streamlit · MCP (Python SDK 2.x) · Docker Compose · pytest.
+
+## Quick start (Docker)
+
+Prerequisites: Docker, an OpenAI API key, `curl`.
+
+```
+cp .env.example .env                       # set POSTGRES_PASSWORD and OPENAI_API_KEY
+corpus/download.sh                         # downloads and hash-verifies the 11 AWS PDFs into corpus/raw (git-ignored)
+docker compose up -d postgres              # schema loads automatically on first start
+docker compose run --rm app python -m ingestion.load     # documents, topics, chunks -> PostgreSQL
+docker compose run --rm app python -m ingestion.index    # embeddings -> ChromaDB (about a cent)
+docker compose up -d app                   # open http://localhost:8501
+```
+
+MCP server on demand: `docker compose run --rm -T mcp`. In Claude Code, `.mcp.json` registers it (see [mcp_server/README.md](mcp_server/README.md)).
+
+## Local development
+
+```
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+docker compose up -d postgres
+.venv/bin/python -m pytest -q                              # 127 tests; need PostgreSQL, no API calls or cost
+.venv/bin/python -m ingestion.load && .venv/bin/python -m ingestion.index
+.venv/bin/python -m rag.ask "Who patches the guest OS on EC2?"
+.venv/bin/python -m streamlit run app/streamlit_app.py
+.venv/bin/python -m evaluation.run                         # 15-question evaluation (a few cents)
+```
+
+## Layout
+
+| Path | Purpose |
+|---|---|
+| `corpus/` | Catalog, manifest (sources, hashes, licensing), download script |
+| `database/` | SQL schema and indexes, ER diagram |
+| `ingestion/` | Extract, clean, chunk, load into PostgreSQL, index into ChromaDB |
+| `retrieval/` | Keyword and vector search, document lookup (shared by every client) |
+| `rag/` | Grounded answers, citation validation, logging |
+| `mcp_server/` | MCP server (`search_documents`, `get_document`, `list_documents`) |
+| `app/` | Streamlit UI |
+| `evaluation/` | Annotated question set, metrics, runner, results |
+| `docs/` | Technical report, architecture, evaluation, demo script, slide outline |
+| `tests/` | Pytest suite with fake embedder and fake LLM |
+
+## Documentation
+
+[Technical report](docs/technical-report.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md) · [Demo script](docs/demo-script.md) · [Slide outline](docs/slides-outline.md) · [Corpus manifest](corpus/MANIFEST.md) · [Contributor notes for AI assistants](CLAUDE.md)
+
+## Important notes
+
+- Answers come from public AWS documents and can be incomplete or wrong. This is an academic prototype, not AWS guidance. Verify against the cited passages.
+- `.env` holds secrets and is git-ignored. Never commit it. The AWS PDFs are not committed either.
+- A third-party "practice exam" PDF is intentionally not used (copyrighted exam content).

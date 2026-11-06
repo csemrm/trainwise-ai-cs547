@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Early scaffold (CS 547 Project 2, final due 2026-12-03): Docker Postgres, schema/ER diagram, corpus manifest exist; ingestion, retrieval, MCP, RAG, UI are not built. No lint or test commands exist yet; do not assume any. Once scaffolding lands, add the real setup/run/test commands (including single-test invocation) here.
+Feature-complete prototype (CS 547 Project 2, final due 2026-12-03): ingestion, retrieval, MCP server, RAG, Streamlit UI, evaluation, Docker packaging and docs are built and tested (127 pytest tests). Remaining work is team review of grades and slides, not code. No linter is configured. See `README.md` and `docs/technical-report.md`.
 
-The proposal is the source of truth for requirements. Read it with:
+The original proposal (`.docx`) is the starting point for requirements, but it is superseded where `docs/technical-report.md` section 13 lists deviations (notably the AWS corpus instead of synthetic documents). Read it with:
 
 ```
 unzip -p TrainWise_AI_CS547_Project_2_Proposal.docx word/document.xml | sed -e 's/<\/w:p>/\n/g' -e 's/<[^>]*>//g'
@@ -24,6 +24,8 @@ Assignment rubric (Project 2): needs ≥2 MCP tools, 5 demo questions (direct, m
 cp .env.example .env   # set POSTGRES_PASSWORD, OPENAI_API_KEY
 docker compose up -d   # Postgres 16; schema in database/sql/ loads on first start of an empty volume
 ```
+Docker (same image for all app services; `Dockerfile`, `.dockerignore`): `app` (Streamlit on :8501) and profile-gated `mcp` (stdio, `docker compose run --rm -T mcp`) share `x-app` config: `env_file: .env`, `POSTGRES_HOST=postgres`, Chroma in the named volume `chroma` (`/app/chroma_data`, separate from a host `./chroma_data`), `./corpus` mounted read-only. Run one-off jobs with `docker compose run --rm app python -m ingestion.load` / `ingestion.index`. Raw PDFs and `.env` are never baked into the image.
+
 Python (3.12, venv in git-ignored `.venv`):
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
