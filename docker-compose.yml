@@ -21,7 +21,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-trainwise}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432" # loopback only: not reachable from the network
     volumes:
       - pgdata:/var/lib/postgresql/data
       # scripts run once, in filename order, on first start of an empty volume
@@ -36,7 +36,9 @@ services:
   app:
     <<: *app
     ports:
-      - "${APP_PORT:-8501}:8501"
+      # loopback only: the UI has no authentication and every question spends OpenAI credits.
+      # To share it, put an authenticating reverse proxy in front instead of widening this binding.
+      - "127.0.0.1:${APP_PORT:-8501}:8501"
 
   # MCP stdio server, started on demand by an MCP client:
   #   docker compose run --rm -T mcp

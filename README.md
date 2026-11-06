@@ -21,6 +21,8 @@ docker compose up -d app                   # open http://localhost:8501
 
 MCP server on demand: `docker compose run --rm -T mcp`. In Claude Code, `.mcp.json` registers it (see [mcp_server/README.md](mcp_server/README.md)).
 
+Security note: PostgreSQL and the UI are published on `127.0.0.1` only. The UI has no authentication and each question spends OpenAI credits, so do not expose it to a network without an authenticating reverse proxy.
+
 ## Local development
 
 ```
