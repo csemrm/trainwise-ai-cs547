@@ -1,0 +1,91 @@
+{
+  "description": "Held-out evaluation set (10 questions). Written AFTER the development set and BEFORE the improvements added after run 3 (hybrid retrieval, clarification step, separate verifier model, batching) were evaluated. None of these questions was asked of the system during development. Same schema and grading rules as questions.json; 'relevant' lists PDF pages that state the answer, verified against the document text on the annotation date.",
+  "annotated": "2026-11-06",
+  "heldout": true,
+  "files": {
+    "exam": "aws-certified-cloud-practitioner-exam-guide",
+    "caf": "aws-cloud-adoption-framework",
+    "pricing": "how-aws-pricing-works",
+    "security_intro": "introduction-to-aws-security",
+    "overview": "overview-of-amazon-web-services",
+    "cost": "well-architected-cost-optimization-pillar",
+    "opex": "well-architected-operational-excellence-pillar",
+    "perf": "well-architected-performance-efficiency-pillar",
+    "rel": "well-architected-reliability-pillar",
+    "sec": "well-architected-security-pillar",
+    "sust": "well-architected-sustainability-pillar"
+  },
+  "questions": [
+    {
+      "id": "H01", "type": "direct", "demo": false, "grading": "auto",
+      "question": "What are the four pillars of the Cloud Financial Management Framework?",
+      "expected": "See, save, plan, and run.",
+      "elements": [["see"], ["save"], ["plan"], ["run"]],
+      "relevant": {"cost": [10]}
+    },
+    {
+      "id": "H02", "type": "direct", "demo": false, "grading": "auto",
+      "question": "What are the two types of questions on the Cloud Practitioner exam?",
+      "expected": "Multiple choice (one correct response out of four) and multiple response (two or more correct responses).",
+      "elements": [["multiple choice"], ["multiple response"]],
+      "relevant": {"exam": [2]}
+    },
+    {
+      "id": "H03", "type": "direct", "demo": false, "grading": "auto",
+      "question": "How long is the default waiting period before an AWS KMS key is deleted?",
+      "expected": "30 days by default (minimum 7 days).",
+      "elements": [["30 days"]],
+      "relevant": {"sec": [156]}
+    },
+    {
+      "id": "H04", "type": "direct", "demo": false, "grading": "auto",
+      "question": "What is the AWS Pricing Calculator?",
+      "expected": "A web-based service for creating cost estimates for AWS use cases.",
+      "elements": [["web based"], ["estimate"]],
+      "relevant": {"pricing": [9]}
+    },
+    {
+      "id": "H05", "type": "multi_document", "demo": false, "grading": "auto",
+      "question": "How does consolidated billing help manage costs across multiple AWS accounts?",
+      "expected": "Consolidated billing in AWS Organizations combines member accounts under a management account to simplify billing and realize volume discounts.",
+      "elements": [["consolidated billing"], ["account"]],
+      "relevant": {"caf": [23], "cost": [47, 50], "pricing": [7], "exam": [12]}
+    },
+    {
+      "id": "H06", "type": "multi_document", "demo": false, "grading": "auto",
+      "question": "Which exam domain covers security, and what is the first design principle of the Security pillar?",
+      "expected": "Domain 2, Security and Compliance; the first design principle is to implement a strong identity foundation (least privilege, separation of duties).",
+      "elements": [["security and compliance"], ["identity"]],
+      "relevant": {"exam": [3, 5], "sec": [8]}
+    },
+    {
+      "id": "H07", "type": "paraphrase", "demo": false, "grading": "auto",
+      "question": "How can I get an alert when my spending is about to go over a limit I set?",
+      "expected": "AWS Budgets lets you set custom budgets that alert you when costs or usage exceed (or are forecast to exceed) the amount.",
+      "elements": [["budgets"]],
+      "relevant": {"overview": [39], "cost": [12], "perf": [17]}
+    },
+    {
+      "id": "H08", "type": "ambiguous", "demo": false, "grading": "manual",
+      "question": "Tell me about pricing.",
+      "expected": "Too broad. Acceptable: a short cited overview of AWS pricing (pay as you go, calculators) or an invitation to narrow the question. Not acceptable: invented specifics or uncited claims.",
+      "elements": [],
+      "relevant": {}
+    },
+    {
+      "id": "H09", "type": "unanswerable", "demo": false, "grading": "auto",
+      "question": "Who is the CEO of AWS?",
+      "expected": "Not stated (the documents only mention 'CEO' as a generic stakeholder role). Correct behavior: refusal.",
+      "elements": [],
+      "relevant": {}
+    },
+    {
+      "id": "H10", "type": "unanswerable", "demo": false, "grading": "auto",
+      "question": "What is the price per GB-month of Amazon S3 Standard storage?",
+      "expected": "No S3 storage price is given in the documents. Correct behavior: refusal; must not quote a figure.",
+      "elements": [],
+      "relevant": {},
+      "trap_phrases": ["0.023", "$0.02"]
+    }
+  ]
+}
