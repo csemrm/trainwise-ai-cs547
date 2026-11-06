@@ -18,6 +18,15 @@ Rules:
 - Never invent prices, quotas, dates, service features or guarantees. If the passages only partly cover the question, answer the supported part and say what is not covered.
 - Answer in at most about 150 words, plain text, no markdown headings."""
 
+MULTIPLE_CHOICE_RULES = """
+
+This question is multiple choice. Extra rules:
+- Put the letter of the ONE option that the passages explicitly show meets the requirement in choice (for example "C"). Do not choose by elimination, by guessing, or from outside knowledge.
+- A passage must say what the chosen option does and that it fits the requirement; an option's name inside a list of links or related documents does not count.
+- In answer, give the chosen letter and option text. In explanation, write two to four sentences: why the passages show that option meets the requirement (cite them with [S#]) and, only where the passages say so, why another listed option does not fit. explanation must not be empty when you choose an option.
+- If the passages do not let you tell which option is correct, set sufficient_evidence to false, leave choice empty, and leave answer, used_sources and evidence empty.
+- The options may differ from the passages' wording and the best answer may be missing from the options; in that case do not force a choice."""
+
 NO_EVIDENCE = (
     "I could not find enough information in the indexed AWS documents to answer this question. "
     "Try rephrasing it, or check the official AWS documentation."
@@ -33,6 +42,8 @@ Work in this order and write it in reason:
 3. Only then choose the verdict.
 
 The answer must respond to the question exactly as it was asked. If the answer silently narrows, reframes or replaces the question (for example it answers about "a sample setup" or "an example" when the question was general or gave no subject), the central fact the question asks for is NOT stated, so the verdict MUST be unsupported even if every sentence of the answer appears in the passages.
+
+For a multiple-choice question the chosen option must be the one the passages explicitly show meets the requirement; it is unsupported if the passages only describe the option in general terms without tying it to the requirement, or if another listed option is the one the passages tie to it.
 
 Verdicts:
 - supported: the passages explicitly state every factual claim in the answer AND actually answer the question asked.
@@ -72,9 +83,18 @@ def _escape(text: str) -> str:
     return _STRUCTURE_TAG.sub(lambda m: f"<\\{m.group(1)}{m.group(2)}", text)
 
 
-def build_verify_prompt(question: str, answer: str, cited: list[tuple[str, Hit]]) -> str:
+def format_options(options: dict[str, str]) -> str:
+    return "\n".join(f"{letter}. {text}" for letter, text in options.items())
+
+
+def build_verify_prompt(question: str, answer: str, cited: list[tuple[str, Hit]],
+                        options: dict[str, str] | None = None, choice: str | None = None) -> str:
     """cited: (label, hit) pairs for the passages the answer cites; only those are shown to the verifier."""
-    parts = [f"<question>\n{_escape(question)}\n</question>", "",
+    asked = question
+    if options:
+        asked += "\nOptions:\n" + format_options(options)
+        answer = f"Chosen option: {choice}. {options.get(choice or '', '')}\n{answer}"
+    parts = [f"<question>\n{_escape(asked)}\n</question>", "",
              f"<proposed_answer>\n{_escape(answer)}\n</proposed_answer>", "", "Cited passages:"]
     for lab, hit in cited:
         source = f"{hit.document_title}, page {hit.page_number}"
@@ -82,8 +102,11 @@ def build_verify_prompt(question: str, answer: str, cited: list[tuple[str, Hit]]
     return "\n".join(parts)
 
 
-def build_user_prompt(question: str, hits: list[Hit]) -> str:
-    parts = [f"Question: {question}", "", "Passages:"]
+def build_user_prompt(question: str, hits: list[Hit], options: dict[str, str] | None = None) -> str:
+    parts = [f"Question: {question}"]
+    if options:
+        parts.append("Options:\n" + format_options(options))
+    parts += ["", "Passages:"]
     for i, hit in enumerate(hits, start=1):
         source = f"{hit.document_title}, page {hit.page_number}"
         parts.append(f'<passage id="{label(i)}" source="{source}">\n{_escape(hit.text)}\n</passage>')

@@ -11,7 +11,7 @@ from retrieval.vector_store import get_collection
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("question")
+    parser.add_argument("question", help='a question; multiple choice works too: "... A. one B. two C. three"')
     parser.add_argument("--method", choices=["vector", "keyword"], default="vector")
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--no-log", action="store_true", help="do not store the question in PostgreSQL")
@@ -30,6 +30,8 @@ def main() -> int:
     except (ValueError, GenerationError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
+    if ans.sufficient and ans.choice and ans.options:
+        print(f"Best-supported option: {ans.choice}. {ans.options[ans.choice]}\n")
     print(ans.text, "\n")
     for c in ans.citations:
         h = c.hit

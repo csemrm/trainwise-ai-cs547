@@ -19,6 +19,8 @@ ANSWER_SCHEMA = {
                 "sufficient_evidence": {"type": "boolean"},
                 "answer": {"type": "string"},
                 "used_sources": {"type": "array", "items": {"type": "string"}},
+                "choice": {"type": "string"},  # letter of the chosen option for multiple-choice questions, else ""
+                "explanation": {"type": "string"},  # multiple choice: why the passages support the choice, else ""
                 "evidence": {
                     "type": "array",
                     "items": {
@@ -29,7 +31,7 @@ ANSWER_SCHEMA = {
                     },
                 },
             },
-            "required": ["sufficient_evidence", "answer", "used_sources", "evidence"],
+            "required": ["sufficient_evidence", "answer", "used_sources", "choice", "explanation", "evidence"],
             "additionalProperties": False,
         },
     },

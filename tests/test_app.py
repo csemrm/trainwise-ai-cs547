@@ -124,6 +124,26 @@ def test_long_questions_show_the_rewritten_queries_and_can_opt_out(make_app):
     assert gen2.rewrite_calls == []
 
 
+def test_multiple_choice_question_shows_the_best_supported_option(make_app):
+    import re
+
+    class ChoiceGenerator(FakeGenerator):
+        def generate(self, system, user):
+            label = next(lab for lab, body in re.findall(r'<passage id="(S\d+)"[^>]*>\n([^<]*)', user) if "divides security" in body)
+            self.response = {"sufficient_evidence": True, "answer": f"B. The shared responsibility model [{label}]",
+                             "used_sources": [label], "choice": "B", "explanation": f"Duties are divided [{label}].",
+                             "evidence": [{"label": label, "quote": QUOTE_S1}]}
+            return super().generate(system, user)
+
+    at = make_app(ChoiceGenerator())
+    at.sidebar.radio[0].set_value("keyword")  # deterministic retrieval with the toy corpus
+    ask(at, "Which concept divides security duties between AWS and the customer? "
+            "A. Auto Scaling B. The shared responsibility model C. Reserved Instances D. Spot Instances")
+    assert any(t.value == "Best-supported option: B. The shared responsibility model" for t in at.text)
+    assert any("Duties are divided" in t.value for t in at.text)
+    assert any(QUOTE_S1 in t.value for t in at.text)
+
+
 def test_question_is_logged_by_default(make_app, corpus):
     ask(make_app(FakeGenerator(GOOD)), "shared responsibility model security AWS")
     assert corpus.db.execute("SELECT count(*) FROM questions").fetchone()[0] == 1

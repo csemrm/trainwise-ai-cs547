@@ -91,6 +91,8 @@ if submitted:
         st.stop()
 
     st.subheader("Answer")
+    if answer.sufficient and answer.choice and answer.options:
+        st.text(f"Best-supported option: {answer.choice}. {answer.options[answer.choice]}")  # plain text
     if answer.sufficient:
         # Plain text on purpose: model output is influenced by untrusted documents, and any markdown
         # renderer could auto-load an attacker-chosen image URL. Regex sanitizing alone is bypassable

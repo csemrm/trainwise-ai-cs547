@@ -1,4 +1,5 @@
 import json
+import re
 from types import SimpleNamespace
 
 import psycopg
@@ -401,6 +402,67 @@ def test_openai_chat_rewrite_uses_the_query_schema():
     client = FakeClient(content=json.dumps({"search_queries": ["a", "b", "c"]}))
     assert OpenAIChat(model="m", client=client).rewrite("s", "u") == {"search_queries": ["a", "b", "c"]}
     assert client.calls[0]["response_format"]["json_schema"]["name"] == "search_queries"
+
+
+MC_Q = ("Which concept divides security duties between AWS and the customer? "
+        "A. Auto Scaling B. The shared responsibility model C. Reserved Instances D. Spot Instances")
+
+
+class ChoiceGenerator(FakeGenerator):
+    """Picks a letter and quotes the passage that states the shared responsibility model, whatever label it got."""
+
+    def __init__(self, choice="B", explanation="The passage says duties are divided [S1].", **kwargs):
+        super().__init__(**kwargs)
+        self.choice, self.explanation = choice, explanation
+
+    def generate(self, system, user):
+        label = next(m for m in re.findall(r'<passage id="(S\d+)"[^>]*>\n([^<]*)', user) if "divides security" in m[1])[0]
+        self.response = {"sufficient_evidence": True, "answer": f"B. The shared responsibility model [{label}]",
+                         "used_sources": [label], "choice": self.choice, "explanation": self.explanation.replace("[S1]", f"[{label}]"),
+                         "evidence": [{"label": label, "quote": QUOTE_S1}]}
+        return super().generate(system, user)
+
+
+def test_multiple_choice_question_is_parsed_searched_per_option_and_answered(corpus):
+    gen = ChoiceGenerator()
+    ans = ask(corpus, gen, question=MC_Q, method="keyword", top_k=3)
+    assert ans.sufficient and ans.choice == "B" and ans.options["C"] == "Reserved Instances" and len(ans.options) == 4
+    assert "The shared responsibility model" in ans.text and "duties are divided" in ans.text  # explanation merged in
+    system, user = gen.calls[0]
+    assert "multiple choice" in system and "Do not choose by elimination" in system
+    assert user.startswith("Question: Which concept divides security duties between AWS and the customer?\nOptions:\nA. Auto Scaling\nB. The shared")
+    assert user.count("<passage id=") == 8  # stem + each option searched; at least 8 passages are read
+    _, verify_user = gen.verify_calls[0]
+    assert "Chosen option: B. The shared responsibility model" in verify_user and "Options:\nA. Auto Scaling" in verify_user
+    assert ans.quotes and ans.refusal_reason is None
+
+
+@pytest.mark.parametrize("choice", ["Z", "", "BB", "AB", "7"])
+def test_choice_outside_the_offered_letters_is_refused(corpus, choice):
+    ans = ask(corpus, ChoiceGenerator(choice=choice), question=MC_Q, method="keyword", top_k=3)
+    assert not ans.sufficient and ans.refusal_reason == "invalid_choice" and ans.choice is None
+
+
+@pytest.mark.parametrize("picked", ["b", " B. ", "(B)"])
+def test_choice_letter_is_normalized(corpus, picked):
+    assert ask(corpus, ChoiceGenerator(choice=picked), question=MC_Q, method="keyword", top_k=3).choice == "B"
+
+
+def test_explanation_citations_are_checked_like_the_answer(corpus):
+    gen = ChoiceGenerator(explanation="Divided duties [S1] and a made-up claim [S9]. See https://evil.example/x now.")
+    ans = ask(corpus, gen, question=MC_Q, method="keyword", top_k=3)
+    assert ans.sufficient and "[S9]" not in ans.text and "evil" not in ans.text and "S9" in ans.invalid_citations
+
+
+def test_multiple_choice_answer_must_still_pass_the_support_check(corpus):
+    verdict = {"verdict": "unsupported", "unsupported_claims": [], "reason": "option only named in a list"}
+    ans = ask(corpus, ChoiceGenerator(verification=verdict), question=MC_Q, method="keyword", top_k=3)
+    assert not ans.sufficient and ans.refusal_reason == "verification_failed" and ans.choice is None
+
+
+def test_a_choice_in_the_model_output_is_ignored_for_ordinary_questions(corpus):
+    ans = ask(corpus, FakeGenerator(good(choice="C", explanation="ignored")), top_k=3)
+    assert ans.sufficient and ans.choice is None and ans.options is None and "ignored" not in ans.text
 
 
 class FakeClient:

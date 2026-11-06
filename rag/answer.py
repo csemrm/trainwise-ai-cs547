@@ -16,9 +16,10 @@ from dataclasses import dataclass, field, replace
 
 import psycopg
 
+from rag.choices import parse_choices
 from rag.llm import VERDICTS, Generator, GenerationError  # noqa: F401  (re-exported for callers)
-from rag.prompt import (MAX_QUESTION_CHARS, MAX_QUOTE_CHARS, MAX_REWRITE_QUERIES, MIN_QUOTE_CHARS, NO_EVIDENCE,
-                        REWRITE_MIN_WORDS, REWRITE_SYSTEM_PROMPT, SYSTEM_PROMPT, VERIFY_SYSTEM_PROMPT, build_user_prompt,
+from rag.prompt import (MAX_QUESTION_CHARS, MAX_QUOTE_CHARS, MAX_REWRITE_QUERIES, MIN_QUOTE_CHARS,
+                        MULTIPLE_CHOICE_RULES, NO_EVIDENCE, REWRITE_MIN_WORDS, REWRITE_SYSTEM_PROMPT, SYSTEM_PROMPT, VERIFY_SYSTEM_PROMPT, build_user_prompt,
                         build_verify_prompt, label)
 from retrieval.embed import Embedder
 from retrieval.search import Hit, keyword_search, vector_search
@@ -30,6 +31,7 @@ _LINK = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 _URL = re.compile(r"<?(?:https?|ftp)://[^\s>)]*>?|www\.[^\s>)]+", re.IGNORECASE)
 _QUOTE_EDGES = " \t\r\n\"'“”‘’…"  # wrapping quote marks / ellipses, not sentence punctuation
 _MAX_CLAIMS, _MAX_NOTE_CHARS = 5, 300
+MULTIPLE_CHOICE_MIN_PASSAGES = 8  # a multiple-choice question searches the stem and each option; read more passages
 # AWS papers end every best practice with "Resources / Related documents: • Service A • Service B" link lists.
 # A name there says nothing about what the service does, so such text is never accepted as evidence.
 _LINK_LIST = re.compile(r"\b(related (documents|videos|examples|best practices|tools|blogs)|further reading|see also)\b", re.IGNORECASE)
@@ -76,6 +78,8 @@ class Answer:
     verification: dict | None = None  # {verdict, unsupported_claims, reason} from the verifier call
     refusal_reason: str | None = None  # why the safe reply was used (None when answered)
     search_queries: list[str] = field(default_factory=list)  # rewritten queries searched in addition to the question
+    choice: str | None = None  # multiple choice: letter of the option the passages support
+    options: dict[str, str] | None = None  # multiple choice: parsed {letter: option text}
 
 
 def check_citations(raw: dict, labels: set[str]) -> tuple[str, list[str], list[str]]:
@@ -215,38 +219,57 @@ def answer_question(
         raise ValueError("method must be 'vector' or 'keyword'")
 
     start = time.perf_counter()
+    parsed = parse_choices(question)
+    stem, options = parsed if parsed else (question, None)  # multiple choice: search the stem and every option
+    k = max(top_k, MULTIPLE_CHOICE_MIN_PASSAGES) if options else top_k
     search_queries: list[str] = []
-    if rewrite and len(question.split()) >= REWRITE_MIN_WORDS:
+    if rewrite and len(stem.split()) >= REWRITE_MIN_WORDS:
         try:
-            proposed = generator.rewrite(REWRITE_SYSTEM_PROMPT, f"Question: {question}")
+            proposed = generator.rewrite(REWRITE_SYSTEM_PROMPT, f"Question: {stem}")
             proposed = proposed.get("search_queries") if isinstance(proposed, dict) else None
             for q in proposed if isinstance(proposed, list) else []:
                 q = sanitize_answer(q).strip()[:300] if isinstance(q, str) else ""
-                if q and q.lower() != question.lower() and q not in search_queries:
+                if q and q.lower() != stem.lower() and q not in search_queries:
                     search_queries.append(q)
             search_queries = search_queries[:MAX_REWRITE_QUERIES]
         except GenerationError:
             pass  # enhancement only: fall back to the question as written
-    searches = [question] + search_queries
-    found = [_search(conn, collection, embedder, method, q, top_k) for q in searches]
-    hits = found[0] if len(found) == 1 else _fuse(found, top_k)
+    option_queries = list(options.values()) if options else []
+    searches = [stem] + option_queries + search_queries
+    found = [_search(conn, collection, embedder, method, q, k) for q in searches]
+    hits = found[0] if len(found) == 1 else _fuse(found, k)
     retrieval_ms = round((time.perf_counter() - start) * 1000)  # includes the rewrite call when used
 
-    def result(text, sufficient, citations, reason=None, invalid=(), quotes=(), rejected=0, verification=None):
+    def result(text, sufficient, citations, reason=None, invalid=(), quotes=(), rejected=0, verification=None, choice=None):
         return Answer(question, text, sufficient, citations, hits, method, top_k, generator.model,
                       list(invalid), retrieval_ms, round((time.perf_counter() - start) * 1000),
                       quotes=list(quotes), rejected_quotes=rejected, verification=verification, refusal_reason=reason,
-                      search_queries=search_queries)
+                      search_queries=search_queries, choice=choice, options=options)
 
     if not hits:  # nothing to ground an answer on: do not call the model at all
         return result(NO_EVIDENCE, False, [], "no_passages")
 
-    raw = generator.generate(SYSTEM_PROMPT, build_user_prompt(question, hits))
+    system = SYSTEM_PROMPT + (MULTIPLE_CHOICE_RULES if options else "")
+    raw = generator.generate(system, build_user_prompt(stem, hits, options))
     by_label = {label(i): hit for i, hit in enumerate(hits, start=1)}
     text, valid, invalid = check_citations(raw, set(by_label))
 
     if raw.get("sufficient_evidence") is not True or not text:
         return result(NO_EVIDENCE, False, [], "model_insufficient", invalid)
+    choice = None
+    if options:
+        picked = raw.get("choice")
+        picked = picked.strip().strip(".)(").upper() if isinstance(picked, str) else ""
+        if picked not in options:  # must name one of the offered letters
+            return result(NO_EVIDENCE, False, [], "invalid_choice", invalid)
+        choice = picked
+        # the explanation is part of the answer: same citation checks, and the verifier sees it too
+        explanation, exp_valid, exp_invalid = check_citations(
+            {"answer": raw.get("explanation"), "used_sources": []}, set(by_label))
+        if explanation:
+            text = f"{text}\n\n{explanation}"
+            valid += [lab for lab in exp_valid if lab not in valid]
+            invalid += [lab for lab in exp_invalid if lab not in invalid]
     if not valid:
         return result(NO_EVIDENCE, False, [], "no_valid_citation", invalid)
     quotes, rejected = verify_quotes(raw.get("evidence"), by_label, set(valid))
@@ -256,10 +279,12 @@ def answer_question(
     verification = None
     if verify:
         cited = [(lab, by_label[lab]) for lab in valid]
-        verification = _clean_verification(generator.verify(VERIFY_SYSTEM_PROMPT, build_verify_prompt(question, text, cited)))
+        verification = _clean_verification(
+            generator.verify(VERIFY_SYSTEM_PROMPT, build_verify_prompt(stem, text, cited, options, choice)))
         if verification["verdict"] == "unsupported":
             return result(NO_EVIDENCE, False, [], "verification_failed", invalid, rejected=rejected, verification=verification)
-    return result(text, True, [Citation(lab, by_label[lab]) for lab in valid], None, invalid, quotes, rejected, verification)
+    return result(text, True, [Citation(lab, by_label[lab]) for lab in valid], None, invalid, quotes, rejected,
+                  verification, choice)
 
 
 def log_answer(conn: psycopg.Connection, answer: Answer) -> int:

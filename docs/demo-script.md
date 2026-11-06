@@ -23,6 +23,10 @@ Use the sidebar to switch between **Vector** and **Keyword** for each, because t
 
 If time allows, also try `What is the registration fee for the Cloud Practitioner exam?` (both methods refused in the official runs) to show the safe path working.
 
+### Bonus: the same question as multiple choice
+
+Paste the question followed by `A. AWS Cost Explorer`, `B. AWS Budgets`, `C. AWS Pricing Calculator`, `D. AWS Trusted Advisor` (one per line). Expected: "Best-supported option: C. AWS Pricing Calculator", an explanation, and the exact quote from How AWS Pricing Works p.9 ("...AWS Pricing Calculator can help with calculating the total cost of ownership."). If none of the options fit what the documents say, the answer is withheld instead of forcing a letter.
+
 ### Bonus: an exam-style scenario question (shows exact quotes and query rewriting)
 
 Paste: `A company runs its workloads on premises. The company wants to compare the cost of running its workloads on premises with the cost of running the workloads on AWS. Which AWS service will meet this requirement?` (vector, verification on, "Rewrite long questions" on).
