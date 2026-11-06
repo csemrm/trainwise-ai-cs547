@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+# local vector store and DB volumes
+chroma_data/
+pgdata/
+# third-party / copyrighted source material must never be committed
+corpus/raw/
+*.original.pdf
