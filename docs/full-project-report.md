@@ -142,7 +142,7 @@ The original proposal (dated October 15, 2026) is the starting point for require
 
 ![Request flows](diagrams/page-request-flows.svg)
 
-Print-ready versions of every diagram are in `docs/diagrams/trainwise-diagrams.pdf` (one SVG per page). These are the current diagrams. The older Mermaid sketches in `docs/architecture.md` predate hybrid search and the verification steps and should not be used for slides.
+Print-ready versions of every diagram are in `docs/diagrams/trainwise-diagrams.pdf` (one SVG per page). The Mermaid versions in `docs/architecture.md` show the same flows in editable form.
 
 ---
 
