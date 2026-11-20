@@ -3,6 +3,7 @@
 Disabled unless ADMIN_ENABLED=true. The app has no authentication, so keep it bound to localhost
 (docker-compose.yml does) and enable this page only on a machine you control.
 """
+import json
 import os
 import sys
 from pathlib import Path
@@ -16,6 +17,7 @@ from app.admin_data import collect_status  # noqa: E402
 from app.services import get_services  # noqa: E402
 from ingestion.download import check_status, download_all, parse_manifest  # noqa: E402
 from ingestion.index import index_chunks  # noqa: E402
+from ingestion.upload import CATEGORIES, add_pdf  # noqa: E402
 from ingestion.load import ingest_catalog  # noqa: E402
 
 CATALOG = ROOT / "corpus" / "catalog.json"
@@ -63,6 +65,33 @@ else:
                  hide_index=True, use_container_width=True)
     if all(f.state == "ok" for f in files):
         st.success("All PDFs present and verified.")
+
+st.subheader("Add your own PDF")
+st.write("Saves a PDF into `corpus/raw/` and registers it in `corpus/catalog.json`. Then run step 2 (load) and step 3 (index). "
+         "Only upload documents you are allowed to use (no copyrighted exam dumps).")
+try:
+    topic_codes = [t["code"] for t in json.loads(CATALOG.read_text(encoding="utf-8"))["topics"]]
+except Exception as exc:
+    st.error(f"Could not read the catalog ({type(exc).__name__}).")
+else:
+    with st.form("upload_pdf", clear_on_submit=True):
+        upload = st.file_uploader("PDF file", type=["pdf"])
+        up_title = st.text_input("Title", max_chars=200)
+        up_category = st.selectbox("Category", CATEGORIES)
+        up_topics = st.multiselect("Topics", topic_codes)
+        submitted = st.form_submit_button("Add PDF")
+    if submitted:
+        if upload is None:
+            st.error("Choose a PDF first.")
+        else:
+            try:
+                added = add_pdf(upload.getvalue(), upload.name, up_title, up_category, up_topics, RAW_DIR, CATALOG)
+            except ValueError as exc:
+                st.error(str(exc))
+            except Exception as exc:
+                st.error(f"Could not save the PDF ({type(exc).__name__}).")
+            else:
+                st.success(f"Added {added}. Now run step 2 (Load documents) and step 3 (Update vector index).")
 
 try:
     services = get_services()
