@@ -2,7 +2,7 @@
 
 A citation-grounded question-answering assistant for AWS Cloud Practitioner topics, built for **CS 547 Advanced Database Systems, Project 2**. It answers only from 11 public AWS documents, shows the exact words from the documents (with page numbers) that support each answer, checks every answer with a second verification step, says so when the documents do not contain an answer, and exposes search through an MCP server.
 
-**Group 2:** Md Al Amin (162995) · Md Mostafizur Rahman (164069) · Naveena Thalari (164023) · Samrah Hiba (164189)
+**Group 2:** Md Al Amin (162995) · Md Mostafizur Rahman (164069) · Naveena Thalari (164023) · Samarah Hiba (164189)
 
 Stack: PostgreSQL 16 (metadata, full-text baseline, logs) · ChromaDB (vectors) · OpenAI `text-embedding-3-small` and `gpt-4.1-mini` · Streamlit · MCP (Python SDK 2.x) · Docker Compose · pytest.
 
