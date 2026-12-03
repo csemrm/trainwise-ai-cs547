@@ -1,6 +1,6 @@
 # Live demo script
 
-Target: about 10 minutes, all four members speaking. Suggested split (change as you like): **Amin** problem, corpus and architecture; **Mostafizur** data model, ingestion and retrieval; **Naveena** MCP server and RAG/citations; **Samrah** evaluation, limitations and future work.
+Target: about 10 minutes, all four members speaking. Suggested split (change as you like): **Amin** problem, corpus and architecture; **Mostafizur** data model, ingestion and retrieval; **Naveena** MCP server and RAG/citations; **Samarah** evaluation, limitations and future work.
 
 ## Before you present (15 minutes ahead)
 
@@ -44,7 +44,7 @@ In Claude Code (this repo, `.mcp.json` approved) or the MCP inspector, call:
 
 Fallback if the live tools misbehave: show `docs/mcp-sample-requests.md`, which contains real request/response pairs.
 
-## Talking points for results and limits (Samrah)
+## Talking points for results and limits (Samarah)
 
 - Table from `docs/evaluation.md`: vector Hit@5 0.60 vs keyword 0.30; correct answers 8 vs 6; citation grade 0.90 vs 0.57; keyword about 8x faster at retrieval.
 - Honest failures: six CAF perspectives (right document, wrong page, safe refusal); vague questions are caught only by a simple pronoun rule ("Tell me about security" is still answered). Single runs vary by 1 to 3 questions, so quote means over three runs (vector 7.7, hybrid 8.0, keyword 5.3 of 13); on the held-out set vector and hybrid scored 8 of 9 correct. Verification roughly doubles latency.

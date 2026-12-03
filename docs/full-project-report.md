@@ -4,7 +4,7 @@
 
 CS 547 Advanced Database Systems, Project 2 (AI-Powered Knowledge Assistant) · Group 2 · Final submission December 3, 2026
 
-Team: Md Al Amin (162995) · Md Mostafizur Rahman (164069) · Naveena Thalari (164023) · Samrah Hiba (164189)
+Team: Md Al Amin (162995) · Md Mostafizur Rahman (164069) · Naveena Thalari (164023) · Samarah Hiba (164189)
 
 ---
 
@@ -382,7 +382,7 @@ Vector search answered all three multi-document questions correctly (keyword: no
 - **Slides:** `docs/TrainWise_AI_Final_Presentation.pptx`; source and speaker notes in `docs/slides-deck/`; plan in `docs/slides-outline.md`.
 - **Presentation:** a 10-minute live demo with all four members speaking, scripted in `docs/demo-script.md` (five required questions, an MCP demonstration, talking points and failure fallbacks) with a pre-presentation list in `docs/rehearsal-checklist.md`. A recorded transcript of the demo questions is in `docs/demo-capture.md`.
 
-Suggested split: Amin, problem, corpus and architecture; Mostafizur, data model, ingestion and retrieval; Naveena, MCP server and RAG with citations; Samrah, evaluation, limitations and future work.
+Suggested split: Amin, problem, corpus and architecture; Mostafizur, data model, ingestion and retrieval; Naveena, MCP server and RAG with citations; Samarah, evaluation, limitations and future work.
 
 **Future work.** Reranking, better handling of vague questions that still name a topic, merging chunks across page boundaries, table extraction, a larger human-graded question set, and authentication for the UI.
 
