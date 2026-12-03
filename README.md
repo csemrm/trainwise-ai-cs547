@@ -12,7 +12,7 @@ Prerequisites: Docker, an OpenAI API key, `curl`.
 
 ```
 cp .env.example .env                       # set POSTGRES_PASSWORD and OPENAI_API_KEY
-corpus/download.sh                         # downloads and hash-verifies the 11 AWS PDFs into corpus/raw (git-ignored)
+corpus/download.sh                         # downloads and hash-verifies the 11 AWS PDFs into corpus/raw (git-ignored); or use the Admin page (ADMIN_ENABLED=true), step 1
 docker compose up -d postgres              # schema loads automatically on first start
 docker compose run --rm app python -m ingestion.load     # documents, topics, chunks -> PostgreSQL
 docker compose run --rm app python -m ingestion.index    # embeddings -> ChromaDB (about a cent)
