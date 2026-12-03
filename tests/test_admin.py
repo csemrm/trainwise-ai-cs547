@@ -30,6 +30,7 @@ def test_status_reports_documents_counts_and_sync(corpus):
 def make_page(corpus, monkeypatch):
     def build(enabled=True, connect_fn=None):
         st.cache_resource.clear()
+        monkeypatch.setattr("ingestion.config.load_env", lambda *a, **k: None)  # never read a real .env
         monkeypatch.setattr(services_module, "build_services", lambda: AppServices(
             connect_fn or (lambda: nullcontext(corpus.db)), corpus.embedder, corpus.collection, FakeGenerator()))
         if enabled:
@@ -47,6 +48,23 @@ def test_page_is_disabled_by_default_and_shows_no_controls(make_page):
     at = make_page(enabled=False)
     assert not at.exception and any("disabled" in w.value for w in at.warning)
     assert not at.button and not at.metric  # nothing is queried or offered
+
+
+def test_page_loads_dotenv_before_checking_the_flag(make_page, monkeypatch):
+    """Regression: ADMIN_ENABLED set only in .env was ignored because nothing had loaded .env yet."""
+    monkeypatch.delenv("ADMIN_ENABLED", raising=False)
+    loaded = []
+
+    def fake_load_env(path=".env"):
+        loaded.append(Path(path).name)
+        monkeypatch.setenv("ADMIN_ENABLED", "true")  # what load_env does with a .env containing the flag
+
+    at = make_page(enabled=False)  # starts with the flag unset and load_env stubbed out
+    assert any("disabled" in w.value for w in at.warning)
+    monkeypatch.setattr("ingestion.config.load_env", fake_load_env)
+    at = AppTest.from_file(PAGE, default_timeout=30).run()
+    assert loaded == [".env"] and not at.exception
+    assert not any("disabled" in w.value for w in at.warning) and at.metric
 
 
 def test_enabled_page_shows_metrics_table_and_sync_state(make_page):

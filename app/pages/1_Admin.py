@@ -15,6 +15,7 @@ import streamlit as st  # noqa: E402
 
 from app.admin_data import collect_status  # noqa: E402
 from app.services import get_services  # noqa: E402
+from ingestion.config import load_env  # noqa: E402
 from ingestion.download import check_status, download_all, parse_manifest  # noqa: E402
 from ingestion.index import index_chunks  # noqa: E402
 from ingestion.load import ingest_catalog  # noqa: E402
@@ -27,6 +28,7 @@ MANIFEST = ROOT / "corpus" / "MANIFEST.md"
 st.set_page_config(page_title="TrainWise AI admin", page_icon=":wrench:", layout="wide")
 st.title("Admin")
 
+load_env(ROOT / ".env")  # the flag lives in .env; nothing else has loaded it yet on this page
 if os.getenv("ADMIN_ENABLED", "").lower() != "true":
     st.warning("The admin page is disabled. Set ADMIN_ENABLED=true in .env and restart to enable it. "
                "The app has no login, so only do this on a machine you control.")
