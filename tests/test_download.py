@@ -6,7 +6,12 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from ingestion.download import (
-    ManifestEntry, _check_url, check_status, download_all, download_entry, parse_manifest,
+    ManifestEntry,
+    _check_url,
+    check_status,
+    download_all,
+    download_entry,
+    parse_manifest,
 )
 
 ROOT = Path(__file__).resolve().parent.parent

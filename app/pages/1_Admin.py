@@ -17,8 +17,8 @@ from app.admin_data import collect_status  # noqa: E402
 from app.services import get_services  # noqa: E402
 from ingestion.download import check_status, download_all, parse_manifest  # noqa: E402
 from ingestion.index import index_chunks  # noqa: E402
-from ingestion.upload import CATEGORIES, add_pdf  # noqa: E402
 from ingestion.load import ingest_catalog  # noqa: E402
+from ingestion.upload import CATEGORIES, add_pdf  # noqa: E402
 
 CATALOG = ROOT / "corpus" / "catalog.json"
 RAW_DIR = ROOT / "corpus" / "raw"
