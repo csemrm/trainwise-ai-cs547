@@ -2,7 +2,7 @@
 
 **CS 547 Advanced Database Systems, Project 2 (AI-Powered Knowledge Assistant)** · Group 2 · Final submission December 3, 2026
 
-Team: Md Al Amin (162995) · Md Mostafizur Rahman (164069) · Naveena Thalari (164023) · Samrah Hiba (164189)
+Team: Md Al Amin (162995) · Md Mostafizur Rahman (164069) · Naveena Thalari (164023) · Samarah Hiba (164189)
 
 Companion documents: [architecture diagrams](architecture.md) · [evaluation details](evaluation.md) · [MCP server](../mcp_server/README.md) · [demo script](demo-script.md) · [slide outline](slides-outline.md) · [corpus manifest](../corpus/MANIFEST.md) · [ER diagram](../database/docs/er-diagram.md)
 

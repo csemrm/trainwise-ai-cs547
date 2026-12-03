@@ -6,7 +6,7 @@ Maps the course's required slide contents to concrete slides, with the source fi
 
 | # | Required content | Slide | Content and source |
 |---|---|---|---|
-| 1 | Title and team | **TrainWise AI** | Title, one-line description, CS 547 Project 2, Group 2: Md Al Amin (162995), Md Mostafizur Rahman (164069), Naveena Thalari (164023), Samrah Hiba (164189), date |
+| 1 | Title and team | **TrainWise AI** | Title, one-line description, CS 547 Project 2, Group 2: Md Al Amin (162995), Md Mostafizur Rahman (164069), Naveena Thalari (164023), Samarah Hiba (164189), date |
 | 2 | Problem and objectives | **Why this exists** | Answers are buried in long PDFs; keyword search misses paraphrases; chatbots invent facts. Objectives: grounded, cited, refuses when unsure, MCP-accessible (technical report sections 1-2) |
 | 3 | Data / documents | **The corpus** | 11 public AWS documents, 1,387 pages, 1,579 chunks; sources in `corpus/MANIFEST.md`; note the exam-dump exclusion as an integrity decision |
 | 4 | System architecture | **Architecture** | System diagram from `docs/diagrams/page-architecture.svg` (or the Mermaid version in `docs/architecture.md`); one sentence on shared retrieval services |

@@ -1,6 +1,6 @@
 # TrainWise AI: proposal addendum (status as of November 2026)
 
-Group 2: Md Al Amin (162995), Md Mostafizur Rahman (164069), Naveena Thalari (164023), Samrah Hiba (164189). CS 547 Advanced Database Systems, Project 2. This addendum updates the proposal dated October 15, 2026; attach it to the original proposal or merge it into a revised copy. It replaces the proposal's "implementation not yet available" status.
+Group 2: Md Al Amin (162995), Md Mostafizur Rahman (164069), Naveena Thalari (164023), Samarah Hiba (164189). CS 547 Advanced Database Systems, Project 2. This addendum updates the proposal dated October 15, 2026; attach it to the original proposal or merge it into a revised copy. It replaces the proposal's "implementation not yet available" status.
 
 ## 1. Status
 
