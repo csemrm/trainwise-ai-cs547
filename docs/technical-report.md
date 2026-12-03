@@ -149,7 +149,7 @@ Evaluation integrity: the question set was committed before any system run. Run 
 | Tables `courses`, `document_courses` | `topics`, `document_topics` (exam domains); added `retrieval_results.cited` | Fit the new corpus; `cited` enables citation-quality evaluation |
 | 400-600 token chunks | Up to 450 tokens, within a page (average about 250) | One page per citation |
 | Two MCP tools | Three (`list_documents` added) | Clients need document ids |
-| Administrator load/reindex view | Command-line ingestion (`python -m ingestion.load`, `ingestion.index`) | Simpler and scriptable |
+| Administrator load/reindex view | Admin page (off by default, `ADMIN_ENABLED=true`) with download, load and index steps, plus command-line ingestion (`python -m ingestion.load`, `ingestion.index`) | Matches the proposal's administrator user; the command line stays scriptable |
 | FastAPI endpoints (optional) | Not used | Streamlit and MCP call the services directly |
 | Compare chunk sizes and top-k | Top-k, retrieval method (keyword, vector, hybrid) and chunk size (retrieval only) compared | No chunk configuration beat the current one; answer quality per chunking not measured |
 | Planned evaluation schedule | Completed with two runs and documented corrections | See section 11 |

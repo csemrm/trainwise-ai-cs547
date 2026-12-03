@@ -94,7 +94,7 @@ The original proposal (dated October 15, 2026) is the starting point for require
 | 400-600 token chunks | Up to 450 tokens, never crossing a page | One page per citation |
 | Two MCP tools | Three (`list_documents` added) | Clients need document ids |
 | Keyword vs vector comparison | Keyword, vector and hybrid retrieval | Hybrid added after the first evaluation |
-| Administrator load/reindex view | Admin page (off by default) plus command-line tools | Matches the proposal's administrator user |
+| Administrator load/reindex view | Admin page (off by default) with download, load and index steps, plus command-line tools | Matches the proposal's administrator user |
 | Optional FastAPI | Not used | Streamlit and MCP call the shared services directly |
 | Answers supported by indexed documents | Four-gate verification and a clarifying question for subject-less questions | Added after the first evaluation showed unsupported answers |
 
@@ -253,7 +253,7 @@ Run with `python -m streamlit run app/streamlit_app.py` and open http://localhos
 - the reason when an answer is withheld;
 - visible errors for empty input, model outage, database outage and backend failure.
 
-Sidebar options choose the retrieval method (vector, keyword or hybrid), turn verification and long-question rewriting on or off, disable logging, and offer example questions. An optional admin page (`app/pages/1_Admin.py`, disabled unless `ADMIN_ENABLED=true`, because the app has no login) shows corpus status and runs the load and index steps. The theme is AWS orange on dark blue (`.streamlit/config.toml`).
+Sidebar options choose the retrieval method (vector, keyword or hybrid), turn verification and long-question rewriting on or off, disable logging, and offer example questions. An optional admin page (`app/pages/1_Admin.py`, disabled unless `ADMIN_ENABLED=true`, because the app has no login) shows corpus status and walks through the setup in order: (1) download the PDFs (per-file status against the SHA-256 hashes in `corpus/MANIFEST.md`, download-missing and re-download-all buttons, only allow-listed AWS hosts, size cap, `%PDF` header check, atomic writes; an optional form adds the team's own PDF after validating it and never overwrites an existing file), (2) load documents into PostgreSQL, (3) rebuild the vector index. The page matches the proposal's administrator user; the same steps remain available as command-line tools. The theme is AWS orange on dark blue (`.streamlit/config.toml`).
 
 A command-line alternative: `python -m rag.ask "your question" [--method keyword]`.
 
